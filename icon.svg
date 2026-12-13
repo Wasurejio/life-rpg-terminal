@@ -1,37 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <clipPath id="hexClip">
-      <polygon points="256,112 380,184 380,328 256,400 132,328 132,184" />
-    </clipPath>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#1474FF" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#071B42" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#070A10" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="outerIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38D2FF" />
+      <stop offset="68%" stop-color="#1474FF" />
+      <stop offset="100%" stop-color="#08328E" />
+    </radialGradient>
+    <radialGradient id="innerIris" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#C8FAFF" />
+      <stop offset="56%" stop-color="#24BEFF" />
+      <stop offset="100%" stop-color="#062760" />
+    </radialGradient>
   </defs>
-  <!-- Obsidian Rounded Backdrop -->
-  <rect x="0" y="0" width="512" height="512" rx="112" fill="#0B0D10" />
-  <!-- Subtle Grid Lines -->
-  <g stroke="#F3F4EF" stroke-opacity="0.06" stroke-width="2">
-    <line x1="128" y1="0" x2="128" y2="512" />
-    <line x1="256" y1="0" x2="256" y2="512" />
-    <line x1="384" y1="0" x2="384" y2="512" />
-    <line x1="0" y1="128" x2="512" y2="128" />
-    <line x1="0" y1="256" x2="512" y2="256" />
-    <line x1="0" y1="384" x2="512" y2="384" />
+
+  <!-- Obsidian Backdrop + Subtle Cyan Aura -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#070A10" />
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGlow)" />
+
+  <!-- Outer Precision Ring & Reticle Arc -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#24BEFF" stroke-opacity="0.22" stroke-width="4" />
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#5CE1FF" stroke-opacity="0.52" stroke-width="5" stroke-dasharray="56 30 16 30" />
+
+  <!-- Fairy Outer Sapphire Ring -->
+  <circle cx="256" cy="256" r="158" fill="url(#outerIris)" />
+
+  <!-- 4 Geometric Corner Diamond Facets Bridging Outer Blue & Inner White Ring -->
+  <g fill="#F0F8FF" opacity="0.94">
+    <polygon points="256,80 274,114 256,136 238,114" transform="rotate(45 256 256)" />
+    <polygon points="256,80 274,114 256,136 238,114" transform="rotate(135 256 256)" />
+    <polygon points="256,80 274,114 256,136 238,114" transform="rotate(225 256 256)" />
+    <polygon points="256,80 274,114 256,136 238,114" transform="rotate(315 256 256)" />
   </g>
-  <!-- Outer Precision Tick Ring -->
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#F3F4EF" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="10 14" />
-  <circle cx="256" cy="256" r="174" fill="none" stroke="#B8F200" stroke-opacity="0.35" stroke-width="2" />
-  <!-- Diagonal Acid Lime Shard Inside Hexagon -->
-  <g clip-path="url(#hexClip)">
-    <polygon points="100,320 412,132 412,232 100,420" fill="#B8F200" />
-  </g>
-  <!-- Bold Hexagonal Emblem Stroke -->
-  <polygon points="256,112 380,184 380,328 256,400 132,328 132,184" fill="none" stroke="#F3F4EF" stroke-width="14" stroke-linejoin="miter" />
-  <!-- Inner Orbital Arc & Safety Orange Core -->
-  <path d="M 308 214 A 66 66 0 1 1 206 300" fill="none" stroke="#0B0D10" stroke-width="12" stroke-linecap="square" />
-  <circle cx="256" cy="256" r="18" fill="#FF4D1A" />
-  <!-- Corner Registration Marks -->
-  <g stroke="#F3F4EF" stroke-opacity="0.45" stroke-width="4" fill="none">
-    <polyline points="56,92 56,56 92,56" />
-    <polyline points="420,56 456,56 456,92" />
-    <polyline points="456,420 456,456 420,456" />
-    <polyline points="92,456 56,456 56,420" />
+
+  <!-- Crisp White Inner Halo Ring -->
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#F0F8FF" stroke-width="18" />
+
+  <!-- Luminous Inner Cyan Iris -->
+  <circle cx="256" cy="256" r="98" fill="url(#innerIris)" stroke="#8AEBFF" stroke-width="4" />
+
+  <!-- Deep Optical Pupil Core & Specular Catchlights -->
+  <ellipse cx="256" cy="256" rx="34" ry="50" fill="#040B18" stroke="#7AE8FF" stroke-width="6" />
+  <circle cx="230" cy="224" r="15" fill="#FFFFFF" opacity="0.96" />
+  <circle cx="279" cy="284" r="7.5" fill="#FFFFFF" opacity="0.82" />
+
+  <!-- Corner Optical Alignment Brackets -->
+  <g stroke="#24BEFF" stroke-opacity="0.48" stroke-width="6" stroke-linecap="round" fill="none">
+    <polyline points="56,96 56,56 96,56" />
+    <polyline points="416,56 456,56 456,96" />
+    <polyline points="456,416 456,456 416,456" />
+    <polyline points="96,456 56,456 56,416" />
   </g>
 </svg>

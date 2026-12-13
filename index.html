@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MUSE" />
-  <meta name="theme-color" content="#0B0D10" id="metaThemeColor" />
+  <meta name="theme-color" content="#070A10" id="metaThemeColor" />
   <title>MUSE // 个人助理终端</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -14,41 +14,55 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <style>
     :root {
-      --bg: #0B0D10;
-      --card: #141820;
-      --card-elevated: #1A202B;
-      --ink: #F3F4EF;
-      --muted: rgba(243, 244, 239, 0.56);
-      --border: rgba(243, 244, 239, 0.14);
-      --grid: rgba(243, 244, 239, 0.045);
-      --accent: #B8F200;
-      --accent-ink: #0B0D10;
-      --orange: #FF4D1A;
-      --cyan: #38BDF8;
-      --emerald: #34D399;
-      --violet: #A78BFA;
-      --bar-track: rgba(243, 244, 239, 0.10);
-      --nav-bg: rgba(11, 13, 16, 0.90);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --bg: #070A10;
+      --card: #101622;
+      --card-grad: linear-gradient(180deg, #141C2B 0%, #0E1420 100%);
+      --card-elevated: #172031;
+      --crt-well: #090E18;
+      --ink: #F0F6FF;
+      --muted: rgba(206, 226, 255, 0.58);
+      --border: rgba(155, 205, 255, 0.14);
+      --border-strong: rgba(56, 196, 255, 0.30);
+      --accent: #24BEFF;
+      --accent-strong: #1474FF;
+      --accent-soft: rgba(36, 190, 255, 0.14);
+      --accent-ink: #031222;
+      --btn-grad: linear-gradient(135deg, #24BEFF 0%, #58E1FF 100%);
+      --btn-ink: #031222;
+      --signal: #D7FF2A;
+      --orange: #FF5B37;
+      --emerald: #26E3A8;
+      --amber: #FFB020;
+      --bar-track: rgba(175, 215, 255, 0.11);
+      --nav-bg: rgba(11, 16, 26, 0.86);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
+      --inset-gloss: inset 0 1px 0 rgba(168, 222, 255, 0.12);
     }
 
     html[data-theme="light"] {
-      --bg: #F2F3EE;
+      --bg: #ECF2F9;
       --card: #FFFFFF;
-      --card-elevated: #F8F9F5;
-      --ink: #111316;
-      --muted: rgba(17, 19, 22, 0.56);
-      --border: rgba(17, 19, 22, 0.14);
-      --grid: rgba(17, 19, 22, 0.055);
-      --accent: #76BD00;
+      --card-grad: linear-gradient(180deg, #FFFFFF 0%, #FAFDFE 100%);
+      --card-elevated: #F1F6FC;
+      --crt-well: #E9F2FC;
+      --ink: #0D1726;
+      --muted: rgba(13, 23, 38, 0.58);
+      --border: rgba(15, 42, 82, 0.11);
+      --border-strong: rgba(0, 122, 230, 0.28);
+      --accent: #0082EC;
+      --accent-strong: #0058D6;
+      --accent-soft: rgba(0, 130, 236, 0.10);
       --accent-ink: #FFFFFF;
-      --orange: #FF4D1A;
-      --cyan: #0284C7;
+      --btn-grad: linear-gradient(135deg, #006CE6 0%, #008AF0 100%);
+      --btn-ink: #FFFFFF;
+      --signal: #659400;
+      --orange: #E54522;
       --emerald: #059669;
-      --violet: #7C3AED;
-      --bar-track: rgba(17, 19, 22, 0.09);
-      --nav-bg: rgba(242, 243, 238, 0.92);
-      --shadow: 0 8px 24px rgba(17, 19, 22, 0.08);
+      --amber: #D97706;
+      --bar-track: rgba(15, 42, 82, 0.09);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --shadow: 0 8px 24px rgba(13, 32, 64, 0.08);
+      --inset-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.90);
     }
 
     * {
@@ -71,9 +85,22 @@
 
     body {
       background-image:
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 28px 28px;
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(36, 190, 255, 0.16), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 90% 10%, rgba(20, 116, 255, 0.10), transparent 70%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 2px,
+          rgba(255, 255, 255, 0.015) 2px,
+          rgba(255, 255, 255, 0.015) 3px
+        );
+      background-attachment: fixed;
+    }
+
+    html[data-theme="light"] body {
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(0, 130, 236, 0.10), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 92% 10%, rgba(38, 227, 168, 0.07), transparent 70%);
     }
 
     .mono {
@@ -84,24 +111,26 @@
     .app-shell {
       max-width: 500px;
       margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(102px + env(safe-area-inset-bottom));
       position: relative;
     }
 
-    /* Chamfered Rhine-Lab Container */
+    /* ZZZ Hardware Containers */
     .chamfer {
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      border-radius: 18px;
     }
 
     .chamfer-sm {
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      border-radius: 12px;
     }
 
     .panel {
-      background: var(--card);
+      background: var(--card-grad);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      box-shadow: var(--shadow), var(--inset-gloss);
       position: relative;
+      overflow: hidden;
     }
 
     /* Top Status Bar */
@@ -112,28 +141,25 @@
       gap: 8px;
       margin-bottom: 10px;
       font-size: 12px;
+      padding: 2px 2px;
     }
 
     .brand-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      gap: 7px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink);
     }
 
-    .pulse-dot {
+    .status-diamond {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
       background: var(--accent);
+      transform: rotate(45deg);
       box-shadow: 0 0 8px var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
+      flex-shrink: 0;
     }
 
     .chip-row {
@@ -144,16 +170,16 @@
 
     .chip-btn {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--card-elevated);
       color: var(--ink);
       font-size: 12px;
-      padding: 4px 9px;
-      border-radius: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s, background 0.2s;
+      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s, background 0.2s, color 0.2s;
     }
 
     .chip-btn:active {
@@ -163,22 +189,88 @@
     .chip-btn.active {
       background: var(--accent);
       color: var(--accent-ink);
-      border-color: var(--accent);
+      border-color: transparent;
       font-weight: 700;
     }
 
-    /* Operator HUD Card */
+    /* Fairy Optical HUD Card */
     .hud-card {
-      padding: 14px 16px;
+      padding: 15px 16px;
       margin-bottom: 14px;
-      border-left: 4px solid var(--accent);
+    }
+
+    .hud-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-strong) 0%, var(--accent) 78%, var(--signal) 100%);
+    }
+
+    .hud-fairy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fairy-eye-btn {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      border-radius: 50%;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .fairy-eye-btn:active {
+      transform: scale(0.92);
+    }
+
+    .fairy-orbit {
+      transform-origin: 40px 40px;
+      animation: fairySpin 24s linear infinite;
+    }
+
+    @keyframes fairySpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .fairy-iris-group {
+      transform-origin: 40px 40px;
+      animation: fairyBlink 5.8s ease-in-out infinite;
+    }
+
+    .fairy-eye-btn.blinking .fairy-iris-group {
+      animation: fairyQuickBlink 0.28s ease-in-out;
+    }
+
+    @keyframes fairyBlink {
+      0%, 91%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+      98% { transform: scaleY(1); }
+    }
+
+    @keyframes fairyQuickBlink {
+      0%, 100% { transform: scaleY(1); }
+      45% { transform: scaleY(0.06); }
+    }
+
+    .hud-identity {
+      flex: 1;
+      min-width: 0;
     }
 
     .hud-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .op-name-btn {
@@ -188,30 +280,72 @@
       color: var(--ink);
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       cursor: pointer;
       text-align: left;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
     }
 
-    .lv-badge {
-      background: var(--accent);
-      color: var(--accent-ink);
-      padding: 4px 10px;
-      font-weight: 900;
-      font-size: 16px;
-      letter-spacing: 0.04em;
+    .date-pill {
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
       flex-shrink: 0;
     }
 
+    .fairy-status-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .fairy-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 11px;
+    }
+
+    .fairy-eq span {
+      width: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+      height: 4px;
+      animation: eqBounce 1.15s ease-in-out infinite;
+    }
+
+    .fairy-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .fairy-eq span:nth-child(3) { animation-delay: 0.36s; }
+    .fairy-eq span:nth-child(4) { animation-delay: 0.54s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3.5px; opacity: 0.45; }
+      50% { height: 10px; opacity: 1; }
+    }
+
     .muse-brief {
-      margin-top: 8px;
+      margin-top: 11px;
+      background: var(--crt-well);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 11px;
       font-size: 12px;
       color: var(--ink);
-      opacity: 0.86;
-      line-height: 1.4;
+      line-height: 1.48;
     }
 
     .xp-wrap {
@@ -228,16 +362,17 @@
 
     .bar-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background: var(--bar-track);
-      border-radius: 2px;
+      border-radius: 999px;
       overflow: hidden;
       position: relative;
     }
 
     .bar-fill {
       height: 100%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+      border-radius: 999px;
       width: 0%;
       transition: width 0.65s cubic-bezier(0.22, 1.4, 0.36, 1);
       position: relative;
@@ -247,7 +382,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
       transform: translateX(-100%);
       animation: shimmer 2.8s infinite;
     }
@@ -258,31 +393,42 @@
     }
 
     .hud-stats-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-top: 11px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
       font-size: 12px;
     }
 
     .hud-pill-btn {
-      background: none;
-      border: none;
-      padding: 2px 0;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 6px;
       color: var(--ink);
       font: inherit;
-      font-weight: 700;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 2px;
       cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
 
     .hud-pill-btn:active {
-      opacity: 0.72;
+      transform: scale(0.96);
+    }
+
+    .hud-pill-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hud-pill-val {
+      font-size: 13px;
+      font-weight: 800;
     }
 
     /* Section & Filters */
@@ -302,14 +448,16 @@
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: var(--btn-grad);
+      color: var(--btn-ink);
       border: none;
-      padding: 7px 12px;
+      border-radius: 999px;
+      padding: 8px 14px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       letter-spacing: 0.02em;
+      box-shadow: 0 4px 14px rgba(20, 116, 255, 0.24);
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s;
     }
 
@@ -321,7 +469,8 @@
       background: var(--card-elevated);
       color: var(--ink);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      border-radius: 999px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -332,7 +481,7 @@
       transform: scale(0.95);
     }
 
-    /* Quest List */
+    /* Tasks List */
     .quest-list {
       display: flex;
       flex-direction: column;
@@ -344,8 +493,10 @@
       align-items: center;
       gap: 11px;
       padding: 12px 13px;
-      background: var(--card);
+      background: var(--card-grad);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--inset-gloss);
       cursor: pointer;
       position: relative;
       transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.22s, background 0.22s, opacity 0.22s;
@@ -358,7 +509,7 @@
 
     .quest-card.done {
       opacity: 0.66;
-      border-color: var(--accent);
+      border-color: var(--border-strong);
     }
 
     .quest-card.flash {
@@ -367,15 +518,15 @@
 
     @keyframes questFlash {
       0% { box-shadow: 0 0 0 0 var(--accent); }
-      40% { box-shadow: 0 0 0 5px rgba(184, 242, 0, 0.35); }
+      40% { box-shadow: 0 0 0 5px rgba(36, 190, 255, 0.35); }
       100% { box-shadow: 0 0 0 0 transparent; }
     }
 
     .q-check {
       width: 22px;
       height: 22px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
+      border: 2px solid var(--border-strong);
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -384,9 +535,9 @@
     }
 
     .quest-card.done .q-check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: var(--btn-ink);
       transform: scale(1.06);
     }
 
@@ -411,21 +562,21 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 12px;
     }
 
     .tag {
-      padding: 1px 6px;
-      border-radius: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
       font-weight: 700;
       font-size: 12px;
       border: 1px solid var(--border);
       background: var(--card-elevated);
     }
 
-    .tag-daily { color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
-    .tag-main { color: var(--orange); border-color: rgba(255, 77, 26, 0.38); }
+    .tag-daily { color: var(--accent); border-color: var(--border-strong); }
+    .tag-main { color: var(--amber); border-color: rgba(255, 176, 32, 0.36); }
 
     .q-del {
       background: none;
@@ -435,37 +586,37 @@
       padding: 6px;
       font-size: 14px;
       line-height: 1;
-      border-radius: 4px;
+      border-radius: 8px;
     }
 
     .q-del:hover {
       color: var(--orange);
     }
 
-    /* Floating XP Toast */
+    /* Floating Status Toast */
     .xp-float {
       position: fixed;
       z-index: 90;
       pointer-events: none;
-      font-weight: 900;
-      font-size: 13px;
-      color: var(--accent-ink);
-      background: var(--accent);
-      padding: 3px 8px;
-      border-radius: 3px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      animation: floatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--btn-ink);
+      background: var(--btn-grad);
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(20, 116, 255, 0.38);
+      animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes floatUp {
-      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.82); }
-      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.84); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
       100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
     }
 
     /* Health & Fat-Loss Tab */
     .section-card {
-      padding: 14px 15px;
+      padding: 15px 15px;
       margin-bottom: 12px;
     }
 
@@ -492,9 +643,9 @@
     }
 
     .weight-big {
-      font-size: 32px;
+      font-size: 36px;
       font-weight: 900;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.02em;
       line-height: 1;
     }
 
@@ -515,29 +666,45 @@
     }
 
     .attr-bar-track {
-      height: 11px;
+      height: 10px;
       background: var(--bar-track);
-      border-radius: 2px;
+      border-radius: 999px;
       overflow: hidden;
     }
 
     .attr-bar-fill {
       height: 100%;
       width: 0%;
+      border-radius: 999px;
       transition: width 0.72s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    .metric-tabs {
+    /* Segmented Control Rails */
+    .metric-tabs, .ledger-kind-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 4px;
+      padding: 4px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 13px;
       margin-bottom: 10px;
     }
 
-    .metric-tabs .chip-btn {
+    .metric-tabs .chip-btn, .ledger-kind-tabs .chip-btn {
       justify-content: center;
       padding: 7px 10px;
       font-weight: 700;
+      border-radius: 9px;
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .metric-tabs .chip-btn.active, .ledger-kind-tabs .chip-btn.active {
+      background: var(--btn-grad);
+      color: var(--btn-ink);
+      box-shadow: 0 2px 8px rgba(20, 116, 255, 0.25);
     }
 
     .metric-panel-note {
@@ -556,6 +723,10 @@
     .chart-wrap {
       width: 100%;
       overflow: hidden;
+      background: var(--crt-well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 4px 2px;
     }
 
     .week-bars {
@@ -578,18 +749,19 @@
 
     .week-bar-track {
       width: 100%;
-      max-width: 26px;
+      max-width: 22px;
       flex: 1;
       background: var(--bar-track);
       display: flex;
       align-items: flex-end;
-      border-radius: 2px;
+      border-radius: 999px;
       overflow: hidden;
     }
 
     .week-bar-fill {
       width: 100%;
-      background: var(--accent);
+      background: linear-gradient(180deg, var(--accent), var(--emerald));
+      border-radius: 999px;
       transition: height 0.7s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
@@ -608,6 +780,7 @@
     .ledger-stat-box {
       padding: 10px 8px;
       border: 1px solid var(--border);
+      border-radius: 12px;
       background: var(--card-elevated);
       text-align: center;
     }
@@ -636,16 +809,13 @@
       flex-wrap: wrap;
     }
 
-    .ledger-kind-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .ledger-kind-tabs .chip-btn {
-      justify-content: center;
-      padding: 7px 10px;
-      font-weight: 700;
+    .budget-bar-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
     }
 
     .ledger-amt-input {
@@ -673,37 +843,45 @@
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border);
+      border-radius: 12px;
       background: var(--card-elevated);
     }
 
-    /* Bottom Navigation */
+    /* Floating Glass Bottom Dock */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+      background: none;
+      border-top: none;
+      pointer-events: none;
+      padding: 0 14px calc(10px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 500px;
+      max-width: 472px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 4px;
+      padding: 5px;
+      pointer-events: auto;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
 
     .nav-btn {
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       color: var(--muted);
       padding: 7px 6px;
-      border-radius: 5px;
+      border-radius: 17px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -715,8 +893,9 @@
     }
 
     .nav-btn.active {
-      color: var(--accent-ink);
-      background: var(--accent);
+      color: var(--btn-ink);
+      background: var(--btn-grad);
+      box-shadow: 0 4px 14px rgba(20, 116, 255, 0.28);
     }
 
     /* Modals */
@@ -724,8 +903,8 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(6, 8, 12, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -740,9 +919,10 @@
       width: 100%;
       max-width: 400px;
       padding: 18px;
-      background: var(--card);
-      border: 1px solid var(--accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: var(--card-grad);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--inset-gloss);
       animation: popIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
@@ -765,13 +945,14 @@
 
     .input, .select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 10px 12px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--ink);
       font-size: 14px;
-      border-radius: 4px;
+      border-radius: 10px;
       outline: none;
+      transition: border-color 0.2s ease;
     }
 
     .input:focus, .select:focus {
@@ -793,26 +974,67 @@
     <!-- Top Status Strip -->
     <div class="top-strip">
       <div class="brand-tag mono">
-        <span class="pulse-dot"></span>
-        <span>MUSE // PERSONAL OS</span>
+        <span class="status-diamond"></span>
+        <span>H.D.D. // MUSE OS</span>
       </div>
       <div class="chip-row">
         <span id="liveClock" class="mono" style="color: var(--muted);">00:00</span>
         <button id="btnSfx" class="chip-btn mono" type="button">SFX: 关</button>
-        <button id="btnTheme" class="chip-btn" type="button">莱茵白</button>
+        <button id="btnTheme" class="chip-btn" type="button">昼间白</button>
       </div>
     </div>
 
-    <!-- MUSE Assistant HUD Card -->
+    <!-- Fairy / MUSE Optical HUD Card -->
     <section class="panel chamfer hud-card">
-      <div class="hud-top">
-        <div>
-          <button id="btnEditName" class="op-name-btn mono" type="button" title="点击修改助理称呼">
-            <span id="opNameText">MUSE // 个人助理</span>
-            <span style="font-size:12px; color: var(--muted);">✎</span>
-          </button>
+      <div class="hud-fairy-row">
+        <button id="btnFairyEye" class="fairy-eye-btn" type="button" title="点击唤醒 Fairy / MUSE 状态检测" aria-label="Fairy Optical Sensor">
+          <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
+            <defs>
+              <radialGradient id="fairyOuterBlue" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3DD0FF" />
+                <stop offset="68%" stop-color="#1474FF" />
+                <stop offset="100%" stop-color="#0A3DA8" />
+              </radialGradient>
+              <radialGradient id="fairyInnerCyan" cx="50%" cy="48%" r="52%">
+                <stop offset="0%" stop-color="#B2F8FF" />
+                <stop offset="62%" stop-color="#24B8FF" />
+                <stop offset="100%" stop-color="#062964" />
+              </radialGradient>
+            </defs>
+            <circle cx="40" cy="40" r="37.5" fill="#060A14" stroke="#24BEFF" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle class="fairy-orbit" cx="40" cy="40" r="33.5" fill="none" stroke="#5CE1FF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="10 7 3 7" />
+            <g class="fairy-iris-group">
+              <circle cx="40" cy="40" r="28" fill="url(#fairyOuterBlue)" />
+              <g fill="#F0F8FF" opacity="0.92">
+                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(45 40 40)" />
+                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(135 40 40)" />
+                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(225 40 40)" />
+                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(315 40 40)" />
+              </g>
+              <circle cx="40" cy="40" r="20.5" fill="none" stroke="#F0F8FF" stroke-width="3" />
+              <circle cx="40" cy="40" r="17" fill="url(#fairyInnerCyan)" stroke="#7EE8FF" stroke-width="1" />
+              <ellipse cx="40" cy="40" rx="6" ry="8.5" fill="#040B18" stroke="#6CEEFF" stroke-width="1.2" />
+              <circle cx="35.5" cy="34.5" r="2.6" fill="#FFFFFF" opacity="0.95" />
+              <circle cx="44" cy="44.5" r="1.2" fill="#FFFFFF" opacity="0.82" />
+            </g>
+          </svg>
+        </button>
+
+        <div class="hud-identity">
+          <div class="hud-top">
+            <button id="btnEditName" class="op-name-btn mono" type="button" title="点击修改助理称呼">
+              <span id="opNameText">MUSE // 个人助理</span>
+              <span style="font-size:12px; color: var(--muted);">✎</span>
+            </button>
+            <div id="dateBadge" class="date-pill mono">12/13 周日</div>
+          </div>
+          <div class="fairy-status-line mono">
+            <span>H.D.D. LINK · ONLINE</span>
+            <span class="fairy-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </div>
         </div>
-        <div id="dateBadge" class="lv-badge chamfer-sm mono">12/13 周日</div>
       </div>
 
       <div id="museBriefing" class="muse-brief">正在同步今日待办、减脂进度与资产状态...</div>
@@ -828,9 +1050,18 @@
       </div>
 
       <div class="hud-stats-row mono">
-        <button class="hud-pill-btn" type="button" data-jump-tab="tasks">待办 <span id="hudTasksText" style="color: var(--accent);">0/0</span></button>
-        <button class="hud-pill-btn" type="button" data-jump-tab="health">体重 <span id="hudWeightText" style="color: var(--orange);">-- kg</span></button>
-        <button class="hud-pill-btn" type="button" data-jump-tab="ledger">本月 <span id="hudSpendText" style="color: var(--orange);">¥0.00</span></button>
+        <button class="hud-pill-btn" type="button" data-jump-tab="tasks">
+          <span class="hud-pill-lbl">待办进度</span>
+          <span id="hudTasksText" class="hud-pill-val" style="color: var(--accent);">0/0</span>
+        </button>
+        <button class="hud-pill-btn" type="button" data-jump-tab="health">
+          <span class="hud-pill-lbl">当前体重</span>
+          <span id="hudWeightText" class="hud-pill-val" style="color: var(--emerald);">-- kg</span>
+        </button>
+        <button class="hud-pill-btn" type="button" data-jump-tab="ledger">
+          <span class="hud-pill-lbl">本月支出</span>
+          <span id="hudSpendText" class="hud-pill-val" style="color: var(--orange);">¥0.00</span>
+        </button>
       </div>
     </section>
 
@@ -869,7 +1100,7 @@
             <span id="fatPctText" style="color:var(--accent); font-weight:700;">0%</span>
           </div>
           <div class="bar-track">
-            <div id="fatLossBarFill" class="bar-fill" style="background: var(--orange);"></div>
+            <div id="fatLossBarFill" class="bar-fill" style="background: linear-gradient(90deg, var(--accent-strong), var(--emerald));"></div>
           </div>
         </div>
 
@@ -989,6 +1220,9 @@
         <div class="budget-strip mono">
           <span id="ledgerBudgetInfo" style="color:var(--muted);">本月预算 ¥3000 · 剩余 ¥3000.00 (已用 0%)</span>
           <button id="btnEditBudget" class="chip-btn mono" type="button">设预算</button>
+        </div>
+        <div class="budget-bar-track">
+          <div id="budgetBarFill" class="bar-fill" style="width:0%;"></div>
         </div>
       </section>
 
@@ -1154,9 +1388,9 @@
       const STORAGE_KEY = 'life_os_rpg_v1';
 
       const TASK_CATS = {
-        todo: { key: 'todo', name: '日常', color: '#38BDF8' },
-        health: { key: 'health', name: '减脂', color: '#FF4D1A' },
-        finance: { key: 'finance', name: '财务', color: '#B8F200' },
+        todo: { key: 'todo', name: '日常', color: 'var(--accent)' },
+        health: { key: 'health', name: '减脂', color: 'var(--orange)' },
+        finance: { key: 'finance', name: '财务', color: 'var(--signal)' },
       };
 
       function todayStr() {
@@ -1393,15 +1627,28 @@
         const btnTheme = document.getElementById('btnTheme');
         const metaTheme = document.getElementById('metaThemeColor');
         if (state.theme === 'dark') {
-          btnTheme.textContent = '莱茵白';
-          if (metaTheme) metaTheme.setAttribute('content', '#0B0D10');
+          btnTheme.textContent = '昼间白';
+          if (metaTheme) metaTheme.setAttribute('content', '#070A10');
         } else {
-          btnTheme.textContent = '战术黑';
-          if (metaTheme) metaTheme.setAttribute('content', '#F2F3EE');
+          btnTheme.textContent = '暗夜蓝';
+          if (metaTheme) metaTheme.setAttribute('content', '#ECF2F9');
         }
         const btnSfx = document.getElementById('btnSfx');
         btnSfx.textContent = state.sfx ? 'SFX: 开' : 'SFX: 关';
         btnSfx.classList.toggle('active', state.sfx);
+      }
+
+      let fairyBlinkTimer = null;
+      function triggerFairyBlink() {
+        const eye = document.getElementById('btnFairyEye');
+        if (!eye || !eye.classList) return;
+        eye.classList.remove('blinking');
+        void eye.offsetWidth;
+        eye.classList.add('blinking');
+        clearTimeout(fairyBlinkTimer);
+        fairyBlinkTimer = setTimeout(() => {
+          if (eye && eye.classList) eye.classList.remove('blinking');
+        }, 320);
       }
 
       function formatMoney(num) {
@@ -1438,10 +1685,10 @@
         if (bmi !== null) {
           if (bmi < 18.5) {
             bmiLabel = '偏瘦';
-            bmiColor = '#38BDF8';
+            bmiColor = 'var(--accent)';
           } else if (bmi < 24.0) {
             bmiLabel = '标准';
-            bmiColor = 'var(--accent)';
+            bmiColor = 'var(--emerald)';
           } else if (bmi < 28.0) {
             bmiLabel = '偏胖';
             bmiColor = 'var(--orange)';
@@ -1544,13 +1791,13 @@
         const healthMsg = fat.curWeight === null
           ? '尚未录入当前体重'
           : (fat.leftKg <= 0
-              ? `当前体重 ${fat.curWeight.toFixed(1)}kg（已达减脂目标）`
-              : `当前 ${fat.curWeight.toFixed(1)}kg，距目标还差 ${fat.leftKg.toFixed(1)}kg`);
+              ? `当前 ${fat.curWeight.toFixed(1)}kg（已达减脂目标）`
+              : `当前 ${fat.curWeight.toFixed(1)}kg（距目标 ${fat.leftKg.toFixed(1)}kg）`);
         const finMsg = fin.remain >= 0
           ? `本月预算余 ¥${formatMoney(fin.remain)}`
           : `本月已超预算 ¥${formatMoney(Math.abs(fin.remain))}`;
         document.getElementById('museBriefing').textContent =
-          `简报：${todoMsg} · ${healthMsg} · ${finMsg}`;
+          `MUSE ▸ ${todoMsg} · ${healthMsg} · ${finMsg}`;
       }
 
       // =======================================================================
@@ -1608,6 +1855,7 @@
             if (q.done) {
               state.totalCompletedEver = (state.totalCompletedEver || 0) + 1;
               playSfx('complete');
+              triggerFairyBlink();
               card.classList.add('flash');
               spawnToast(`已完成 · ${catMeta.name}`, card);
             } else {
@@ -1671,8 +1919,8 @@
         // Target horizontal reference line
         if (targetWeight >= minY && targetWeight <= maxY) {
           const ty = yOf(targetWeight).toFixed(1);
-          html += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" />`;
-          html += `<text x="${W - padR}" y="${Math.max(14, Number(ty) - 5)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent)" class="mono">目标 ${targetWeight.toFixed(1)}</text>`;
+          html += `<line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="var(--emerald)" stroke-width="1.3" stroke-dasharray="4 3" />`;
+          html += `<text x="${W - padR}" y="${Math.max(14, Number(ty) - 5)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emerald)" class="mono">目标 ${targetWeight.toFixed(1)}</text>`;
         }
 
         const xs = plotLogs.length === 1
@@ -1681,16 +1929,22 @@
         const pts = plotLogs.map((l, i) => ({ x: xs[i], y: yOf(l.weight), w: l.weight, date: l.date }));
 
         if (pts.length >= 2) {
+          html += `<defs><linearGradient id="wtAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:0.32;" /><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0.02;" /></linearGradient></defs>`;
           const polyPts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
           const baseY = (padT + plotH).toFixed(1);
           const areaPts = `${pts[0].x.toFixed(1)},${baseY} ${polyPts} ${pts[pts.length - 1].x.toFixed(1)},${baseY}`;
-          html += `<polygon points="${areaPts}" fill="var(--orange)" opacity="0.14" />`;
-          html += `<polyline points="${polyPts}" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />`;
+          html += `<polygon points="${areaPts}" fill="url(#wtAreaGrad)" />`;
+          html += `<polyline points="${polyPts}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
         }
 
         pts.forEach((p, idx) => {
           const isLast = idx === pts.length - 1;
-          html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? '4.8' : '3.2'}" fill="var(--orange)" stroke="var(--card)" stroke-width="1.5" />`;
+          if (isLast) {
+            html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8.5" fill="var(--accent)" opacity="0.22" />`;
+            html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.6" />`;
+          } else {
+            html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="var(--accent)" stroke="var(--card)" stroke-width="1.4" />`;
+          }
         });
 
         // Latest weight callout
@@ -1725,7 +1979,7 @@
           const hPct = d.val > 0 ? Math.max(10, Math.round((d.val / maxDay) * 100)) : 4;
           col.innerHTML = `
             <div class="week-bar-track" title="${d.val}h">
-              <div class="week-bar-fill" style="height: 0%; background: var(--emerald);"></div>
+              <div class="week-bar-fill" style="height: 0%; background: linear-gradient(180deg, var(--accent), var(--emerald));"></div>
             </div>
             <span class="week-lbl mono">${d.label}</span>
           `;
@@ -1904,6 +2158,7 @@
         if (!state.health.weightLogs) state.health.weightLogs = {};
         state.health.weightLogs[date] = weight;
         playSfx('complete');
+        triggerFairyBlink();
         saveState();
         renderHUD();
         renderHealth();
@@ -1935,6 +2190,7 @@
         if (!state.health.sleepLogs) state.health.sleepLogs = {};
         state.health.sleepLogs[date] = cleanH;
         playSfx('complete');
+        triggerFairyBlink();
         saveState();
         renderHUD();
         renderHealth();
@@ -1987,20 +2243,20 @@
       // Tab 3: Assets & Ledger (资产与记账)
       // =======================================================================
       const EXPENSE_CATS = [
-        { key: '餐饮', color: '#FF4D1A' },
-        { key: '交通', color: '#38BDF8' },
-        { key: '日用', color: '#B8F200' },
-        { key: '娱乐', color: '#A78BFA' },
-        { key: '学习', color: '#34D399' },
-        { key: '医疗', color: '#F472B6' },
+        { key: '餐饮', color: '#FF5B37' },
+        { key: '交通', color: '#24BEFF' },
+        { key: '日用', color: '#A3D900' },
+        { key: '娱乐', color: '#FFB020' },
+        { key: '学习', color: '#26E3A8' },
+        { key: '医疗', color: '#FB7185' },
         { key: '其他', color: '#94A3B8' },
       ];
 
       const INCOME_CATS = [
-        { key: '工资', color: '#34D399' },
-        { key: '兼职', color: '#38BDF8' },
-        { key: '理财', color: '#B8F200' },
-        { key: '报销', color: '#A78BFA' },
+        { key: '工资', color: '#26E3A8' },
+        { key: '兼职', color: '#24BEFF' },
+        { key: '理财', color: '#A3D900' },
+        { key: '报销', color: '#FFB020' },
         { key: '其他', color: '#94A3B8' },
       ];
 
@@ -2084,6 +2340,13 @@
         } else {
           document.getElementById('ledgerBudgetInfo').textContent =
             `${ledgerMonth} 支出占预算 ${viewUsedPct}% · 月预算 ¥${Math.round(budget)}`;
+        }
+        const bFill = document.getElementById('budgetBarFill');
+        if (bFill) {
+          bFill.style.width = `${Math.min(100, Math.max(0, viewUsedPct))}%`;
+          bFill.style.background = viewUsedPct >= 100
+            ? 'var(--orange)'
+            : (viewUsedPct >= 80 ? 'var(--amber)' : 'linear-gradient(90deg, var(--accent-strong), var(--accent))');
         }
 
         // Category breakdown bars
@@ -2247,6 +2510,7 @@
         document.getElementById('ledgerAmountInput').value = '';
         document.getElementById('ledgerNoteInput').value = '';
         playSfx('complete');
+        triggerFairyBlink();
         spawnToast(`已记${ledgerKind === 'income' ? '收入' : '支出'} ¥${formatMoney(amount)}`, document.getElementById('btnAddLedger'));
         saveState();
         renderHUD();
@@ -2256,6 +2520,25 @@
       // =======================================================================
       // Navigation, Modals, Theme, Backup & Clock
       // =======================================================================
+      const FAIRY_LINES = [
+        'H.D.D. 视觉通道在线，随时待命',
+        '待办队列已校准，请按优先级推进',
+        '体重曲线与减脂进度正在持续追踪',
+        '本月现金流与预算监控一切正常',
+        'MUSE 核心运行稳定 · 离线存储已同步',
+      ];
+      let fairyLineIdx = 0;
+      const fairyEyeBtn = document.getElementById('btnFairyEye');
+      if (fairyEyeBtn) {
+        fairyEyeBtn.addEventListener('click', () => {
+          playSfx('click');
+          triggerFairyBlink();
+          const line = FAIRY_LINES[fairyLineIdx % FAIRY_LINES.length];
+          fairyLineIdx += 1;
+          spawnToast(`MUSE ▸ ${line}`, fairyEyeBtn);
+        });
+      }
+
       function switchTab(tab) {
         if (!['tasks', 'health', 'ledger'].includes(tab)) return;
         currentTab = tab;
@@ -2280,6 +2563,7 @@
       document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
           playSfx('click');
+          triggerFairyBlink();
           switchTab(btn.dataset.jumpTab);
         });
       });
