@@ -1,130 +1,50 @@
-# LIFE-OS // 个人战术 RPG 终端 — 项目交接与长期执行文档
+# MUSE // 个人助理终端 — 长期维护与交接文档
 
-> **文档生成时间**：2026-12-13  
-> **当前阶段**：v1 本地交互预览与可部署 PWA 工程已就绪，待用户验收反馈后执行 Cloudflare 首次上线与 iPhone 真机装机。
+> 本文档用于在仓库与会话间同步 **MUSE // 个人助理终端** 的核心架构、存储协议、发布流程与开发规范。
 
----
+## 1. 项目概览
 
-## 1. 项目目标与背景
+- **项目名称**: MUSE // 个人助理终端（`MUSE`）
+- **定位**: 离线优先个人助理 PWA（专注三大核心模块：**待办 / 健康减脂 / 资产记账**）
+- **在线地址**: https://wasurejio.github.io/life-rpg-terminal/
+- **GitHub 仓库**: https://github.com/Wasurejio/life-rpg-terminal (`main` 分支部署 GitHub Pages)
+- **存储键值**: `localStorage['life_os_rpg_v1']`（完全本地持久化，支持旧版存档无缝迁移）
 
-### 1.1 项目定位
-- **项目名称**：`LIFE-OS // 个人战术 RPG 终端`（`LIFE-OS // RL-04`）
-- **核心目标**：为 **Windows 开发 + iPhone 使用** 的个人场景，打造一款**零成本、零广告、可离线运行、外观接近原生 iOS 应用**的现实生活游戏化（RPG）任务与属性管理终端。
+## 2. 核心架构清单
 
-### 1.2 用户痛点与项目起源
-- **硬件与成本约束**：主力机为 Windows PC，日常移动设备为 iPhone；没有 macOS 编译环境，不希望购买云服务器，也不打算为了个人自用软件购买每年 688 元的苹果开发者账号或高价 AI 视频/代码重度订阅。
-- **能力验证与选型演进**：
-  1. 本次对话从 AI 模型与工具生产力对比切入，明确了“普通用户无需为重度工程型付费订阅焦虑，AI 最大杠杆在于直接把创意变成可精确控制、零后续成本复用的代码产品”。
-  2. 通过两个纯代码前端原型验证了不用 AI 生图/生视频额度即可实现的工业级动效上限：
-     - **莱茵生命风 60fps 科技开场动画**（Canvas 2D + 3D 透视投影 + 弹簧物理 + Web Audio 合成音效）；
-     - **流萤插画 2.5D 动态壁纸着色器**（WebGL 1.0 UV 分区位移 + 呼吸/眨眼/风吹/视差 + 大气粒子）。
-  3. 确定通过 **PWA（渐进式网页应用）+ Cloudflare 免费托管** 彻底打通 Windows 到 iPhone 的零成本发版路径。
-  4. 最终选定**现实生活「RPG 任务 & 属性面板」**作为首个落地应用，将早睡、饮水、锻炼、深度学习、番茄专注等日常行为包装成游戏化的日常委托、主线任务、五维雷达图与信用点奖励体系。
+| 文件 | 职责 | 关键约定 |
+| --- | --- | --- |
+| `index.html` | 单文件终端应用（HTML + CSS + JS） | 零外部 CDN/字体依赖；深色战术黑 / 浅色莱茵白双主题；字号 >= 12px |
+| `manifest.json` | PWA 安装配置 | `display: standalone`，`short_name: MUSE`，`start_url: ./index.html` |
+| `sw.js` | Service Worker 离线缓存 | 当前版本 **`life-os-v9`**；HTML/Manifest 走 Network-First，`controllerchange` 自动重载 |
+| `icon.svg` / `icon-512.png` / `apple-touch-icon.png` | PWA & iOS 桌面图标 | PNG 尺寸 `512x512` 与 `180x180` |
 
----
+## 3. 模块状态
 
-## 2. 已确定的方案、架构与关键决策
+| 模块 | Tab ID | 核心能力 | 当前状态 |
+| --- | --- | --- | --- |
+| **顶部 HUD 简报** | `#museBriefing` | 动态汇总今日剩余待办、减脂差值、本月预算余量；点击三枚状态胶囊可直达对应模块 | 已上线 |
+| **待办 (`TASKS`)** | `#tabTasks` | 每日重复（跨日自动重置）与单次待办，按 `日常 / 减脂 / 财务` 分类与状态筛选 | 已上线 |
+| **健康减脂 (`HEALTH`)** | `#tabHealth` | BMI 评估、减脂进度条、SVG 体重趋势折线图（含目标线）、最近称重删改、快捷微调、睡眠打卡与 7 日柱状图、目标配置弹窗 | 已上线 |
+| **资产记账 (`ASSETS`)** | `#tabLedger` | 月度收支汇总、月预算管理、支出/收入快速录入、分类占比条、流水筛选删除与 JSON 存档导入/导出 | 已上线 |
 
-| 决策维度 | 最终选定方案 | 决策原因与关键考量 |
-| :--- | :--- | :--- |
-| **应用形态** | **离线优先 PWA**（iPhone Safari「分享 → 添加到主屏幕」） | 免 Mac、免苹果开发者账号年费、免 7 天自签重签；支持 `standalone` 全屏无地址栏、Safe-Area 刘海/灵动岛适配与离线运行。 |
-| **前端技术栈 (v1)** | **纯原生内联 HTML + CSS + SVG + JavaScript**（零外部 CDN） | 杜绝海外 CDN 阻断与弱网白屏，确保 iPhone 开飞行模式也能秒开；所有图标、五维雷达图、专注圆环与弹窗均为内联矢量/DOM 实现。 |
-| **本地持久化** | **`localStorage` (`life_os_rpg_v1`) + JSON 导入/导出** | 零后端即可完整保存全部任务、属性、连击天数、7 日走势与奖励商店，同时提供一键导出/导入备份防丢。 |
-| **托管与云端路线** | **Cloudflare 免费托管**（已接入 Cloudflare 插件） | 静态资源托管永久免费、自动 HTTPS；后续若需 Windows ↔ iPhone 云端同步，可平滑升级接入 Cloudflare Workers + KV / D1。 |
-| **部署 CLI 策略** | 新 Cloudflare 项目优先使用官方 **`cf` CLI** | 遵循 Cloudflare 技能规范；本机 Node `v26.14.0` 已满足 `cf` 对 Node 22.18+ 的运行要求（当前尚未安装 `cf`，将在部署阶段按需安装）。 |
-| **视觉与交互风格** | **莱茵生命工业科技 HUD + 弹性动效** | 支持「战术黑 `#0B0D10` + 荧光绿 `#B8F200` + 警示橙 `#FF4D1A`」与「莱茵白 `#F2F3EE` + `#76BD00` + `#FF4D1A`」一键切换；使用切角（`clip-path`）、弹簧阻尼贝塞尔曲线（`cubic-bezier(0.22, 1.4, 0.36, 1)`）与 Web Audio API 合成拟音。 |
-| **核心功能闭环** | `真实指标录入 + 资产流水` → `0–100 基准指数 / 五维雷达`；`委托打卡` → `今日待办与连击` | 五维属性改为真实单位驱动：`FIT 体能`（BMI）、`SLP 作息`（近 7 日睡眠 `h`）、`LIT 阅读`（近 7 日累计 `min`）、`OUT 出行`（进度占位，待同步户外规则）、`FIN 财务`（自动联动资产页月预算剩余率）；去掉虚假 `XP`，HUD 右上角展示五维综合状态分 `IDX`。 |
+## 4. 存储协议与迁移规范
 
----
+- 核心数据结构：
+  - `operatorName`: 助理称呼（默认 `'MUSE // 个人助理'`）
+  - `monthlyBudget`: 月支出预算（默认 `3000`，最低 `100`）
+  - `health`: `{ heightCm, startWeightKg, targetWeightKg, weightLogs: { 'YYYY-MM-DD': number }, sleepLogs: { 'YYYY-MM-DD': number } }`
+  - `quests`: `[{ id, title, type: 'daily' | 'once', cat: 'todo' | 'health' | 'finance', done }]`
+  - `ledger`: `[{ id, kind: 'expense' | 'income', amount, category, note, date, createdAt }]`
+- `normalizeState()` 须保持对历史版本备份及旧版 `localStorage` 数据的向后兼容：
+  - 旧版 `OPERATOR // 01` 默认称呼自动升级为 `MUSE // 个人助理`，自定义称呼予以保留
+  - 旧版 `quests[].type === 'main'` 迁移为 `'once'`，旧 `attr` 映射至 `todo / health / finance` 并剥离残留字段
+  - 旧版 `metrics.body` 与 `metrics.sleepLogs` 自动迁移至 `health.*`，`metrics.monthlyBudget` 提升至顶层 `monthlyBudget`
+  - 用户主动清空得到的 `{}` 日志对象必须保留，不得回填演示默认值
 
-## 3. 当前进度与已有产出（代码 / 文件 / 链接）
+## 5. 发布与同步工作流
 
-### 3.1 本地环境与账号连通状态
-- **本地运行环境**（已检测）：
-  - 可用工具：`node v26.14.0`、`npm`、`npx`、`git`、`python` / `python3`
-  - 未安装工具：`cf`、`wrangler`、`gh`、`ffmpeg`
-- **Cloudflare 接入状态**：
-  - 已安装插件 `antigravity-plugins-partners/plugin/cloudflare`
-  - Cloudflare MCP `whoami` 验证通过，已连接账号：`<configured-cloudflare-account>`
-
-### 3.2 可部署 PWA 主工程（已托管于 GitHub `Wasurejio/life-rpg-terminal`）
-该目录下 6 个核心文件构成完整可部署的离线 PWA 工程，已通过 `JSON.parse`、`node --check` 与 JS 语法检查：
-
-| 文件 | 作用说明 | 链接 |
-| :--- | :--- | :--- |
-| `index.html` | 完整应用主页面（HUD 面板、委托页、真实指标属性页、资产收支页、本地存档管理、SW 注册） | [index.html](./index.html) |
-| `manifest.json` | PWA 应用清单（`LIFE-OS // 个人RPG终端`，`standalone` 模式，暗夜主题色 `#0B0D10`，含 SVG/PNG 图标） | [manifest.json](./manifest.json) |
-| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v8'`，HTML Network-First + 静态资源 Cache-First） | [sw.js](./sw.js) |
-| `icon.svg` | 512×512 莱茵生命几何风格矢量图标 | [icon.svg](./icon.svg) |
-| `icon-512.png` | 512×512 PNG 应用图标（PWA/跨平台兼容） | [icon-512.png](./icon-512.png) |
-| `apple-touch-icon.png` | 180×180 PNG iOS 桌面图标（全出血 `#0B0D10` 背景适配 SpringBoard 圆角裁剪） | [apple-touch-icon.png](./apple-touch-icon.png) |
-
-### 3.3 交互预览与前期技术原型（Artifacts）
-
-| 产出名称 | 说明 | 链接 |
-| :--- | :--- | :--- |
-| `life_rpg_preview.html` | LIFE-OS 侧边栏手机屏比例交互预览版（无 SW 依赖，使用 `life_os_rpg_preview_v1` 存储键） | [life_rpg_preview.html](./artifacts/life_rpg_preview.html) |
-| `rhine_lab_intro.html` | 12 秒 60fps 莱茵生命风纯代码科技开场动画（含进度拖拽、Web Audio 音效与 WebM 导出） | [rhine_lab_intro.html](./artifacts/rhine_lab_intro.html) |
-| `firefly_live.html` | 基于用户上传流萤插画的 WebGL 1.0 2.5D 动态着色器原型（含全身/特写切换、风力调节、WebM 导出） | [firefly_live.html](./artifacts/firefly_live.html) |
-
-### 3.4 当前功能清单状态
-
-| 模块 | 状态 | 已实现 / 待补充细节 |
-| :--- | :---: | :--- |
-| 操作员 HUD 面板 | 已完成 | 代号点击修改、五维综合状态分 `IDX`、今日委托完成进度条、连击天数、累计完成次数、本月支出统计 |
-| 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、按五维维度标签分类、新建/删除、跨天自动重置（已移除虚假 XP） |
-| 属性统计（`STATS`） | 已完成 | 0–100 基准 SVG 五维雷达图（`FIT`/`SLP`/`LIT`/`OUT`/`FIN`）、真实单位指标条、快捷指标录入面板、近 7 日睡眠/阅读/委托切换监测图（已按反馈移除战术勋章墙） |
-| 资产与收支（`ASSETS`） | 已完成 | 支出/收入录入、快捷金额、分类标签、按月切换收支结余、本月预算条（联动 `FIN`）、支出结构占比、流水筛选删除、JSON 导入/导出/重置 |
-| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v8`） |
-| 线上部署 | 已上线 GitHub Pages | 已发布至 `https://wasurejio.github.io/life-rpg-terminal/`，待 iPhone 真机「添加到主屏幕」及后续可选 Cloudflare Pages 部署 |
-
----
-
-## 4. 未完成事项与后续里程碑计划
-
-### M1 · v1 体验验收与 iOS 装机前准备（当前进行中）
-- [ ] 收集用户对 `index.html` / 预览版的手感与界面微调需求（如预设任务、属性命名、数值平衡、配色细节）。
-- [x] 从 `icon.svg` 导出或生成 iOS 兼容的 **180×180 PNG (`apple-touch-icon.png`)** 与 **512×512 PNG (`icon-512.png`)**，同步更新 `index.html`、`manifest.json` 与 `sw.js` 缓存列表（`life-os-v2`），确保 iPhone 主屏幕图标清晰显示。
-
-### M2 · Cloudflare 首次部署与 iPhone 真机闭环
-- [ ] 按项目规范部署至 Cloudflare（安装 `cf` CLI 或通过 Cloudflare MCP/Pages 部署静态工程），拿到线上 HTTPS 地址。
-- [ ] 在 iPhone Safari 真机打开并执行 **「分享 → 添加到主屏幕」**，验收：
-  - 全屏无地址栏、顶部灵动岛/底部手势条安全区无遮挡；
-  - 开启飞行模式后离线打开与读写正常；
-  - 评估默认免费子域名（`*.workers.dev` / `*.pages.dev`）在日常网络下的打开速度，如确需国内完全免代理直连再评估绑定个人域名。
-
-### M3 · 日常使用增强与个性化（v1.2）
-- [ ] 支持**原地编辑**已有委托和奖励条目，以及自定义奖励删除功能。
-- [ ] 增加**补给兑换流水记录**、**专注历史列表**与**月度自律热力图**。
-- [ ] **视觉联动可选包**：允许在设置中上传一张个人喜欢的角色立绘并存入本地（IndexedDB），复用 `firefly_live.html` 的轻量化 2.5D 呼吸/视差效果作为专注模式或面板背景。
-
-### M4 · 多端云同步与通知提醒（v2.0 长期可选）
-- [ ] 利用已接入的 Cloudflare 生态（Workers + KV 或 D1），增加带简易口令鉴权的个人云端同步接口，实现 Windows 浏览器与 iPhone 主屏幕 PWA 数据互通。
-- [ ] 探索 iOS 16.4+ PWA Web Push，实现每日任务截止前提醒或专注倒计时结束通知。
-
----
-
-## 5. 长期执行需要遵守的规范、约束和偏好
-
-### 5.1 成本与依赖铁律
-1. **坚持零固定成本**：优先利用 Cloudflare 免费额度与纯浏览器本地存储，不引入需要长期月付的第三方数据库或商用 SDK。
-2. **零外部运行时依赖（核心 PWA）**：主应用 `index.html` 保持自包含（内联 CSS/JS/SVG），不引入外部字体或 CDN 脚本，确保国内网络与离线环境的绝对可用性。
-
-### 5.2 PWA 缓存与发版同步规范
-1. **每次修改必升缓存版本号**：只要改动了 `index.html`、`manifest.json` 或图标文件，**必须同步递增 `sw.js` 中的 `CACHE_NAME`**（例如 `life-os-v1` → `life-os-v2`），否则 iPhone 已安装的主屏幕 App 会长期命中旧缓存而看不到更新。
-2. **源码与预览一致**：若在后续迭代中修改功能，需注意保持主工程 `scratch/life-rpg-terminal/index.html` 为权威版本，预览页按需同步。
-3. **数据结构向后兼容**：新增 `state` 字段时必须在 `loadState()` 中做好默认值合并（`{ ...createDefaultState(), ...parsed }`），不得破坏用户已积累的本地存档。
-
-### 5.3 Cloudflare 开发与安全约束
-1. **遵循已加载的 Cloudflare 规则与 `cf-cli` 技能**：
-   - 新项目未存在 `wrangler.*` 配置时优先使用 `cf` CLI；
-   - 保持 Workers `compatibility_date` 为最新日期；
-   - 若上线后端同步 Worker，需配置 `observability.enabled = true` 与 `observability.traces.enabled = true`。
-2. **禁止泄露敏感凭据**：任何 Cloudflare API Token、KV/D1 密钥或个人同步口令严禁明文写入前端 HTML 或公开仓库；后端写接口必须先加鉴权再上线。
-
-### 5.4 本地工作区与平台习惯
-1. **建议工作区**：后续继续开发本项目时，建议在 IDE 中将 `<local-windows-workspace>/life-rpg-terminal` 设为活动工作区。
-2. **Windows PowerShell 5.1 兼容**：运行本地校验/部署命令时使用分号 `;` 与 `$LASTEXITCODE` 检查，不使用 bash 风格的 `&&` / `||`。
-3. **设计语言与沟通偏好**：
-   - 视觉延续**莱茵生命工业科技风（高对比、切角边框、等宽数字、弹簧回弹、低信息噪音）**，界面操作保持单手拇指热区友好与 ≥12px 可读字号；
-   - 协作方式保持**先跑通可交互原型、再按真机体验微调**，对纯代码能力与 AI 生成边界保持清晰务实的预期管理。
+1. 修改 `index.html` 或 `manifest.json` 时，**必须**同步递增 `sw.js` 中的 `CACHE_NAME`（如 `life-os-v9` → `life-os-v10`）。
+2. 检查仓库内不得包含任何个人隐私信息（手机号、个人邮箱等）或失效模块残留。
+3. 使用 Node `vm` 单测验证核心减脂统计/迁移逻辑，并用 390px 移动端无头浏览器截图检查三页签排版。
+4. 同步镜像副本 `/home/antigravity/life-rpg-terminal/` 与 `/home/antigravity/PROJECT_HANDOFF.md`（若环境存在）后推送 GitHub `main` 并确认 GitHub Pages 构建为 `built`。

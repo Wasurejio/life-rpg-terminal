@@ -1,22 +1,26 @@
-# LIFE-OS // 个人战术 RPG 终端
+# MUSE // 个人助理终端
 
-零成本、零外部运行时依赖的离线优先（Offline-First）个人生活管理 PWA，支持通过 iPhone Safari「分享 → 添加到主屏幕」以接近原生应用的 `standalone` 模式运行。
+轻量、离线优先、零外部运行依赖的个人助理 PWA Web App（支持 iPhone「添加到主屏幕」全屏独立运行）。
 
-## 核心特性
-- **零依赖纯原生前端**：单页自包含 HTML + CSS + SVG + JavaScript，无外部 CDN 或字体请求，飞行模式下亦可秒开。
-- **委托管理（Quests）**：支持「每日委托（跨天自动重置）」与「主线任务」，按五维标签分类筛选、新建与删除，纯待办无虚假加分。
-- **五维属性面板（Stats）**：以真实物理单位与健康/目标基准折算 0–100 指数并绘制 SVG 五维雷达图：`FIT 体能`（身高体重 BMI 基准）、`SLP 作息`（近 7 日睡眠时长）、`LIT 阅读`（近 7 日累计阅读分钟）、`OUT 出行`（户外进度占位，待同步规则）、`FIN 财务`（联动资产页本月预算剩余率）；内置指标快捷录入与近 7 日监测图表。
-- **资产与收支（Assets）**：支持支出/收入快速录入、快捷金额、分类标签、按月收支结余与预算消耗统计、支出结构占比与流水明细管理，配合本地 `localStorage` + JSON 一键导入/导出备份。
-- **双主题切换**：支持「战术黑（`#0B0D10` + `#B8F200`）」与「莱茵白（`#F2F3EE` + `#76BD00`）」及 Web Audio 合成拟音。
+- **在线访问**: https://wasurejio.github.io/life-rpg-terminal/
+- **仓库地址**: https://github.com/Wasurejio/life-rpg-terminal
+
+## 核心三大模块
+
+1. **待办 (`TASKS`)**
+   - 支持 **每日重复**（跨天自动重置完成状态）与 **单次待办**
+   - 分类筛选（全部 / 每日 / 单次 / 已完成）与模块标签（日常 / 减脂 / 财务）
+2. **健康与减脂 (`HEALTH`)**
+   - 减脂进度看板：BMI 自动计算与区间徽章、起始体重 / 当前体重 / 目标体重进度条、已减与距目标差值
+   - SVG 体重趋势折线图（含目标参考虚线与近期称重历史删改）
+   - 快捷体重录入（含 `±0.1kg / ±0.2kg / -0.5kg` 微调）与每日睡眠时长记录 + 近 7 日睡眠柱状图
+3. **资产与记账 (`ASSETS`)**
+   - 按月浏览收支流水：本月流出、流入、净结余与预算剩余状态
+   - 支出 / 收入快捷记账、分类占比条、流水筛选删除与 JSON 备份导出/导入/重置
 
 ## 工程结构
-- `index.html` — 主应用（含内联样式、SVG 与交互逻辑）
-- `manifest.json` — PWA 应用清单
-- `sw.js` — 离线 Service Worker（HTML/清单采用 Network-First，静态资源 Cache-First，当前版本：`life-os-v8`）
-- `icon.svg` / `icon-512.png` / `apple-touch-icon.png` — 应用与 iOS 主屏幕图标
-- [PROJECT_HANDOFF.md](./PROJECT_HANDOFF.md) — 项目里程碑与长期开发规范
 
-## iPhone 装机方式
-1. 在 Safari 打开线上部署地址（GitHub Pages 或 Cloudflare Pages）。
-2. 点击底部「分享」按钮 → 选择「添加到主屏幕」。
-3. 从桌面图标启动即可全屏离线运行。
+- `index.html` — 完整前端应用（内联样式、SVG 图表、WebAudio 音效与离线状态机）
+- `manifest.json` — PWA 清单（名称 `MUSE // 个人助理终端`、`standalone` 全屏显示、图标映射）
+- `sw.js` — Service Worker 离线缓存（`life-os-v9`，HTML/Manifest 采用 Network-First + 自动刷新，图标采用 Cache-First）
+- `icon.svg` / `icon-512.png` / `apple-touch-icon.png` — 应用图标资源

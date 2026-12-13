@@ -1,7 +1,7 @@
 {
-  "name": "LIFE-OS // 个人RPG终端",
-  "short_name": "LIFE-OS",
-  "description": "莱茵生命工业科技风个人生活RPG任务与属性面板",
+  "name": "MUSE // 个人助理终端",
+  "short_name": "MUSE",
+  "description": "离线优先个人助理：待办、健康减脂与资产记账",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0B0D10",
