@@ -54,7 +54,7 @@
 | :--- | :--- | :--- |
 | `index.html` | 完整应用主页面（HUD 面板、委托页、属性页、记账小助手页、本地存档管理、SW 注册） | [index.html](./index.html) |
 | `manifest.json` | PWA 应用清单（`LIFE-OS // 个人RPG终端`，`standalone` 模式，暗夜主题色 `#0B0D10`，含 SVG/PNG 图标） | [manifest.json](./manifest.json) |
-| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v5'`，Cache-First 策略与旧缓存清理） | [sw.js](./sw.js) |
+| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v6'`，Cache-First 策略与旧缓存清理） | [sw.js](./sw.js) |
 | `icon.svg` | 512×512 莱茵生命几何风格矢量图标 | [icon.svg](./icon.svg) |
 | `icon-512.png` | 512×512 PNG 应用图标（PWA/跨平台兼容） | [icon-512.png](./icon-512.png) |
 | `apple-touch-icon.png` | 180×180 PNG iOS 桌面图标（全出血 `#0B0D10` 背景适配 SpringBoard 圆角裁剪） | [apple-touch-icon.png](./apple-touch-icon.png) |
@@ -75,7 +75,7 @@
 | 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、6 条预设任务、新建委托、跨天自动重置、浮动 `+XP` 跳字、删除 |
 | 属性统计（`STATS`） | 已完成 | SVG 五维能力雷达图、5 条弹性属性进度条、近 7 日经验柱状图、6 枚动态战术勋章 |
 | 记账小助手（`LEDGER`） | 已完成 | 支出/收入录入、快捷金额、分类标签、按月切换收支结余、分类支出占比条、流水筛选删除、JSON 导入/导出/重置 |
-| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v5`） |
+| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v6`） |
 | 线上部署 | 已上线 GitHub Pages | 已发布至 `https://wasurejio.github.io/life-rpg-terminal/`，待 iPhone 真机「添加到主屏幕」及后续可选 Cloudflare Pages 部署 |
 
 ---
