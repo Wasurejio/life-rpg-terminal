@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-os-v6';
+const CACHE_NAME = 'life-os-v7';
 const ASSETS = [
   './',
   './index.html',

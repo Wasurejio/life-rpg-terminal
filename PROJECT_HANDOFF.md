@@ -33,7 +33,7 @@
 | **托管与云端路线** | **Cloudflare 免费托管**（已接入 Cloudflare 插件） | 静态资源托管永久免费、自动 HTTPS；后续若需 Windows ↔ iPhone 云端同步，可平滑升级接入 Cloudflare Workers + KV / D1。 |
 | **部署 CLI 策略** | 新 Cloudflare 项目优先使用官方 **`cf` CLI** | 遵循 Cloudflare 技能规范；本机 Node `v26.14.0` 已满足 `cf` 对 Node 22.18+ 的运行要求（当前尚未安装 `cf`，将在部署阶段按需安装）。 |
 | **视觉与交互风格** | **莱茵生命工业科技 HUD + 弹性动效** | 支持「战术黑 `#0B0D10` + 荧光绿 `#B8F200` + 警示橙 `#FF4D1A`」与「莱茵白 `#F2F3EE` + `#76BD00` + `#FF4D1A`」一键切换；使用切角（`clip-path`）、弹簧阻尼贝塞尔曲线（`cubic-bezier(0.22, 1.4, 0.36, 1)`）与 Web Audio API 合成拟音。 |
-| **核心功能闭环** | `委托打卡` → `EXP / 五维属性雷达`；`记账小助手` → `月度收支 / 分类分布` | 五维属性固定为 `STR 体能`、`INT 智识`、`FOC 专注`、`VIT 作息`、`CHA 探索`；去除等级晋升与信用点兑换商店，第 3 页改为离线记账小助手（收支统计、分类分布与流水管理）。 |
+| **核心功能闭环** | `真实指标录入 + 资产流水` → `0–100 基准指数 / 五维雷达`；`委托打卡` → `今日待办与连击` | 五维属性改为真实单位驱动：`FIT 体能`（BMI）、`SLP 作息`（近 7 日睡眠 `h`）、`LIT 阅读`（近 7 日累计 `min`）、`OUT 出行`（进度占位，待同步户外规则）、`FIN 财务`（自动联动资产页月预算剩余率）；去掉虚假 `XP`，HUD 右上角展示五维综合状态分 `IDX`。 |
 
 ---
 
@@ -52,9 +52,9 @@
 
 | 文件 | 作用说明 | 链接 |
 | :--- | :--- | :--- |
-| `index.html` | 完整应用主页面（HUD 面板、委托页、属性页、记账小助手页、本地存档管理、SW 注册） | [index.html](./index.html) |
+| `index.html` | 完整应用主页面（HUD 面板、委托页、真实指标属性页、资产收支页、本地存档管理、SW 注册） | [index.html](./index.html) |
 | `manifest.json` | PWA 应用清单（`LIFE-OS // 个人RPG终端`，`standalone` 模式，暗夜主题色 `#0B0D10`，含 SVG/PNG 图标） | [manifest.json](./manifest.json) |
-| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v6'`，Cache-First 策略与旧缓存清理） | [sw.js](./sw.js) |
+| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v7'`，HTML Network-First + 静态资源 Cache-First） | [sw.js](./sw.js) |
 | `icon.svg` | 512×512 莱茵生命几何风格矢量图标 | [icon.svg](./icon.svg) |
 | `icon-512.png` | 512×512 PNG 应用图标（PWA/跨平台兼容） | [icon-512.png](./icon-512.png) |
 | `apple-touch-icon.png` | 180×180 PNG iOS 桌面图标（全出血 `#0B0D10` 背景适配 SpringBoard 圆角裁剪） | [apple-touch-icon.png](./apple-touch-icon.png) |
@@ -71,11 +71,11 @@
 
 | 模块 | 状态 | 已实现 / 待补充细节 |
 | :--- | :---: | :--- |
-| 操作员 HUD 面板 | 已完成 | 代号点击修改、累计 XP 徽标、今日委托完成进度条、连击天数、累计完成次数、本月支出统计 |
-| 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、6 条预设任务、新建委托、跨天自动重置、浮动 `+XP` 跳字、删除 |
-| 属性统计（`STATS`） | 已完成 | SVG 五维能力雷达图、5 条弹性属性进度条、近 7 日经验柱状图、6 枚动态战术勋章 |
-| 记账小助手（`LEDGER`） | 已完成 | 支出/收入录入、快捷金额、分类标签、按月切换收支结余、分类支出占比条、流水筛选删除、JSON 导入/导出/重置 |
-| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v6`） |
+| 操作员 HUD 面板 | 已完成 | 代号点击修改、五维综合状态分 `IDX`、今日委托完成进度条、连击天数、累计完成次数、本月支出统计 |
+| 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、按五维维度标签分类、新建/删除、跨天自动重置（已移除虚假 XP） |
+| 属性统计（`STATS`） | 已完成 | 0–100 基准 SVG 五维雷达图（`FIT`/`SLP`/`LIT`/`OUT`/`FIN`）、真实单位指标条、快捷指标录入面板、近 7 日睡眠/阅读/委托切换监测图、6 枚真实里程碑勋章 |
+| 资产与收支（`ASSETS`） | 已完成 | 支出/收入录入、快捷金额、分类标签、按月切换收支结余、本月预算条（联动 `FIN`）、支出结构占比、流水筛选删除、JSON 导入/导出/重置 |
+| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v7`） |
 | 线上部署 | 已上线 GitHub Pages | 已发布至 `https://wasurejio.github.io/life-rpg-terminal/`，待 iPhone 真机「添加到主屏幕」及后续可选 Cloudflare Pages 部署 |
 
 ---

@@ -460,6 +460,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .radar-wrap {
@@ -472,13 +474,14 @@
     .attr-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .attr-row-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 12px;
       margin-bottom: 4px;
       font-weight: 700;
@@ -495,6 +498,38 @@
       height: 100%;
       width: 0%;
       transition: width 0.72s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .attr-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .metric-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .metric-panel-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .metric-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .week-bars {
@@ -589,6 +624,18 @@
       font-size: 15px;
       font-weight: 800;
       word-break: break-all;
+    }
+
+    .budget-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      flex-wrap: wrap;
     }
 
     .ledger-kind-tabs {
@@ -767,7 +814,7 @@
             <span style="font-size:12px; color: var(--muted);">✎</span>
           </button>
         </div>
-        <div id="totalXpBadge" class="lv-badge chamfer-sm mono">0 XP</div>
+        <div id="indexScoreBadge" class="lv-badge chamfer-sm mono">IDX 0</div>
       </div>
 
       <div class="xp-wrap">
@@ -804,19 +851,119 @@
     <!-- TAB 2: STATS -->
     <main id="tabStats" class="hidden">
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>五维能力雷达 // 5-AXIS RADAR</span><span>REAL-TIME</span></h2>
+        <h2 class="sec-title mono"><span>五维状态雷达 // 5-AXIS INDEX</span><span id="radarIdxText">IDX 0 / 100</span></h2>
         <div class="radar-wrap">
           <svg id="radarSvg" width="280" height="250" viewBox="0 0 280 250"></svg>
         </div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>弹性属性面板 // ATTRIBUTES</span><span>SPRING UI</span></h2>
+        <h2 class="sec-title mono"><span>真实指标面板 // REAL METRICS</span><span>0–100 NORM</span></h2>
         <div id="attrList" class="attr-list"></div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>近 7 日经验走势 // 7-DAY XP</span><span id="weekTotalXp">0 XP</span></h2>
+        <h2 class="sec-title mono"><span>指标快捷录入 // METRIC TELEMETRY</span><span>REAL DATA</span></h2>
+        <div class="metric-tabs">
+          <button class="chip-btn active" data-metric-tab="fit" type="button">体能 FIT</button>
+          <button class="chip-btn" data-metric-tab="slp" type="button">作息 SLP</button>
+          <button class="chip-btn" data-metric-tab="lit" type="button">阅读 LIT</button>
+          <button class="chip-btn" data-metric-tab="out" type="button">出行 OUT</button>
+          <button class="chip-btn" data-metric-tab="fin" type="button">预算 FIN</button>
+        </div>
+
+        <form id="metricPanelFit" class="metric-panel">
+          <div class="metric-panel-note">基于亚洲成人健康 BMI 基准 (18.5–23.9，理想中心 21.2) 折算 0–100 指数。</div>
+          <div class="metric-grid-2">
+            <div>
+              <label class="field-label" for="fitHeightInput">身高 (cm)</label>
+              <input id="fitHeightInput" class="input mono" type="number" step="0.5" min="100" max="240" required />
+            </div>
+            <div>
+              <label class="field-label" for="fitWeightInput">体重 (kg)</label>
+              <input id="fitWeightInput" class="input mono" type="number" step="0.1" min="25" max="250" required />
+            </div>
+          </div>
+          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">保存体测 // SAVE BMI</button>
+        </form>
+
+        <form id="metricPanelSlp" class="metric-panel hidden">
+          <div class="metric-panel-note">取近 7 日已记录睡眠均值，7.0–8.5h/日为健康满分基准。</div>
+          <div class="metric-grid-2">
+            <div>
+              <label class="field-label" for="slpDateInput">日期</label>
+              <input id="slpDateInput" class="input mono" type="date" required />
+            </div>
+            <div>
+              <label class="field-label" for="slpHoursInput">睡眠时长 (h)</label>
+              <input id="slpHoursInput" class="input mono" type="number" step="0.5" min="0" max="24" placeholder="7.5" required />
+            </div>
+          </div>
+          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
+            <button class="chip-btn mono" data-slp-quick="6" type="button">6h</button>
+            <button class="chip-btn mono" data-slp-quick="7" type="button">7h</button>
+            <button class="chip-btn mono" data-slp-quick="7.5" type="button">7.5h</button>
+            <button class="chip-btn mono" data-slp-quick="8" type="button">8h</button>
+            <button class="chip-btn mono" data-slp-quick="8.5" type="button">8.5h</button>
+          </div>
+          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">记录睡眠 // LOG SLEEP</button>
+        </form>
+
+        <div id="metricPanelLit" class="metric-panel hidden">
+          <div class="metric-panel-note">近 7 日累计阅读时长对比周目标计算达标率，支持快速累加今日时长。</div>
+          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
+            <button class="chip-btn mono" data-lit-add="15" type="button">+15m</button>
+            <button class="chip-btn mono" data-lit-add="30" type="button">+30m</button>
+            <button class="chip-btn mono" data-lit-add="45" type="button">+45m</button>
+            <button class="chip-btn mono" data-lit-add="60" type="button">+60m</button>
+          </div>
+          <form id="metricReadAddForm" class="inline-form" style="margin-top:0; margin-bottom:10px;">
+            <input id="litMinInput" class="input mono" type="number" min="1" max="600" placeholder="今日新增阅读分钟数" style="flex:2; min-width:140px;" required />
+            <button class="btn-primary chamfer-sm" type="submit">计入阅读</button>
+          </form>
+          <form id="metricReadGoalForm" class="inline-form" style="margin-top:0;">
+            <input id="litGoalInput" class="input mono" type="number" min="30" max="3000" step="10" placeholder="周目标 (min)" style="flex:2; min-width:140px;" required />
+            <button id="btnSetLitGoal" class="btn-secondary" type="submit">设周目标</button>
+          </form>
+        </div>
+
+        <form id="metricPanelOut" class="metric-panel hidden">
+          <div class="metric-panel-note">当前为手动占位进度，后续同步户外出行规则后自动替换为真实算法。</div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <div class="attr-row-head mono">
+              <span>当前进度</span>
+              <span id="outProgressVal" style="color:var(--accent);">35%</span>
+            </div>
+            <input id="outProgressInput" class="range-input" type="range" min="0" max="100" step="1" value="35" />
+          </div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <label class="field-label" for="outLabelInput">户外状态 / 备注</label>
+            <input id="outLabelInput" class="input" type="text" maxlength="36" placeholder="户外状态/说明，待后期同步规则" />
+          </div>
+          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">更新进度 // UPDATE</button>
+        </form>
+
+        <form id="metricPanelFin" class="metric-panel hidden">
+          <div class="metric-panel-note">FIN 财务自律指数直接联动「资产 / ASSETS」页本月支出，计算预算剩余比例。</div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <label class="field-label" for="finBudgetInput">本月支出预算 (¥)</label>
+            <input id="finBudgetInput" class="input mono" type="number" min="100" step="50" required />
+          </div>
+          <div id="finSyncInfo" class="metric-panel-note mono" style="color:var(--ink);"></div>
+          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">保存月预算 // SAVE BUDGET</button>
+        </form>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono">
+          <span>近 7 日监测 // 7-DAY TELEMETRY</span>
+          <span class="chip-row" style="gap:4px;">
+            <span id="weekSummaryText" style="color:var(--accent); margin-right:4px;">均 0.0h</span>
+            <button class="chip-btn active" data-week-mode="slp" type="button">睡眠 h</button>
+            <button class="chip-btn" data-week-mode="lit" type="button">阅读 m</button>
+            <button class="chip-btn" data-week-mode="quests" type="button">委托 次</button>
+          </span>
+        </h2>
         <div id="weekBars" class="week-bars"></div>
       </section>
 
@@ -850,6 +997,10 @@
             <div class="ledger-stat-lbl mono">净结余 // NET</div>
             <div id="ledgerMonthNet" class="ledger-stat-val mono" style="color:var(--accent);">+¥0.00</div>
           </div>
+        </div>
+        <div class="budget-strip mono">
+          <span id="ledgerBudgetInfo" style="color:var(--muted);">本月预算 ¥3000 · 已用 0% (FIN 100分)</span>
+          <button id="btnEditBudget" class="chip-btn mono" type="button">设预算</button>
         </div>
       </section>
 
@@ -949,23 +1100,15 @@
             </select>
           </div>
           <div>
-            <label class="field-label" for="qAttrInput">关联属性</label>
+            <label class="field-label" for="qAttrInput">关联维度</label>
             <select id="qAttrInput" class="select">
-              <option value="STR">STR · 体能</option>
-              <option value="INT">INT · 智识</option>
-              <option value="FOC">FOC · 专注</option>
-              <option value="VIT">VIT · 作息</option>
-              <option value="CHA">CHA · 探索</option>
+              <option value="FIT">FIT · 体能</option>
+              <option value="SLP">SLP · 作息</option>
+              <option value="LIT">LIT · 阅读</option>
+              <option value="OUT">OUT · 出行</option>
+              <option value="FIN">FIN · 财务</option>
             </select>
           </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="qDiffInput">难度评级</label>
-          <select id="qDiffInput" class="select">
-            <option value="normal">普通 (25 XP)</option>
-            <option value="hard">困难 (50 XP)</option>
-            <option value="epic">史诗 (100 XP)</option>
-          </select>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
           <button id="btnCancelAddQuest" class="btn-secondary" type="button">取消</button>
@@ -998,17 +1141,19 @@
       const STORAGE_KEY = 'life_os_rpg_v1';
 
       const ATTRS = [
-        { key: 'STR', name: '体能', color: '#FF4D1A' },
-        { key: 'INT', name: '智识', color: '#38BDF8' },
-        { key: 'FOC', name: '专注', color: '#B8F200' },
-        { key: 'VIT', name: '作息', color: '#34D399' },
-        { key: 'CHA', name: '探索', color: '#A78BFA' },
+        { key: 'FIT', name: '体能', color: '#FF4D1A' },
+        { key: 'SLP', name: '作息', color: '#34D399' },
+        { key: 'LIT', name: '阅读', color: '#38BDF8' },
+        { key: 'OUT', name: '出行', color: '#A78BFA' },
+        { key: 'FIN', name: '财务', color: '#B8F200' },
       ];
 
-      const DIFF_MAP = {
-        normal: { label: '普通', xp: 25 },
-        hard: { label: '困难', xp: 50 },
-        epic: { label: '史诗', xp: 100 },
+      const ATTR_MIGRATE = {
+        STR: 'FIT',
+        VIT: 'SLP',
+        INT: 'LIT',
+        CHA: 'OUT',
+        FOC: 'FIN',
       };
 
       function todayStr() {
@@ -1019,25 +1164,52 @@
         return `${y}-${m}-${day}`;
       }
 
+      function dateKeyOffset(offsetDays) {
+        const d = new Date();
+        d.setDate(d.getDate() - offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return { key: `${y}-${m}-${day}`, label: `${d.getMonth() + 1}/${d.getDate()}` };
+      }
+
+      function recentDateKeys(n) {
+        const keys = [];
+        for (let i = n - 1; i >= 0; i--) {
+          keys.push(dateKeyOffset(i).key);
+        }
+        return keys;
+      }
+
+      function isPlainObj(v) {
+        return !!v && typeof v === 'object' && !Array.isArray(v);
+      }
+
       function createDefaultState() {
         const today = todayStr();
         return {
           operatorName: 'OPERATOR // 01',
           theme: 'dark',
           sfx: false,
-          totalXp: 40,
           streak: 1,
           lastActiveDate: today,
           totalCompletedEver: 0,
-          attrs: { STR: 30, INT: 45, FOC: 40, VIT: 35, CHA: 25 },
-          dailyHistory: { [today]: 40 },
+          dailyQuestHistory: {},
+          metrics: {
+            body: { heightCm: 175, weightKg: 66.5 },
+            sleepLogs: { [today]: 7.5 },
+            readLogs: { [today]: 30 },
+            readGoalMin: 210,
+            outdoor: { progress: 35, label: '待同步户外出行规则' },
+            monthlyBudget: 3000,
+          },
           quests: [
-            { id: 'q1', title: '早睡行动 · 23:30 前放下手机', type: 'daily', attr: 'VIT', xp: 30, done: false },
-            { id: 'q2', title: '补水协议 · 饮水 1500ml', type: 'daily', attr: 'VIT', xp: 20, done: false },
-            { id: 'q3', title: '身体维护 · 运动/拉伸 20 分钟', type: 'daily', attr: 'STR', xp: 35, done: false },
-            { id: 'q4', title: '深度学习 · 阅读或学新技能 30 分钟', type: 'daily', attr: 'INT', xp: 40, done: false },
-            { id: 'q5', title: '主线：打造我的第一个 iPhone 桌面 App', type: 'main', attr: 'FOC', xp: 120, done: false },
-            { id: 'q6', title: '整理数字桌面与本周计划清单', type: 'main', attr: 'CHA', xp: 60, done: false },
+            { id: 'q1', title: '早睡行动 · 23:30 前放下手机', type: 'daily', attr: 'SLP', done: false },
+            { id: 'q2', title: '身体维护 · 运动/拉伸 20 分钟', type: 'daily', attr: 'FIT', done: false },
+            { id: 'q3', title: '深度阅读 · 静心阅读 30 分钟', type: 'daily', attr: 'LIT', done: false },
+            { id: 'q4', title: '每日账目核对 · 同步资产流水', type: 'daily', attr: 'FIN', done: false },
+            { id: 'q5', title: '主线：完成 iPhone 主屏幕离线装机验收', type: 'main', attr: 'LIT', done: false },
+            { id: 'q6', title: '规划下一次户外出行路线', type: 'main', attr: 'OUT', done: false },
           ],
           ledger: [
             { id: 'l1', kind: 'expense', amount: 24, category: '餐饮', note: '午间简餐', date: today, createdAt: Date.now() - 3600000 },
@@ -1046,14 +1218,46 @@
         };
       }
 
+      function normalizeState(parsed) {
+        const def = createDefaultState();
+        const src = isPlainObj(parsed) ? parsed : {};
+        const merged = { ...def, ...src };
+        delete merged.totalXp;
+        delete merged.attrs;
+        delete merged.dailyHistory;
+
+        merged.dailyQuestHistory = isPlainObj(src.dailyQuestHistory) ? { ...src.dailyQuestHistory } : {};
+
+        const pm = isPlainObj(src.metrics) ? src.metrics : {};
+        merged.metrics = {
+          body: isPlainObj(pm.body) ? { ...def.metrics.body, ...pm.body } : { ...def.metrics.body },
+          sleepLogs: isPlainObj(pm.sleepLogs) ? { ...pm.sleepLogs } : { ...def.metrics.sleepLogs },
+          readLogs: isPlainObj(pm.readLogs) ? { ...pm.readLogs } : { ...def.metrics.readLogs },
+          readGoalMin: Number(pm.readGoalMin) >= 30 ? Number(pm.readGoalMin) : def.metrics.readGoalMin,
+          outdoor: isPlainObj(pm.outdoor) ? { ...def.metrics.outdoor, ...pm.outdoor } : { ...def.metrics.outdoor },
+          monthlyBudget: Number(pm.monthlyBudget) >= 100 ? Number(pm.monthlyBudget) : def.metrics.monthlyBudget,
+        };
+
+        if (!Array.isArray(src.quests)) {
+          merged.quests = def.quests;
+        } else {
+          merged.quests = src.quests.map((q) => {
+            if (!isPlainObj(q)) return null;
+            const nextAttr = ATTR_MIGRATE[q.attr] || (ATTRS.some((a) => a.key === q.attr) ? q.attr : 'FIT');
+            const { xp, cr, ...rest } = q;
+            return { ...rest, attr: nextAttr };
+          }).filter(Boolean);
+        }
+
+        merged.ledger = Array.isArray(src.ledger) ? src.ledger : (src.ledger === undefined ? def.ledger : []);
+        return merged;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          const merged = { ...createDefaultState(), ...parsed };
-          if (!Array.isArray(merged.ledger)) merged.ledger = [];
-          return merged;
+          return normalizeState(JSON.parse(raw));
         } catch {
           return createDefaultState();
         }
@@ -1062,6 +1266,8 @@
       let state = loadState();
       let currentTab = 'quests';
       let currentFilter = 'all';
+      let activeMetricTab = 'fit';
+      let weekMode = 'slp';
 
       // Automatic Daily Reset & Streak Check
       function checkDailyReset() {
@@ -1166,10 +1372,137 @@
         return (Number(num) || 0).toFixed(2);
       }
 
+      // =======================================================================
+      // Real-World 5-Axis Metric Calculators (0-100 Benchmark Normalized)
+      // =======================================================================
+      function calcFitMetric() {
+        const meta = ATTRS[0];
+        const body = (state.metrics && state.metrics.body) || {};
+        const heightCm = Number(body.heightCm);
+        const weightKg = Number(body.weightKg);
+        if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg) || heightCm <= 0 || weightKg <= 0) {
+          return { ...meta, score: 0, display: '未设定', sub: '点击下方录入身高体重', bmi: null };
+        }
+        const bmi = weightKg / ((heightCm / 100) ** 2);
+        let score = 0;
+        if (bmi >= 19.5 && bmi <= 22.9) {
+          score = Math.round(100 - Math.abs(bmi - 21.2) * (10 / 1.7));
+        } else if (bmi >= 18.5 && bmi < 19.5) {
+          score = Math.round(80 + (bmi - 18.5) * 10);
+        } else if (bmi > 22.9 && bmi <= 23.9) {
+          score = Math.round(90 - (bmi - 22.9) * 10);
+        } else if (bmi < 18.5) {
+          score = Math.max(15, Math.round(80 - (18.5 - bmi) * 16));
+        } else {
+          score = Math.max(15, Math.round(80 - (bmi - 23.9) * 10));
+        }
+        const status = bmi < 18.5 ? '偏轻' : bmi <= 23.9 ? '健康基准' : bmi <= 27.9 ? '偏重' : '需减脂';
+        return {
+          ...meta,
+          score,
+          bmi,
+          display: `BMI ${bmi.toFixed(1)} · ${status}`,
+          sub: `${heightCm}cm / ${weightKg}kg · 基准 18.5–23.9`,
+        };
+      }
+
+      function calcSleepMetric() {
+        const meta = ATTRS[1];
+        const logs = (state.metrics && state.metrics.sleepLogs) || {};
+        const keys = recentDateKeys(7);
+        const vals = keys.map((k) => Number(logs[k])).filter((v) => Number.isFinite(v) && v > 0);
+        if (vals.length === 0) {
+          return { ...meta, score: 0, display: '暂无记录', sub: '基准 7.0–8.5h/日', avgHours: null, daysLogged: 0 };
+        }
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        let score = 100;
+        if (avg < 7.0) {
+          score = Math.max(10, Math.round(100 - (7.0 - avg) * 25));
+        } else if (avg > 8.5) {
+          score = Math.max(55, Math.round(100 - (avg - 8.5) * 15));
+        }
+        return {
+          ...meta,
+          score,
+          avgHours: avg,
+          daysLogged: vals.length,
+          display: `均 ${avg.toFixed(1)}h / 日`,
+          sub: `近7日已记 ${vals.length} 天 · 基准 7.0–8.5h`,
+        };
+      }
+
+      function calcReadMetric() {
+        const meta = ATTRS[2];
+        const logs = (state.metrics && state.metrics.readLogs) || {};
+        const keys = recentDateKeys(7);
+        const weekMin = keys.reduce((sum, k) => sum + (Number(logs[k]) || 0), 0);
+        const goal = Math.max(30, Number((state.metrics && state.metrics.readGoalMin) || 210));
+        const score = Math.min(100, Math.round((weekMin / goal) * 100));
+        return {
+          ...meta,
+          score,
+          weekMin,
+          goal,
+          display: `${weekMin} / ${goal} min`,
+          sub: `近7日累计 ${(weekMin / 60).toFixed(1)}h · 周目标 ${goal}min`,
+        };
+      }
+
+      function calcOutdoorMetric() {
+        const meta = ATTRS[3];
+        const out = (state.metrics && state.metrics.outdoor) || {};
+        const pct = Math.max(0, Math.min(100, Math.round(Number(out.progress) || 0)));
+        const label = (out.label || '').trim() || '户外出行进度（待同步规则）';
+        return {
+          ...meta,
+          score: pct,
+          display: `${pct}%`,
+          sub: label,
+        };
+      }
+
+      function calcFinMetric() {
+        const meta = ATTRS[4];
+        const curMonth = todayStr().slice(0, 7);
+        const monthSpend = (state.ledger || [])
+          .filter((x) => x.kind !== 'income' && (x.date || '').startsWith(curMonth))
+          .reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+        const budget = Math.max(100, Number((state.metrics && state.metrics.monthlyBudget) || 3000));
+        const remain = budget - monthSpend;
+        const usedPct = Math.round((monthSpend / budget) * 100);
+        const score = Math.max(0, Math.min(100, Math.round((remain / budget) * 100)));
+        return {
+          ...meta,
+          score,
+          budget,
+          monthSpend,
+          remain,
+          usedPct,
+          display: remain >= 0 ? `余 ¥${formatMoney(remain)}` : `超支 ¥${formatMoney(Math.abs(remain))}`,
+          sub: `预算 ¥${Math.round(budget)} · 已用 ${usedPct}% · 联动资产页`,
+        };
+      }
+
+      function getAllMetrics() {
+        return [
+          calcFitMetric(),
+          calcSleepMetric(),
+          calcReadMetric(),
+          calcOutdoorMetric(),
+          calcFinMetric(),
+        ];
+      }
+
+      function getCompositeIndex() {
+        const items = getAllMetrics();
+        const total = items.reduce((sum, it) => sum + it.score, 0);
+        return Math.round(total / items.length);
+      }
+
       // Render Operator HUD
       function renderHUD() {
         document.getElementById('opNameText').textContent = state.operatorName;
-        document.getElementById('totalXpBadge').textContent = `${state.totalXp} XP`;
+        document.getElementById('indexScoreBadge').textContent = `IDX ${getCompositeIndex()}`;
 
         const totalCount = state.quests.length;
         const doneCount = state.quests.filter((q) => q.done).length;
@@ -1179,25 +1512,8 @@
 
         document.getElementById('streakText').textContent = `${state.streak || 1}天`;
         document.getElementById('totalDoneText').textContent = `${state.totalCompletedEver || 0}次`;
-        const curMonth = todayStr().slice(0, 7);
-        const monthSpend = (state.ledger || [])
-          .filter((x) => x.kind !== 'income' && (x.date || '').startsWith(curMonth))
-          .reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
-        document.getElementById('monthExpenseText').textContent = `¥${formatMoney(monthSpend)}`;
-      }
-
-      // Award XP
-      function grantReward(xpDelta, attrKey) {
-        state.totalXp = Math.max(0, state.totalXp + xpDelta);
-        if (attrKey && state.attrs[attrKey] !== undefined) {
-          state.attrs[attrKey] = Math.max(0, state.attrs[attrKey] + xpDelta);
-        }
-        const tStr = todayStr();
-        state.dailyHistory[tStr] = Math.max(0, (state.dailyHistory[tStr] || 0) + xpDelta);
-
-        saveState();
-        renderHUD();
-        if (currentTab === 'stats') renderStats();
+        const fin = calcFinMetric();
+        document.getElementById('monthExpenseText').textContent = `¥${formatMoney(fin.monthSpend)}`;
       }
 
       // Render Quests Tab
@@ -1232,7 +1548,7 @@
               <div class="q-title">${escapeHtml(q.title)}</div>
               <div class="q-tags mono">
                 <span class="tag ${typeClass}">${typeLabel}</span>
-                <span class="tag" style="color:${attrMeta.color};">+${q.xp} ${q.attr}</span>
+                <span class="tag" style="color:${attrMeta.color};">${attrMeta.key} · ${attrMeta.name}</span>
               </div>
             </div>
             <button class="q-del" type="button" title="删除委托">✕</button>
@@ -1249,61 +1565,162 @@
               return;
             }
 
+            const tStr = todayStr();
             q.done = !q.done;
             if (q.done) {
               state.totalCompletedEver = (state.totalCompletedEver || 0) + 1;
+              state.dailyQuestHistory[tStr] = (state.dailyQuestHistory[tStr] || 0) + 1;
               playSfx('complete');
               card.classList.add('flash');
-              spawnToast(`+${q.xp} ${q.attr}`, card);
-              grantReward(q.xp, q.attr);
+              spawnToast(`已完成 // ${attrMeta.key}`, card);
             } else {
+              state.totalCompletedEver = Math.max(0, (state.totalCompletedEver || 0) - 1);
+              state.dailyQuestHistory[tStr] = Math.max(0, (state.dailyQuestHistory[tStr] || 0) - 1);
               playSfx('click');
-              grantReward(-q.xp, q.attr);
             }
             saveState();
+            renderHUD();
             renderQuests();
+            if (currentTab === 'stats') renderStats();
           });
 
           list.appendChild(card);
         });
       }
 
-      // Render Stats Tab (Radar + Geekerwan Bars + 7-Day XP + Badges)
+      // Sync Telemetry Panel Inputs without clobbering active focus
+      function syncMetricInputs() {
+        const ae = document.activeElement;
+        const body = state.metrics.body || {};
+        const hEl = document.getElementById('fitHeightInput');
+        const wEl = document.getElementById('fitWeightInput');
+        if (ae !== hEl) hEl.value = body.heightCm || '';
+        if (ae !== wEl) wEl.value = body.weightKg || '';
+
+        const slpDateEl = document.getElementById('slpDateInput');
+        if (!slpDateEl.value) slpDateEl.value = todayStr();
+        const slpHrsEl = document.getElementById('slpHoursInput');
+        if (ae !== slpHrsEl && ae !== slpDateEl) {
+          const logged = state.metrics.sleepLogs[slpDateEl.value];
+          slpHrsEl.value = logged !== undefined ? logged : '';
+        }
+
+        const goalEl = document.getElementById('litGoalInput');
+        if (ae !== goalEl) goalEl.value = state.metrics.readGoalMin || 210;
+
+        const out = state.metrics.outdoor || {};
+        const outPct = Math.max(0, Math.min(100, Math.round(Number(out.progress) || 0)));
+        const outRangeEl = document.getElementById('outProgressInput');
+        const outLabelEl = document.getElementById('outLabelInput');
+        if (ae !== outRangeEl) {
+          outRangeEl.value = outPct;
+          document.getElementById('outProgressVal').textContent = `${outPct}%`;
+        }
+        if (ae !== outLabelEl) outLabelEl.value = out.label || '';
+
+        const fin = calcFinMetric();
+        const finInput = document.getElementById('finBudgetInput');
+        if (ae !== finInput) finInput.value = Math.round(fin.budget);
+        const remainText = fin.remain >= 0 ? `剩余 ¥${formatMoney(fin.remain)}` : `超支 ¥${formatMoney(Math.abs(fin.remain))}`;
+        document.getElementById('finSyncInfo').textContent =
+          `当前本月支出 ¥${formatMoney(fin.monthSpend)} · ${remainText} · 指数 ${fin.score} 分`;
+      }
+
+      function renderWeekTelemetry() {
+        const weekBars = document.getElementById('weekBars');
+        weekBars.innerHTML = '';
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const { key, label } = dateKeyOffset(i);
+          let val = 0;
+          if (weekMode === 'slp') {
+            val = Number(state.metrics.sleepLogs[key]) || 0;
+          } else if (weekMode === 'lit') {
+            val = Number(state.metrics.readLogs[key]) || 0;
+          } else {
+            val = Number(state.dailyQuestHistory[key]) || 0;
+          }
+          days.push({ label, val });
+        }
+
+        const sumEl = document.getElementById('weekSummaryText');
+        let maxDay = 1;
+        let unit = '';
+        let barColor = 'var(--accent)';
+        if (weekMode === 'slp') {
+          const nonZero = days.filter((d) => d.val > 0);
+          const avg = nonZero.length > 0 ? (nonZero.reduce((s, d) => s + d.val, 0) / nonZero.length) : 0;
+          sumEl.textContent = nonZero.length > 0 ? `均 ${avg.toFixed(1)}h` : '暂无记录';
+          maxDay = Math.max(10, ...days.map((d) => d.val));
+          unit = 'h';
+          barColor = '#34D399';
+        } else if (weekMode === 'lit') {
+          const totalMin = days.reduce((s, d) => s + d.val, 0);
+          sumEl.textContent = `共 ${totalMin}m`;
+          maxDay = Math.max(60, ...days.map((d) => d.val));
+          unit = 'm';
+          barColor = '#38BDF8';
+        } else {
+          const totalCnt = days.reduce((s, d) => s + d.val, 0);
+          sumEl.textContent = `共 ${totalCnt}次`;
+          maxDay = Math.max(5, ...days.map((d) => d.val));
+          unit = '次';
+          barColor = 'var(--accent)';
+        }
+
+        days.forEach((d) => {
+          const col = document.createElement('div');
+          col.className = 'week-col';
+          const hPct = d.val > 0 ? Math.max(10, Math.round((d.val / maxDay) * 100)) : 4;
+          col.innerHTML = `
+            <div class="week-bar-track" title="${d.val}${unit}">
+              <div class="week-bar-fill" style="height: 0%; background: ${barColor};"></div>
+            </div>
+            <span class="week-lbl mono">${d.label}</span>
+          `;
+          weekBars.appendChild(col);
+          requestAnimationFrame(() => {
+            col.querySelector('.week-bar-fill').style.height = `${hPct}%`;
+          });
+        });
+      }
+
+      // Render Stats Tab (0-100 Benchmark Radar + Real Metrics + Telemetry + 7-Day + Badges)
       function renderStats() {
-        // 1. SVG 5-Axis Radar Chart
+        const items = getAllMetrics();
+        const compositeIdx = Math.round(items.reduce((s, it) => s + it.score, 0) / items.length);
+        document.getElementById('radarIdxText').textContent = `IDX ${compositeIdx} / 100`;
+
+        // 1. Fixed 0-100 Scale SVG 5-Axis Radar Chart
         const svg = document.getElementById('radarSvg');
         const cx = 140;
         const cy = 128;
         const maxR = 82;
-        const maxVal = Math.max(120, ...ATTRS.map((a) => state.attrs[a.key] || 0));
 
         let html = '';
-        // Concentric pentagons
         [0.25, 0.5, 0.75, 1].forEach((scale) => {
-          const pts = ATTRS.map((_, i) => {
+          const pts = items.map((_, i) => {
             const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
             return `${(cx + Math.cos(ang) * maxR * scale).toFixed(1)},${(cy + Math.sin(ang) * maxR * scale).toFixed(1)}`;
           }).join(' ');
           html += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1" />`;
         });
 
-        // Axis spokes & labels
         const dataPts = [];
-        ATTRS.forEach((a, i) => {
+        items.forEach((item, i) => {
           const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
           const xEnd = cx + Math.cos(ang) * maxR;
           const yEnd = cy + Math.sin(ang) * maxR;
           html += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
 
-          const val = state.attrs[a.key] || 0;
-          const ratio = Math.max(0.14, Math.min(1, val / maxVal));
+          const ratio = Math.max(0.10, Math.min(1, item.score / 100));
           const px = cx + Math.cos(ang) * maxR * ratio;
           const py = cy + Math.sin(ang) * maxR * ratio;
-          dataPts.push({ x: px, y: py, color: a.color });
+          dataPts.push({ x: px, y: py, color: item.color });
 
           const lx = cx + Math.cos(ang) * (maxR + 22);
           const ly = cy + Math.sin(ang) * (maxR + 20);
-          html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="var(--ink)" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="middle" class="mono">${a.key} ${a.name}</text>`;
+          html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="var(--ink)" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="middle" class="mono">${item.key} ${item.name}</text>`;
         });
 
         const polyStr = dataPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
@@ -1313,22 +1730,21 @@
         });
         svg.innerHTML = html;
 
-        // 2. Geekerwan-Style Spring Attribute Bars
+        // 2. Real-Unit Metric Bars
         const attrList = document.getElementById('attrList');
         attrList.innerHTML = '';
-        ATTRS.forEach((a) => {
-          const xp = state.attrs[a.key] || 0;
-          const pct = xp > 0 ? Math.max(8, Math.min(100, Math.round((xp / maxVal) * 100))) : 4;
-
+        items.forEach((item) => {
+          const pct = Math.max(4, item.score);
           const row = document.createElement('div');
           row.innerHTML = `
             <div class="attr-row-head mono">
-              <span><span style="color:${a.color};">■</span> ${a.key} · ${a.name}</span>
-              <span>${xp} XP</span>
+              <span><span style="color:${item.color};">■</span> ${item.key} · ${item.name}</span>
+              <span>${escapeHtml(item.display)} (${item.score}分)</span>
             </div>
             <div class="attr-bar-track">
-              <div class="attr-bar-fill" style="background:${a.color}; width: 0%;"></div>
+              <div class="attr-bar-fill" style="background:${item.color}; width: 0%;"></div>
             </div>
+            <div class="attr-sub mono">${escapeHtml(item.sub)}</div>
           `;
           attrList.appendChild(row);
           requestAnimationFrame(() => {
@@ -1336,45 +1752,21 @@
           });
         });
 
-        // 3. 7-Day Activity Bars
-        const weekBars = document.getElementById('weekBars');
-        weekBars.innerHTML = '';
-        const days = [];
-        let weekSum = 0;
-        for (let i = 6; i >= 0; i--) {
-          const d = new Date();
-          d.setDate(d.getDate() - i);
-          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          const val = state.dailyHistory[key] || 0;
-          weekSum += val;
-          days.push({ label: `${d.getMonth() + 1}/${d.getDate()}`, val });
-        }
-        document.getElementById('weekTotalXp').textContent = `${weekSum} XP`;
-        const maxDay = Math.max(80, ...days.map((d) => d.val));
-        days.forEach((d) => {
-          const col = document.createElement('div');
-          col.className = 'week-col';
-          const hPct = d.val > 0 ? Math.max(10, Math.round((d.val / maxDay) * 100)) : 4;
-          col.innerHTML = `
-            <div class="week-bar-track" title="${d.val} XP">
-              <div class="week-bar-fill" style="height: 0%;"></div>
-            </div>
-            <span class="week-lbl mono">${d.label}</span>
-          `;
-          weekBars.appendChild(col);
-          requestAnimationFrame(() => {
-            col.querySelector('.week-bar-fill').style.height = `${hPct}%`;
-          });
-        });
+        // 3. Telemetry Input Panels Sync & 7-Day Chart
+        syncMetricInputs();
+        renderWeekTelemetry();
 
-        // 4. Achievements Wall
+        // 4. Achievements Wall (Real Milestones)
+        const fit = items[0];
+        const slp = items[1];
+        const lit = items[2];
         const badges = [
           { name: '初入终端', desc: '完成至少 1 次委托', ok: (state.totalCompletedEver || 0) >= 1 },
           { name: '三连执行', desc: '连续活跃达到 3 天', ok: (state.streak || 1) >= 3 },
-          { name: '自律之躯', desc: 'STR 或 VIT 达到 100', ok: state.attrs.STR >= 100 || state.attrs.VIT >= 100 },
-          { name: '智识跃迁', desc: 'INT 或 FOC 达到 100', ok: state.attrs.INT >= 100 || state.attrs.FOC >= 100 },
+          { name: '健康基准', desc: 'BMI 处于 18.5–23.9 区间', ok: fit.bmi !== null && fit.bmi >= 18.5 && fit.bmi <= 23.9 },
+          { name: '作息达标', desc: '近 7 日均睡 7.0–8.5 小时', ok: slp.avgHours !== null && slp.avgHours >= 7.0 && slp.avgHours <= 8.5 },
+          { name: '阅读达标', desc: '近 7 日阅读达到周目标', ok: lit.score >= 100 },
           { name: '资产管控', desc: '累计记录 5 笔收支流水', ok: (state.ledger || []).length >= 5 },
-          { name: '十次执行', desc: '累计完成 10 次委托', ok: (state.totalCompletedEver || 0) >= 10 },
         ];
         const unlockedCount = badges.filter((b) => b.ok).length;
         document.getElementById('badgeProgress').textContent = `${unlockedCount} / ${badges.length}`;
@@ -1394,8 +1786,152 @@
         });
       }
 
+      // Metric Telemetry Sub-Tabs & Forms
+      document.querySelectorAll('[data-metric-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          activeMetricTab = btn.dataset.metricTab;
+          document.querySelectorAll('[data-metric-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('metricPanelFit').classList.toggle('hidden', activeMetricTab !== 'fit');
+          document.getElementById('metricPanelSlp').classList.toggle('hidden', activeMetricTab !== 'slp');
+          document.getElementById('metricPanelLit').classList.toggle('hidden', activeMetricTab !== 'lit');
+          document.getElementById('metricPanelOut').classList.toggle('hidden', activeMetricTab !== 'out');
+          document.getElementById('metricPanelFin').classList.toggle('hidden', activeMetricTab !== 'fin');
+          syncMetricInputs();
+        });
+      });
+
+      document.getElementById('metricPanelFit').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const h = parseFloat(document.getElementById('fitHeightInput').value);
+        const w = parseFloat(document.getElementById('fitWeightInput').value);
+        if (!Number.isFinite(h) || h < 100 || h > 240 || !Number.isFinite(w) || w < 25 || w > 250) {
+          spawnToast('请输入有效身高体重');
+          return;
+        }
+        state.metrics.body = { heightCm: Math.round(h * 10) / 10, weightKg: Math.round(w * 10) / 10 };
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        const fit = calcFitMetric();
+        spawnToast(`FIT ${fit.score}分 · BMI ${fit.bmi.toFixed(1)}`, document.getElementById('metricPanelFit'));
+      });
+
+      document.getElementById('slpDateInput').addEventListener('change', (e) => {
+        const logged = state.metrics.sleepLogs[e.target.value];
+        document.getElementById('slpHoursInput').value = logged !== undefined ? logged : '';
+      });
+
+      document.querySelectorAll('[data-slp-quick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          document.getElementById('slpHoursInput').value = btn.dataset.slpQuick;
+        });
+      });
+
+      document.getElementById('metricPanelSlp').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = document.getElementById('slpDateInput').value || todayStr();
+        const hrs = parseFloat(document.getElementById('slpHoursInput').value);
+        if (!Number.isFinite(hrs) || hrs <= 0 || hrs > 24) {
+          spawnToast('请输入 0.5–24h 睡眠时长');
+          return;
+        }
+        state.metrics.sleepLogs[date] = Math.round(hrs * 10) / 10;
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        spawnToast(`已记睡眠 ${state.metrics.sleepLogs[date]}h`, document.getElementById('metricPanelSlp'));
+      });
+
+      function addReadMinutes(mins, anchorEl) {
+        const tStr = todayStr();
+        const nextVal = (Number(state.metrics.readLogs[tStr]) || 0) + mins;
+        state.metrics.readLogs[tStr] = nextVal;
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        spawnToast(`+${mins}m · 今日共 ${nextVal}m`, anchorEl);
+      }
+
+      document.querySelectorAll('[data-lit-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mins = parseInt(btn.dataset.litAdd, 10) || 15;
+          addReadMinutes(mins, btn);
+        });
+      });
+
+      document.getElementById('metricReadAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const mins = parseInt(document.getElementById('litMinInput').value, 10);
+        if (!Number.isFinite(mins) || mins <= 0) return;
+        document.getElementById('litMinInput').value = '';
+        addReadMinutes(mins, document.getElementById('metricReadAddForm'));
+      });
+
+      document.getElementById('metricReadGoalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const goal = parseInt(document.getElementById('litGoalInput').value, 10);
+        if (!Number.isFinite(goal) || goal < 30) {
+          spawnToast('周目标至少 30 分钟');
+          return;
+        }
+        state.metrics.readGoalMin = goal;
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        spawnToast(`阅读周目标已设为 ${goal}m`, document.getElementById('btnSetLitGoal'));
+      });
+
+      document.getElementById('outProgressInput').addEventListener('input', (e) => {
+        document.getElementById('outProgressVal').textContent = `${e.target.value}%`;
+      });
+
+      document.getElementById('metricPanelOut').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pct = Math.max(0, Math.min(100, parseInt(document.getElementById('outProgressInput').value, 10) || 0));
+        const label = document.getElementById('outLabelInput').value.trim();
+        state.metrics.outdoor = { progress: pct, label: label || '待同步户外出行规则' };
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        spawnToast(`OUT 进度已更新 ${pct}%`, document.getElementById('metricPanelOut'));
+      });
+
+      document.getElementById('metricPanelFin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const budget = parseFloat(document.getElementById('finBudgetInput').value);
+        if (!Number.isFinite(budget) || budget < 100) {
+          spawnToast('预算需不少于 ¥100');
+          return;
+        }
+        state.metrics.monthlyBudget = Math.round(budget * 100) / 100;
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderStats();
+        renderLedger();
+        spawnToast(`月预算已设为 ¥${Math.round(state.metrics.monthlyBudget)}`, document.getElementById('metricPanelFin'));
+      });
+
+      document.querySelectorAll('[data-week-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          weekMode = btn.dataset.weekMode;
+          document.querySelectorAll('[data-week-mode]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderWeekTelemetry();
+        });
+      });
+
       // =======================================================================
-      // Bookkeeping Ledger (记账小助手)
+      // Assets & Ledger (资产与收支)
       // =======================================================================
       const EXPENSE_CATS = [
         { key: '餐饮', color: '#FF4D1A' },
@@ -1482,6 +2018,13 @@
         netEl.textContent = `${monthNet >= 0 ? '+' : '-'}¥${formatMoney(Math.abs(monthNet))}`;
         netEl.style.color = monthNet >= 0 ? 'var(--accent)' : 'var(--orange)';
 
+        const fin = calcFinMetric();
+        const isCurrentMonth = ledgerMonth === today.slice(0, 7);
+        const viewUsedPct = Math.round((monthExpense / fin.budget) * 100);
+        document.getElementById('ledgerBudgetInfo').textContent = isCurrentMonth
+          ? `本月预算 ¥${Math.round(fin.budget)} · 已用 ${fin.usedPct}% (FIN ${fin.score}分)`
+          : `${ledgerMonth} 支出占预算 ${viewUsedPct}% · 本月 FIN ${fin.score}分`;
+
         // Category breakdown bars
         const catWrap = document.getElementById('ledgerCatWrap');
         const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
@@ -1553,10 +2096,28 @@
             saveState();
             renderHUD();
             renderLedger();
+            if (currentTab === 'stats') renderStats();
           });
           list.appendChild(row);
         });
       }
+
+      document.getElementById('btnEditBudget').addEventListener('click', () => {
+        playSfx('click');
+        const next = prompt('设置本月支出预算 (¥)：', String(Math.round(state.metrics.monthlyBudget || 3000)));
+        if (next === null) return;
+        const val = parseFloat(next);
+        if (!Number.isFinite(val) || val < 100) {
+          spawnToast('预算需不少于 ¥100');
+          return;
+        }
+        state.metrics.monthlyBudget = Math.round(val * 100) / 100;
+        saveState();
+        renderHUD();
+        renderLedger();
+        if (currentTab === 'stats') renderStats();
+        spawnToast(`月预算已设为 ¥${Math.round(state.metrics.monthlyBudget)}`, document.getElementById('btnEditBudget'));
+      });
 
       document.getElementById('btnPrevMonth').addEventListener('click', () => {
         playSfx('click');
@@ -1631,6 +2192,7 @@
         saveState();
         renderHUD();
         renderLedger();
+        if (currentTab === 'stats') renderStats();
       });
 
       // =======================================================================
@@ -1702,13 +2264,11 @@
         if (!title) return;
         const type = document.getElementById('qTypeInput').value;
         const attr = document.getElementById('qAttrInput').value;
-        const diff = DIFF_MAP[document.getElementById('qDiffInput').value] || DIFF_MAP.normal;
         state.quests.unshift({
           id: 'q_' + Date.now(),
           title,
           type,
           attr,
-          xp: diff.xp,
           done: false,
         });
         document.getElementById('qTitleInput').value = '';
@@ -1742,14 +2302,14 @@
         reader.onload = () => {
           try {
             const imported = JSON.parse(reader.result);
-            state = { ...createDefaultState(), ...imported };
-            if (!Array.isArray(state.ledger)) state.ledger = [];
+            state = normalizeState(imported);
             saveState();
             applyTheme();
             renderHUD();
             renderQuests();
-            if (currentTab === 'stats') renderStats();
-            if (currentTab === 'ledger') { renderLedgerCats(); renderLedger(); }
+            renderStats();
+            renderLedgerCats();
+            renderLedger();
             spawnToast('存档导入成功');
           } catch {
             spawnToast('备份文件格式无效');
@@ -1765,6 +2325,7 @@
         applyTheme();
         renderHUD();
         renderQuests();
+        renderStats();
         renderLedgerCats();
         renderLedger();
         spawnToast('已重置演示存档');
@@ -1787,9 +2348,11 @@
       // Init
       checkDailyReset();
       document.getElementById('ledgerDateInput').value = todayStr();
+      document.getElementById('slpDateInput').value = todayStr();
       applyTheme();
       renderHUD();
       renderQuests();
+      renderStats();
       renderLedgerCats();
       renderLedger();
       updateClock();
