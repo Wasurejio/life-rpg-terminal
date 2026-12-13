@@ -12,7 +12,7 @@
 ## 工程结构
 - `index.html` — 主应用（含内联样式、SVG 与交互逻辑）
 - `manifest.json` — PWA 应用清单
-- `sw.js` — Cache-First 离线 Service Worker（当前版本：`life-os-v4`）
+- `sw.js` — 离线 Service Worker（HTML/清单采用 Network-First，静态资源 Cache-First，当前版本：`life-os-v5`）
 - `icon.svg` / `icon-512.png` / `apple-touch-icon.png` — 应用与 iOS 主屏幕图标
 - [PROJECT_HANDOFF.md](./PROJECT_HANDOFF.md) — 项目里程碑与长期开发规范
 

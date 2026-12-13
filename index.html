@@ -980,7 +980,18 @@
       // Register Offline Service Worker if hosted via HTTP(S)
       if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          const hadController = !!navigator.serviceWorker.controller;
+          let refreshing = false;
+          if (hadController) {
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (refreshing) return;
+              refreshing = true;
+              location.reload();
+            });
+          }
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+            reg.update().catch(() => {});
+          }).catch(() => {});
         });
       }
 
