@@ -269,43 +269,66 @@
       background: none;
       cursor: pointer;
       flex-shrink: 0;
-      border-radius: 50%;
-      filter: drop-shadow(0 0 10px rgba(53, 208, 255, 0.26));
+      border-radius: 18px;
+      filter: drop-shadow(0 4px 12px rgba(53, 208, 255, 0.24));
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    body.light .fairy-eye-btn {
+      filter: drop-shadow(0 6px 14px rgba(10, 118, 224, 0.18));
     }
 
     .fairy-eye-btn:active {
       transform: scale(0.92);
     }
 
-    .fairy-orbit {
-      transform-origin: 40px 40px;
-      animation: fairySpin 24s linear infinite;
+    .muse-head {
+      transform-origin: 40px 46px;
     }
 
-    @keyframes fairySpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .fairy-eye-btn.reacting .muse-head {
+      animation: museBounce 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    .fairy-iris-group {
-      transform-origin: 40px 40px;
-      animation: fairyBlink 5.8s ease-in-out infinite;
+    @keyframes museBounce {
+      0% { transform: scale(1); }
+      32% { transform: scale(1.07, 0.94) translateY(1.5px); }
+      65% { transform: scale(0.97, 1.04) translateY(-1.5px); }
+      100% { transform: scale(1); }
     }
 
-    .fairy-eye-btn.blinking .fairy-iris-group {
-      animation: fairyQuickBlink 0.28s ease-in-out;
+    .muse-idle-eyes {
+      transform-origin: 40px 45.6px;
+      animation: museAutoBlink 5.4s ease-in-out infinite;
     }
 
-    @keyframes fairyBlink {
+    @keyframes museAutoBlink {
       0%, 91%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.08); }
+      95% { transform: scaleY(0.1); }
       98% { transform: scaleY(1); }
     }
 
-    @keyframes fairyQuickBlink {
-      0%, 100% { transform: scaleY(1); }
-      45% { transform: scaleY(0.06); }
+    .muse-expr {
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    .fairy-eye-btn[data-expr="idle"] .expr-idle,
+    .fairy-eye-btn[data-expr="happy"] .expr-happy,
+    .fairy-eye-btn[data-expr="wink"] .expr-wink,
+    .fairy-eye-btn[data-expr="star"] .expr-star {
+      opacity: 1;
+    }
+
+    .fairy-eye-btn[data-expr="happy"] .muse-sparkle {
+      animation: museSparkPop 0.45s ease-out;
+      transform-origin: 59px 28.5px;
+    }
+
+    @keyframes museSparkPop {
+      0% { transform: scale(0.2) rotate(-35deg); opacity: 0; }
+      60% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
     .hud-identity {
@@ -1174,36 +1197,116 @@
     <!-- Fairy / MUSE Optical HUD Card -->
     <section class="panel chamfer hud-card">
       <div class="hud-fairy-row">
-        <button id="btnFairyEye" class="fairy-eye-btn" type="button" title="点击唤醒 Fairy / MUSE 状态检测" aria-label="Fairy Optical Sensor">
+        <button id="btnFairyEye" class="fairy-eye-btn" data-expr="idle" type="button" title="点击切换 MUSE 表情与状态播报" aria-label="MUSE 电子表情屏">
           <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
             <defs>
-              <radialGradient id="fairyOuterBlue" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#45D8FF" />
-                <stop offset="66%" stop-color="#126BFF" />
-                <stop offset="100%" stop-color="#072D88" />
+              <linearGradient id="museBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0E1B33" />
+                <stop offset="100%" stop-color="#070C17" />
+              </linearGradient>
+              <radialGradient id="museAura" cx="50%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#1DA8FF" stop-opacity="0.26" />
+                <stop offset="100%" stop-color="#070C17" stop-opacity="0" />
               </radialGradient>
-              <radialGradient id="fairyInnerCyan" cx="50%" cy="46%" r="54%">
-                <stop offset="0%" stop-color="#C8FAFF" />
-                <stop offset="56%" stop-color="#28C6FF" />
-                <stop offset="100%" stop-color="#062760" />
-              </radialGradient>
+              <linearGradient id="museShell" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#253C66" />
+                <stop offset="52%" stop-color="#162644" />
+                <stop offset="100%" stop-color="#0D172B" />
+              </linearGradient>
+              <linearGradient id="museRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9DF2FF" />
+                <stop offset="45%" stop-color="#35D0FF" />
+                <stop offset="100%" stop-color="#1B4278" />
+              </linearGradient>
+              <linearGradient id="museScreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#08152B" />
+                <stop offset="100%" stop-color="#040812" />
+              </linearGradient>
+              <linearGradient id="ledCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D4FCFF" />
+                <stop offset="45%" stop-color="#4CE0FF" />
+                <stop offset="100%" stop-color="#1896FF" />
+              </linearGradient>
+              <filter id="ledGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="1.15" result="b" />
+                <feMerge>
+                  <feMergeNode in="b" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
             </defs>
-            <circle cx="40" cy="40" r="38" fill="#050914" stroke="#35D0FF" stroke-opacity="0.30" stroke-width="1.2" />
-            <circle class="fairy-orbit" cx="40" cy="40" r="34" fill="none" stroke="#68E2FF" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="9 6 2 6" />
-            <g class="fairy-iris-group">
-              <circle cx="40" cy="40" r="28.5" fill="url(#fairyOuterBlue)" />
-              <circle cx="40" cy="40" r="24.5" fill="none" stroke="#8EE8FF" stroke-opacity="0.25" stroke-width="0.9" />
-              <g fill="#F4FAFF" opacity="0.96">
-                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(45 40 40)" />
-                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(135 40 40)" />
-                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(225 40 40)" />
-                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(315 40 40)" />
+
+            <!-- Squircle Tech Badge Backdrop -->
+            <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#museBg)" stroke="#5AD7FF" stroke-opacity="0.34" stroke-width="1.35" />
+            <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#museAura)" />
+            <circle cx="13.5" cy="11.5" r="1.5" fill="#35D0FF" opacity="0.65" />
+            <rect x="60.5" y="10.2" width="7.2" height="2.6" rx="1.3" fill="#C8FF2E" opacity="0.92" />
+
+            <!-- Cyber-Visor Mascot Head & Expressions -->
+            <g class="muse-head">
+              <g transform="rotate(-18 27 25)">
+                <rect x="21.5" y="9" width="11" height="22" rx="5.5" fill="url(#museShell)" stroke="#6BE0FF" stroke-opacity="0.48" stroke-width="1.15" />
+                <rect x="25.2" y="13.5" width="3.6" height="11" rx="1.8" fill="#35D0FF" opacity="0.95" />
               </g>
-              <circle cx="40" cy="40" r="20.5" fill="none" stroke="#F4FAFF" stroke-width="2.6" />
-              <circle cx="40" cy="40" r="17.2" fill="url(#fairyInnerCyan)" stroke="#88EDFF" stroke-width="0.9" />
-              <ellipse cx="40" cy="40" rx="5.4" ry="8.4" fill="#040B18" stroke="#7AEFFF" stroke-width="1.1" />
-              <circle cx="36" cy="35" r="2.4" fill="#FFFFFF" opacity="0.96" />
-              <circle cx="43.5" cy="44.2" r="1.1" fill="#FFFFFF" opacity="0.82" />
+              <g transform="rotate(18 53 25)">
+                <rect x="47.5" y="9" width="11" height="22" rx="5.5" fill="url(#museShell)" stroke="#6BE0FF" stroke-opacity="0.48" stroke-width="1.15" />
+                <rect x="51.2" y="13.5" width="3.6" height="11" rx="1.8" fill="#35D0FF" opacity="0.95" />
+              </g>
+
+              <rect x="9.5" y="40" width="4.5" height="13" rx="2.2" fill="#1B3054" stroke="#35D0FF" stroke-opacity="0.58" stroke-width="1" />
+              <rect x="66" y="40" width="4.5" height="13" rx="2.2" fill="#1B3054" stroke="#35D0FF" stroke-opacity="0.58" stroke-width="1" />
+
+              <rect x="13" y="25" width="54" height="43" rx="20" fill="url(#museShell)" stroke="url(#museRim)" stroke-width="1.5" />
+              <rect x="18" y="30" width="44" height="33" rx="14" fill="url(#museScreen)" stroke="#2AC7FF" stroke-opacity="0.34" stroke-width="1.1" />
+              <path d="M 24.5 34.4 Q 34.5 32.2 44.5 33.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.9" stroke-linecap="round" />
+
+              <!-- Expression 1: Idle Cute LED Eyes -->
+              <g class="muse-expr expr-idle">
+                <g class="muse-idle-eyes" filter="url(#ledGlow)">
+                  <rect x="27.5" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
+                  <rect x="29.3" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
+                  <rect x="45.9" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
+                  <rect x="47.7" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
+                </g>
+                <path d="M 37.2 53.6 Q 40 56.2 42.8 53.6" fill="none" stroke="#6CE8FF" stroke-width="1.85" stroke-linecap="round" opacity="0.88" />
+                <rect x="22.8" y="51.6" width="4" height="1.7" rx="0.85" fill="#FF7EA8" opacity="0.45" />
+                <rect x="53.2" y="51.6" width="4" height="1.7" rx="0.85" fill="#FF7EA8" opacity="0.45" />
+              </g>
+
+              <!-- Expression 2: Happy (^ ^) Smile Eyes -->
+              <g class="muse-expr expr-happy">
+                <g filter="url(#ledGlow)">
+                  <path d="M 26 48.2 Q 30.8 41.2 35.6 48.2" fill="none" stroke="url(#ledCyan)" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M 44.4 48.2 Q 49.2 41.2 54 48.2" fill="none" stroke="url(#ledCyan)" stroke-width="3.2" stroke-linecap="round" />
+                </g>
+                <path d="M 36.6 52.8 Q 40 56.8 43.4 52.8" fill="none" stroke="#A6F6FF" stroke-width="2.1" stroke-linecap="round" />
+                <rect x="22.4" y="51.2" width="4.8" height="2" rx="1" fill="#FF75A0" opacity="0.82" />
+                <rect x="52.8" y="51.2" width="4.8" height="2" rx="1" fill="#FF75A0" opacity="0.82" />
+                <path class="muse-sparkle" d="M 59 24 L 60.2 27.3 L 63.5 28.5 L 60.2 29.7 L 59 33 L 57.8 29.7 L 54.5 28.5 L 57.8 27.3 Z" fill="#C8FF2E" />
+              </g>
+
+              <!-- Expression 3: Playful (> •) Wink -->
+              <g class="muse-expr expr-wink">
+                <g filter="url(#ledGlow)">
+                  <path d="M 26.8 42.2 L 34.2 46 L 26.8 49.8" fill="none" stroke="url(#ledCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="45.9" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
+                  <rect x="47.7" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
+                </g>
+                <path d="M 37 53.4 Q 40 56.4 43.2 53" fill="none" stroke="#8CEEFF" stroke-width="2" stroke-linecap="round" />
+                <rect x="22.6" y="51.5" width="4.4" height="1.8" rx="0.9" fill="#FF75A0" opacity="0.68" />
+                <rect x="53" y="51.5" width="4.4" height="1.8" rx="0.9" fill="#FF75A0" opacity="0.68" />
+              </g>
+
+              <!-- Expression 4: Sparkle (✦ ✦) Star Eyes -->
+              <g class="muse-expr expr-star">
+                <g filter="url(#ledGlow)">
+                  <path d="M 30.8 39.2 L 32.5 43.9 L 37.2 45.6 L 32.5 47.3 L 30.8 52 L 29.1 47.3 L 24.4 45.6 L 29.1 43.9 Z" fill="#B8FAFF" />
+                  <path d="M 49.2 39.2 L 50.9 43.9 L 55.6 45.6 L 50.9 47.3 L 49.2 52 L 47.5 47.3 L 42.8 45.6 L 47.5 43.9 Z" fill="#B8FAFF" />
+                </g>
+                <path d="M 36.8 53 Q 40 56.8 43.2 53" fill="none" stroke="#C8FF2E" stroke-width="2.1" stroke-linecap="round" />
+                <rect x="22.4" y="51.5" width="4.6" height="1.9" rx="0.95" fill="#FF75A0" opacity="0.72" />
+                <rect x="53" y="51.5" width="4.6" height="1.9" rx="0.95" fill="#FF75A0" opacity="0.72" />
+              </g>
             </g>
           </svg>
         </button>
@@ -1862,16 +1965,25 @@
       }
 
       let fairyBlinkTimer = null;
-      function triggerFairyBlink() {
-        const eye = document.getElementById('btnFairyEye');
-        if (!eye || !eye.classList) return;
-        eye.classList.remove('blinking');
-        void eye.offsetWidth;
-        eye.classList.add('blinking');
+      let museReactTimer = null;
+      function triggerMuseExpr(expr = 'happy', durationMs = 1500) {
+        const el = document.getElementById('btnFairyEye');
+        if (!el || !el.dataset || !el.classList) return;
+        el.dataset.expr = expr;
+        el.classList.remove('reacting');
+        void el.offsetWidth;
+        el.classList.add('reacting');
+        clearTimeout(museReactTimer);
+        museReactTimer = setTimeout(() => {
+          if (el && el.classList) el.classList.remove('reacting');
+        }, 450);
         clearTimeout(fairyBlinkTimer);
         fairyBlinkTimer = setTimeout(() => {
-          if (eye && eye.classList) eye.classList.remove('blinking');
-        }, 320);
+          if (el && el.dataset) el.dataset.expr = 'idle';
+        }, durationMs);
+      }
+      function triggerFairyBlink(expr) {
+        triggerMuseExpr(expr || 'happy', 1350);
       }
 
       function formatMoney(num) {
@@ -2091,7 +2203,7 @@
             if (q.done) {
               state.totalCompletedEver = (state.totalCompletedEver || 0) + 1;
               playSfx('complete');
-              triggerFairyBlink();
+              triggerFairyBlink('star');
               card.classList.add('flash');
               spawnToast(`已完成 · ${catMeta.name}`, card);
             } else {
@@ -2794,18 +2906,20 @@
       // Navigation, Modals, Theme, Backup & Clock
       // =======================================================================
       const FAIRY_LINES = [
-        'H.D.D. 视觉通道在线，随时待命',
+        'MUSE 终端在线，今天也一起加油！',
         '待办队列已校准，请按优先级推进',
         '体重曲线与减脂进度正在持续追踪',
         '本月现金流与预算监控一切正常',
         'MUSE 核心运行稳定 · 离线存储已同步',
       ];
+      const MUSE_CLICK_EXPRS = ['happy', 'wink', 'star'];
       let fairyLineIdx = 0;
       const fairyEyeBtn = document.getElementById('btnFairyEye');
       if (fairyEyeBtn) {
         fairyEyeBtn.addEventListener('click', () => {
           playSfx('click');
-          triggerFairyBlink();
+          const expr = MUSE_CLICK_EXPRS[fairyLineIdx % MUSE_CLICK_EXPRS.length];
+          triggerMuseExpr(expr, 1700);
           const line = FAIRY_LINES[fairyLineIdx % FAIRY_LINES.length];
           fairyLineIdx += 1;
           spawnToast(`MUSE ▸ ${line}`, fairyEyeBtn);

@@ -16,8 +16,8 @@
 | --- | --- | --- |
 | `index.html` | 单文件终端应用（HTML + CSS + JS） | 零外部 CDN/字体依赖；Fairy H.D.D. 暗夜蓝 / 昼间白双主题；字号 >= 12px |
 | `manifest.json` | PWA 安装配置 | `display: standalone`，`short_name: MUSE`，`start_url: ./index.html` |
-| `sw.js` | Service Worker 离线缓存 | 当前版本 **`life-os-v11`**；HTML/Manifest 走 Network-First，`controllerchange` 自动重载 |
-| `icon.svg` / `icon-512.png` / `apple-touch-icon.png` | PWA & iOS 桌面图标 | Fairy 蓝眼造型；PNG 尺寸 `512x512` 与 `180x180` |
+| `sw.js` | Service Worker 离线缓存 | 当前版本 **`life-os-v12`**；HTML/Manifest 走 Network-First，`controllerchange` 自动重载 |
+| `icon.svg` / `icon-512.png` / `apple-touch-icon.png` | PWA & iOS 桌面图标 | MUSE 二游潮流电子表情屏标识；PNG 尺寸 `512x512` 与 `180x180` |
 
 ## 3. 模块状态
 
