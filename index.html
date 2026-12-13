@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LIFE-OS" />
+  <meta name="theme-color" content="#0B0D10" id="metaThemeColor" />
+  <title>LIFE-OS // 个人战术 RPG 终端</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icon-512.png" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #141820;
+      --card-elevated: #1A202B;
+      --ink: #F3F4EF;
+      --muted: rgba(243, 244, 239, 0.56);
+      --border: rgba(243, 244, 239, 0.14);
+      --grid: rgba(243, 244, 239, 0.045);
+      --accent: #B8F200;
+      --accent-ink: #0B0D10;
+      --orange: #FF4D1A;
+      --cyan: #38BDF8;
+      --emerald: #34D399;
+      --violet: #A78BFA;
+      --bar-track: rgba(243, 244, 239, 0.10);
+      --nav-bg: rgba(11, 13, 16, 0.90);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F2F3EE;
+      --card: #FFFFFF;
+      --card-elevated: #F8F9F5;
+      --ink: #111316;
+      --muted: rgba(17, 19, 22, 0.56);
+      --border: rgba(17, 19, 22, 0.14);
+      --grid: rgba(17, 19, 22, 0.055);
+      --accent: #76BD00;
+      --accent-ink: #FFFFFF;
+      --orange: #FF4D1A;
+      --cyan: #0284C7;
+      --emerald: #059669;
+      --violet: #7C3AED;
+      --bar-track: rgba(17, 19, 22, 0.09);
+      --nav-bg: rgba(242, 243, 238, 0.92);
+      --shadow: 0 8px 24px rgba(17, 19, 22, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Chamfered Rhine-Lab Container */
+    .chamfer {
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .chamfer-sm {
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    /* Top Status Bar */
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s, background 0.2s;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.94);
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Operator HUD Card */
+    .hud-card {
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .op-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lv-badge {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 4px 10px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .xp-wrap {
+      margin-top: 12px;
+    }
+
+    .xp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bar-track);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.22, 1.4, 0.36, 1);
+      position: relative;
+    }
+
+    .bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2.8s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      45%, 100% { transform: translateX(120%); }
+    }
+
+    .hud-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    /* Section & Filters */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-secondary {
+      background: var(--card-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.95);
+    }
+
+    /* Quest List */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quest-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.22s, background 0.22s, opacity 0.22s;
+      user-select: none;
+    }
+
+    .quest-card:active {
+      transform: scale(0.98);
+    }
+
+    .quest-card.done {
+      opacity: 0.66;
+      border-color: var(--accent);
+    }
+
+    .quest-card.flash {
+      animation: questFlash 0.55s ease;
+    }
+
+    @keyframes questFlash {
+      0% { box-shadow: 0 0 0 0 var(--accent); }
+      40% { box-shadow: 0 0 0 5px rgba(184, 242, 0, 0.35); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .q-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .quest-card.done .q-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      transform: scale(1.06);
+    }
+
+    .q-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .quest-card.done .q-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 12px;
+    }
+
+    .tag {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+    }
+
+    .tag-daily { color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+    .tag-main { color: var(--orange); border-color: rgba(255, 77, 26, 0.38); }
+
+    .q-del {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 4px;
+    }
+
+    .q-del:hover {
+      color: var(--orange);
+    }
+
+    /* Floating XP Toast */
+    .xp-float {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 13px;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 3px 8px;
+      border-radius: 3px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      animation: floatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.82); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+    }
+
+    /* Stats Tab */
+    .section-card {
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .attr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .attr-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .attr-bar-track {
+      height: 11px;
+      background: var(--bar-track);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .attr-bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.72s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .week-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 106px;
+      padding-top: 16px;
+    }
+
+    .week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .week-bar-track {
+      width: 100%;
+      max-width: 26px;
+      flex: 1;
+      background: var(--bar-track);
+      display: flex;
+      align-items: flex-end;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .week-bar-fill {
+      width: 100%;
+      background: var(--accent);
+      transition: height 0.7s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .week-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .badge-item {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+      font-size: 12px;
+      opacity: 0.48;
+      transition: all 0.25s ease;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    .badge-name {
+      font-weight: 800;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Focus & Supply Tab */
+    .timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 6px;
+      gap: 12px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-text {
+      position: absolute;
+      text-align: center;
+    }
+
+    .timer-digits {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .shop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-ink);
+      background: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 8, 12, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 9px 10px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 14px;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Status Strip -->
+    <div class="top-strip">
+      <div class="brand-tag mono">
+        <span class="pulse-dot"></span>
+        <span>LIFE-OS // RL-04</span>
+      </div>
+      <div class="chip-row">
+        <span id="liveClock" class="mono" style="color: var(--muted);">00:00</span>
+        <button id="btnSfx" class="chip-btn mono" type="button">SFX: 关</button>
+        <button id="btnTheme" class="chip-btn" type="button">莱茵白</button>
+      </div>
+    </div>
+
+    <!-- Operator HUD Card -->
+    <section class="panel chamfer hud-card">
+      <div class="hud-top">
+        <div>
+          <button id="btnEditName" class="op-name-btn mono" type="button" title="点击修改代号">
+            <span id="opNameText">OPERATOR // 01</span>
+            <span style="font-size:12px; color: var(--muted);">✎</span>
+          </button>
+        </div>
+        <div id="totalXpBadge" class="lv-badge chamfer-sm mono">0 XP</div>
+      </div>
+
+      <div class="xp-wrap">
+        <div class="xp-meta mono">
+          <span>TODAY PROGRESS</span>
+          <span id="progressReadout">0 / 0 DONE</span>
+        </div>
+        <div class="bar-track">
+          <div id="xpBarFill" class="bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-stats-row mono">
+        <span class="hud-pill">连击 <span id="streakText" style="color: var(--orange);">1天</span></span>
+        <span class="hud-pill">累计完成 <span id="totalDoneText" style="color: var(--accent);">0次</span></span>
+        <span class="hud-pill">信用点 <span id="creditsText" style="color: var(--cyan);">0 CR</span></span>
+      </div>
+    </section>
+
+    <!-- TAB 1: QUESTS -->
+    <main id="tabQuests">
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button class="chip-btn active" data-filter="all" type="button">全部</button>
+          <button class="chip-btn" data-filter="daily" type="button">每日</button>
+          <button class="chip-btn" data-filter="main" type="button">主线</button>
+          <button class="chip-btn" data-filter="done" type="button">已完成</button>
+        </div>
+        <button id="btnOpenAddQuest" class="btn-primary chamfer-sm" type="button">+ 新建委托</button>
+      </div>
+      <div id="questList" class="quest-list"></div>
+    </main>
+
+    <!-- TAB 2: STATS -->
+    <main id="tabStats" class="hidden">
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>五维能力雷达 // 5-AXIS RADAR</span><span>REAL-TIME</span></h2>
+        <div class="radar-wrap">
+          <svg id="radarSvg" width="280" height="250" viewBox="0 0 280 250"></svg>
+        </div>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>弹性属性面板 // ATTRIBUTES</span><span>SPRING UI</span></h2>
+        <div id="attrList" class="attr-list"></div>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>近 7 日经验走势 // 7-DAY XP</span><span id="weekTotalXp">0 XP</span></h2>
+        <div id="weekBars" class="week-bars"></div>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>战术勋章墙 // ACHIEVEMENTS</span><span id="badgeProgress">0 / 6</span></h2>
+        <div id="badgeGrid" class="badge-grid"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: FOCUS & SUPPLY -->
+    <main id="tabFocus" class="hidden">
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>战术专注副本 // FOCUS TIMER</span><span>+50 FOC / +40 CR</span></h2>
+        <div class="chip-row" style="justify-content:center; margin-bottom: 8px; flex-wrap: wrap;">
+          <button class="chip-btn mono preset-btn active" data-sec="1500" type="button">25m 标准</button>
+          <button class="chip-btn mono preset-btn" data-sec="900" type="button">15m 冲刺</button>
+          <button class="chip-btn mono preset-btn" data-sec="2700" type="button">45m 深度</button>
+          <button class="chip-btn mono preset-btn" data-sec="10" type="button">10s 演示</button>
+        </div>
+        <div class="timer-box">
+          <div class="timer-ring-wrap">
+            <svg width="176" height="176" viewBox="0 0 176 176">
+              <circle cx="88" cy="88" r="76" fill="none" stroke="var(--bar-track)" stroke-width="8" />
+              <circle id="timerRing" cx="88" cy="88" r="76" fill="none" stroke="var(--accent)" stroke-width="8"
+                stroke-linecap="square" stroke-dasharray="477.52" stroke-dashoffset="0"
+                transform="rotate(-90 88 88)" style="transition: stroke-dashoffset 0.25s linear;" />
+            </svg>
+            <div class="timer-text">
+              <div id="timerDisplay" class="timer-digits mono">25:00</div>
+              <div id="timerState" class="mono" style="font-size:12px; color: var(--muted);">STANDBY</div>
+            </div>
+          </div>
+          <div class="chip-row">
+            <button id="btnTimerToggle" class="btn-primary chamfer-sm" type="button">开始专注</button>
+            <button id="btnTimerReset" class="btn-secondary chamfer-sm" type="button">重置</button>
+          </div>
+          <div class="mono" style="font-size:12px; color: var(--muted);">
+            累计专注通关：<span id="focusCountText" style="color: var(--ink); font-weight: 700;">0</span> 次
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>信用点补给站 // SUPPLY SHOP</span><span id="redeemCountText">已兑换 0 次</span></h2>
+        <div id="shopList" class="shop-list"></div>
+        <form id="addRewardForm" class="inline-form">
+          <input id="rewardNameInput" class="input" type="text" placeholder="自定义奖励（如：买杯瑞幸）" style="flex:2; min-width: 150px;" required />
+          <input id="rewardCostInput" class="input mono" type="number" min="10" max="9999" value="100" style="flex:1; min-width: 72px;" required />
+          <button class="btn-secondary" type="submit">+ 添加</button>
+        </form>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>本地存档管理 // DATA VAULT</span><span>OFFLINE READY</span></h2>
+        <div class="chip-row" style="flex-wrap: wrap;">
+          <button id="btnExportData" class="btn-secondary" type="button">导出 JSON 备份</button>
+          <button id="btnImportData" class="btn-secondary" type="button">导入备份</button>
+          <button id="btnResetData" class="btn-secondary" type="button" style="color: var(--orange);">重置演示存档</button>
+          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="quests" type="button">
+        <span>委托</span>
+        <span class="mono" style="font-size:12px; opacity:0.8;">QUESTS</span>
+      </button>
+      <button class="nav-btn" data-tab="stats" type="button">
+        <span>属性</span>
+        <span class="mono" style="font-size:12px; opacity:0.8;">STATS</span>
+      </button>
+      <button class="nav-btn" data-tab="focus" type="button">
+        <span>专注 & 补给</span>
+        <span class="mono" style="font-size:12px; opacity:0.8;">FOCUS</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add Quest Modal -->
+  <div id="addQuestModal" class="modal-backdrop">
+    <div class="modal-card chamfer">
+      <h3 class="mono" style="margin:0 0 12px 0; font-size:15px;">NEW QUEST // 发布新委托</h3>
+      <form id="addQuestForm">
+        <div class="field-group">
+          <label class="field-label" for="qTitleInput">委托内容</label>
+          <input id="qTitleInput" class="input" type="text" placeholder="例如：背 30 个单词 / 跑步 3 公里" required />
+        </div>
+        <div class="field-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-label" for="qTypeInput">类型</label>
+            <select id="qTypeInput" class="select">
+              <option value="daily">每日委托 (次日重置)</option>
+              <option value="main">主线任务 (一次性)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="qAttrInput">关联属性</label>
+            <select id="qAttrInput" class="select">
+              <option value="STR">STR · 体能</option>
+              <option value="INT">INT · 智识</option>
+              <option value="FOC">FOC · 专注</option>
+              <option value="VIT">VIT · 作息</option>
+              <option value="CHA">CHA · 探索</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="qDiffInput">难度评级</label>
+          <select id="qDiffInput" class="select">
+            <option value="normal">普通 (25 XP / 20 CR)</option>
+            <option value="hard">困难 (50 XP / 40 CR)</option>
+            <option value="epic">史诗 (100 XP / 85 CR)</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button id="btnCancelAddQuest" class="btn-secondary" type="button">取消</button>
+          <button class="btn-primary chamfer-sm" type="submit">确认发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Register Offline Service Worker if hosted via HTTP(S)
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      const STORAGE_KEY = 'life_os_rpg_v1';
+
+      const ATTRS = [
+        { key: 'STR', name: '体能', color: '#FF4D1A' },
+        { key: 'INT', name: '智识', color: '#38BDF8' },
+        { key: 'FOC', name: '专注', color: '#B8F200' },
+        { key: 'VIT', name: '作息', color: '#34D399' },
+        { key: 'CHA', name: '探索', color: '#A78BFA' },
+      ];
+
+      const DIFF_MAP = {
+        normal: { label: '普通', xp: 25, cr: 20 },
+        hard: { label: '困难', xp: 50, cr: 40 },
+        epic: { label: '史诗', xp: 100, cr: 85 },
+      };
+
+      function todayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function createDefaultState() {
+        const today = todayStr();
+        return {
+          operatorName: 'OPERATOR // 01',
+          theme: 'dark',
+          sfx: false,
+          totalXp: 40,
+          credits: 60,
+          streak: 1,
+          lastActiveDate: today,
+          focusSessions: 0,
+          redeemCount: 0,
+          totalCompletedEver: 0,
+          attrs: { STR: 30, INT: 45, FOC: 40, VIT: 35, CHA: 25 },
+          dailyHistory: { [today]: 40 },
+          quests: [
+            { id: 'q1', title: '早睡行动 · 23:30 前放下手机', type: 'daily', attr: 'VIT', xp: 30, cr: 25, done: false },
+            { id: 'q2', title: '补水协议 · 饮水 1500ml', type: 'daily', attr: 'VIT', xp: 20, cr: 15, done: false },
+            { id: 'q3', title: '身体维护 · 运动/拉伸 20 分钟', type: 'daily', attr: 'STR', xp: 35, cr: 30, done: false },
+            { id: 'q4', title: '深度学习 · 阅读或学新技能 30 分钟', type: 'daily', attr: 'INT', xp: 40, cr: 35, done: false },
+            { id: 'q5', title: '主线：打造我的第一个 iPhone 桌面 App', type: 'main', attr: 'FOC', xp: 120, cr: 100, done: false },
+            { id: 'q6', title: '整理数字桌面与本周计划清单', type: 'main', attr: 'CHA', xp: 60, cr: 50, done: false },
+          ],
+          rewards: [
+            { id: 'r1', name: '奶茶 / 咖啡补给一杯', cost: 80 },
+            { id: 'r2', name: '无罪恶感打游戏 1 小时', cost: 100 },
+            { id: 'r3', name: '周末大餐专项基金', cost: 300 },
+          ],
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          return { ...createDefaultState(), ...parsed };
+        } catch {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let currentTab = 'quests';
+      let currentFilter = 'all';
+
+      // Automatic Daily Reset & Streak Check
+      function checkDailyReset() {
+        const today = todayStr();
+        if (state.lastActiveDate !== today) {
+          const prev = new Date(state.lastActiveDate + 'T00:00:00');
+          const curr = new Date(today + 'T00:00:00');
+          const diffDays = Math.round((curr - prev) / 86400000);
+          if (diffDays === 1) {
+            state.streak = (state.streak || 1) + 1;
+          } else if (diffDays > 1) {
+            state.streak = 1;
+          }
+          state.quests.forEach((q) => {
+            if (q.type === 'daily') q.done = false;
+          });
+          state.lastActiveDate = today;
+          saveState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      // =======================================================================
+      // Procedural Web Audio SFX
+      // =======================================================================
+      let audioCtx = null;
+      function playSfx(kind) {
+        if (!state.sfx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (kind === 'click') {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(1250, now);
+          o.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+          g.gain.setValueAtTime(0.06, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g).connect(audioCtx.destination);
+          o.start(now);
+          o.stop(now + 0.055);
+        } else if (kind === 'complete') {
+          [587.33, 880].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + idx * 0.06);
+            g.gain.setValueAtTime(0.09, now + idx * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.16);
+            o.connect(g).connect(audioCtx.destination);
+            o.start(now + idx * 0.06);
+            o.stop(now + idx * 0.06 + 0.17);
+          });
+        } else if (kind === 'shop') {
+          [783.99, 1046.5].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + idx * 0.05);
+            g.gain.setValueAtTime(0.08, now + idx * 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.18);
+            o.connect(g).connect(audioCtx.destination);
+            o.start(now + idx * 0.05);
+            o.stop(now + idx * 0.05 + 0.2);
+          });
+        }
+      }
+
+      // Floating Toast Helper
+      function spawnToast(text, anchorEl) {
+        const toast = document.createElement('div');
+        toast.className = 'xp-float mono';
+        toast.textContent = text;
+        let x = window.innerWidth / 2;
+        let y = window.innerHeight * 0.35;
+        if (anchorEl) {
+          const rect = anchorEl.getBoundingClientRect();
+          x = rect.left + rect.width * 0.5;
+          y = rect.top + 8;
+        }
+        toast.style.left = `${x}px`;
+        toast.style.top = `${y}px`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 980);
+      }
+
+      // Apply Theme & Top Chrome
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const btnTheme = document.getElementById('btnTheme');
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (state.theme === 'dark') {
+          btnTheme.textContent = '莱茵白';
+          if (metaTheme) metaTheme.setAttribute('content', '#0B0D10');
+        } else {
+          btnTheme.textContent = '战术黑';
+          if (metaTheme) metaTheme.setAttribute('content', '#F2F3EE');
+        }
+        const btnSfx = document.getElementById('btnSfx');
+        btnSfx.textContent = state.sfx ? 'SFX: 开' : 'SFX: 关';
+        btnSfx.classList.toggle('active', state.sfx);
+      }
+
+      // Render Operator HUD
+      function renderHUD() {
+        document.getElementById('opNameText').textContent = state.operatorName;
+        document.getElementById('totalXpBadge').textContent = `${state.totalXp} XP`;
+
+        const totalCount = state.quests.length;
+        const doneCount = state.quests.filter((q) => q.done).length;
+        document.getElementById('progressReadout').textContent = `${doneCount} / ${totalCount} DONE`;
+        const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
+        document.getElementById('xpBarFill').style.width = `${pct}%`;
+
+        document.getElementById('streakText').textContent = `${state.streak || 1}天`;
+        document.getElementById('totalDoneText').textContent = `${state.totalCompletedEver || 0}次`;
+        document.getElementById('creditsText').textContent = `${state.credits} CR`;
+      }
+
+      // Award XP & Credits
+      function grantReward(xpDelta, crDelta, attrKey) {
+        state.totalXp = Math.max(0, state.totalXp + xpDelta);
+        state.credits = Math.max(0, state.credits + crDelta);
+        if (attrKey && state.attrs[attrKey] !== undefined) {
+          state.attrs[attrKey] = Math.max(0, state.attrs[attrKey] + xpDelta);
+        }
+        const tStr = todayStr();
+        state.dailyHistory[tStr] = Math.max(0, (state.dailyHistory[tStr] || 0) + xpDelta);
+
+        saveState();
+        renderHUD();
+        if (currentTab === 'stats') renderStats();
+      }
+
+      // Render Quests Tab
+      function renderQuests() {
+        const list = document.getElementById('questList');
+        const filtered = state.quests.filter((q) => {
+          if (currentFilter === 'daily') return q.type === 'daily';
+          if (currentFilter === 'main') return q.type === 'main';
+          if (currentFilter === 'done') return q.done;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="panel chamfer-sm" style="padding:22px; text-align:center; color:var(--muted); font-size:13px;">
+            当前分类暂无委托 · 点击右上角「+ 新建委托」添加目标
+          </div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        filtered.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = `quest-card chamfer-sm${q.done ? ' done' : ''}`;
+
+          const attrMeta = ATTRS.find((a) => a.key === q.attr) || ATTRS[0];
+          const typeLabel = q.type === 'daily' ? '每日' : '主线';
+          const typeClass = q.type === 'daily' ? 'tag-daily' : 'tag-main';
+
+          card.innerHTML = `
+            <div class="q-check mono">${q.done ? '✓' : ''}</div>
+            <div class="q-body">
+              <div class="q-title">${escapeHtml(q.title)}</div>
+              <div class="q-tags mono">
+                <span class="tag ${typeClass}">${typeLabel}</span>
+                <span class="tag" style="color:${attrMeta.color};">+${q.xp} ${q.attr}</span>
+                <span class="tag">+${q.cr} CR</span>
+              </div>
+            </div>
+            <button class="q-del" type="button" title="删除委托">✕</button>
+          `;
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.q-del')) {
+              e.stopPropagation();
+              playSfx('click');
+              state.quests = state.quests.filter((item) => item.id !== q.id);
+              saveState();
+              renderHUD();
+              renderQuests();
+              return;
+            }
+
+            q.done = !q.done;
+            if (q.done) {
+              state.totalCompletedEver = (state.totalCompletedEver || 0) + 1;
+              playSfx('complete');
+              card.classList.add('flash');
+              spawnToast(`+${q.xp} ${q.attr} · +${q.cr} CR`, card);
+              grantReward(q.xp, q.cr, q.attr);
+            } else {
+              playSfx('click');
+              grantReward(-q.xp, -q.cr, q.attr);
+            }
+            saveState();
+            renderQuests();
+          });
+
+          list.appendChild(card);
+        });
+      }
+
+      // Render Stats Tab (Radar + Geekerwan Bars + 7-Day XP + Badges)
+      function renderStats() {
+        // 1. SVG 5-Axis Radar Chart
+        const svg = document.getElementById('radarSvg');
+        const cx = 140;
+        const cy = 128;
+        const maxR = 82;
+        const maxVal = Math.max(120, ...ATTRS.map((a) => state.attrs[a.key] || 0));
+
+        let html = '';
+        // Concentric pentagons
+        [0.25, 0.5, 0.75, 1].forEach((scale) => {
+          const pts = ATTRS.map((_, i) => {
+            const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+            return `${(cx + Math.cos(ang) * maxR * scale).toFixed(1)},${(cy + Math.sin(ang) * maxR * scale).toFixed(1)}`;
+          }).join(' ');
+          html += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1" />`;
+        });
+
+        // Axis spokes & labels
+        const dataPts = [];
+        ATTRS.forEach((a, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          const xEnd = cx + Math.cos(ang) * maxR;
+          const yEnd = cy + Math.sin(ang) * maxR;
+          html += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
+
+          const val = state.attrs[a.key] || 0;
+          const ratio = Math.max(0.14, Math.min(1, val / maxVal));
+          const px = cx + Math.cos(ang) * maxR * ratio;
+          const py = cy + Math.sin(ang) * maxR * ratio;
+          dataPts.push({ x: px, y: py, color: a.color });
+
+          const lx = cx + Math.cos(ang) * (maxR + 22);
+          const ly = cy + Math.sin(ang) * (maxR + 20);
+          html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="var(--ink)" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="middle" class="mono">${a.key} ${a.name}</text>`;
+        });
+
+        const polyStr = dataPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        html += `<polygon points="${polyStr}" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-width="2.5" />`;
+        dataPts.forEach((p) => {
+          html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${p.color}" stroke="var(--card)" stroke-width="1.5" />`;
+        });
+        svg.innerHTML = html;
+
+        // 2. Geekerwan-Style Spring Attribute Bars
+        const attrList = document.getElementById('attrList');
+        attrList.innerHTML = '';
+        ATTRS.forEach((a) => {
+          const xp = state.attrs[a.key] || 0;
+          const pct = xp > 0 ? Math.max(8, Math.min(100, Math.round((xp / maxVal) * 100))) : 4;
+
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="attr-row-head mono">
+              <span><span style="color:${a.color};">■</span> ${a.key} · ${a.name}</span>
+              <span>${xp} XP</span>
+            </div>
+            <div class="attr-bar-track">
+              <div class="attr-bar-fill" style="background:${a.color}; width: 0%;"></div>
+            </div>
+          `;
+          attrList.appendChild(row);
+          requestAnimationFrame(() => {
+            row.querySelector('.attr-bar-fill').style.width = `${pct}%`;
+          });
+        });
+
+        // 3. 7-Day Activity Bars
+        const weekBars = document.getElementById('weekBars');
+        weekBars.innerHTML = '';
+        const days = [];
+        let weekSum = 0;
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const val = state.dailyHistory[key] || 0;
+          weekSum += val;
+          days.push({ label: `${d.getMonth() + 1}/${d.getDate()}`, val });
+        }
+        document.getElementById('weekTotalXp').textContent = `${weekSum} XP`;
+        const maxDay = Math.max(80, ...days.map((d) => d.val));
+        days.forEach((d) => {
+          const col = document.createElement('div');
+          col.className = 'week-col';
+          const hPct = d.val > 0 ? Math.max(10, Math.round((d.val / maxDay) * 100)) : 4;
+          col.innerHTML = `
+            <div class="week-bar-track" title="${d.val} XP">
+              <div class="week-bar-fill" style="height: 0%;"></div>
+            </div>
+            <span class="week-lbl mono">${d.label}</span>
+          `;
+          weekBars.appendChild(col);
+          requestAnimationFrame(() => {
+            col.querySelector('.week-bar-fill').style.height = `${hPct}%`;
+          });
+        });
+
+        // 4. Achievements Wall
+        const badges = [
+          { name: '初入终端', desc: '完成至少 1 次委托', ok: (state.totalCompletedEver || 0) >= 1 },
+          { name: '三连执行', desc: '连续活跃达到 3 天', ok: (state.streak || 1) >= 3 },
+          { name: '自律之躯', desc: 'STR 或 VIT 达到 100', ok: state.attrs.STR >= 100 || state.attrs.VIT >= 100 },
+          { name: '智识跃迁', desc: 'INT 或 FOC 达到 100', ok: state.attrs.INT >= 100 || state.attrs.FOC >= 100 },
+          { name: '信用大亨', desc: '持有或累计 200+ CR', ok: state.credits >= 200 || (state.redeemCount || 0) >= 1 },
+          { name: '十次执行', desc: '累计完成 10 次委托', ok: (state.totalCompletedEver || 0) >= 10 },
+        ];
+        const unlockedCount = badges.filter((b) => b.ok).length;
+        document.getElementById('badgeProgress').textContent = `${unlockedCount} / ${badges.length}`;
+        const badgeGrid = document.getElementById('badgeGrid');
+        badgeGrid.innerHTML = '';
+        badges.forEach((b) => {
+          const el = document.createElement('div');
+          el.className = `badge-item chamfer-sm${b.ok ? ' unlocked' : ''}`;
+          el.innerHTML = `
+            <div class="badge-name">
+              <span>${b.name}</span>
+              <span class="mono" style="color:${b.ok ? 'var(--accent)' : 'var(--muted)'};">${b.ok ? '●' : '○'}</span>
+            </div>
+            <div style="color:var(--muted);">${b.desc}</div>
+          `;
+          badgeGrid.appendChild(el);
+        });
+      }
+
+      // =======================================================================
+      // Focus Timer & Supply Shop
+      // =======================================================================
+      const timer = {
+        total: 1500,
+        rem: 1500,
+        running: false,
+        intervalId: null,
+      };
+      const RING_CIRC = 477.52;
+
+      function renderTimer() {
+        const mins = Math.floor(timer.rem / 60);
+        const secs = timer.rem % 60;
+        document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const ratio = timer.total > 0 ? timer.rem / timer.total : 1;
+        document.getElementById('timerRing').style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
+        document.getElementById('timerState').textContent = timer.running ? 'RUNNING // LOCKED' : 'STANDBY';
+        document.getElementById('btnTimerToggle').textContent = timer.running ? '暂停专注' : '开始专注';
+        document.getElementById('focusCountText').textContent = state.focusSessions || 0;
+      }
+
+      function stopTimer() {
+        timer.running = false;
+        if (timer.intervalId) {
+          clearInterval(timer.intervalId);
+          timer.intervalId = null;
+        }
+        renderTimer();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          stopTimer();
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          timer.total = parseInt(btn.dataset.sec, 10) || 1500;
+          timer.rem = timer.total;
+          renderTimer();
+        });
+      });
+
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        playSfx('click');
+        if (timer.running) {
+          stopTimer();
+          return;
+        }
+        if (timer.rem <= 0) timer.rem = timer.total;
+        timer.running = true;
+        renderTimer();
+        timer.intervalId = setInterval(() => {
+          timer.rem -= 1;
+          if (timer.rem <= 0) {
+            timer.rem = 0;
+            stopTimer();
+            state.focusSessions = (state.focusSessions || 0) + 1;
+            playSfx('complete');
+            spawnToast('+50 FOC · +40 CR', document.getElementById('timerDisplay'));
+            grantReward(50, 40, 'FOC');
+            timer.rem = timer.total;
+            renderTimer();
+          } else {
+            renderTimer();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        playSfx('click');
+        stopTimer();
+        timer.rem = timer.total;
+        renderTimer();
+      });
+
+      function renderShop() {
+        document.getElementById('redeemCountText').textContent = `已兑换 ${state.redeemCount || 0} 次`;
+        const shopList = document.getElementById('shopList');
+        shopList.innerHTML = '';
+        state.rewards.forEach((r) => {
+          const row = document.createElement('div');
+          row.className = 'shop-item chamfer-sm';
+          const canBuy = state.credits >= r.cost;
+          row.innerHTML = `
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700; font-size:13px;">${escapeHtml(r.name)}</div>
+              <div class="mono" style="font-size:12px; color: var(--cyan);">${r.cost} CR</div>
+            </div>
+            <button class="${canBuy ? 'btn-primary' : 'btn-secondary'} chamfer-sm mono" type="button" ${canBuy ? '' : 'style="opacity:0.5"'}>
+              兑换
+            </button>
+          `;
+          row.querySelector('button').addEventListener('click', (e) => {
+            if (state.credits < r.cost) {
+              playSfx('click');
+              spawnToast(`信用点不足 (差 ${r.cost - state.credits} CR)`, e.target);
+              return;
+            }
+            state.credits -= r.cost;
+            state.redeemCount = (state.redeemCount || 0) + 1;
+            playSfx('shop');
+            spawnToast(`已兑换：${r.name}`, e.target);
+            saveState();
+            renderHUD();
+            renderShop();
+          });
+          shopList.appendChild(row);
+        });
+      }
+
+      document.getElementById('addRewardForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rewardNameInput').value.trim();
+        const cost = Math.max(10, parseInt(document.getElementById('rewardCostInput').value, 10) || 100);
+        if (!name) return;
+        playSfx('click');
+        state.rewards.push({ id: 'r_' + Date.now(), name, cost });
+        document.getElementById('rewardNameInput').value = '';
+        saveState();
+        renderShop();
+      });
+
+      // =======================================================================
+      // Navigation, Modals, Theme, Backup & Clock
+      // =======================================================================
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tabQuests').classList.toggle('hidden', currentTab !== 'quests');
+          document.getElementById('tabStats').classList.toggle('hidden', currentTab !== 'stats');
+          document.getElementById('tabFocus').classList.toggle('hidden', currentTab !== 'focus');
+          if (currentTab === 'stats') renderStats();
+          if (currentTab === 'focus') { renderTimer(); renderShop(); }
+        });
+      });
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderQuests();
+        });
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        playSfx('click');
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('btnSfx').addEventListener('click', () => {
+        state.sfx = !state.sfx;
+        applyTheme();
+        saveState();
+        if (state.sfx) playSfx('click');
+      });
+
+      document.getElementById('btnEditName').addEventListener('click', () => {
+        const next = prompt('修改操作员代号：', state.operatorName);
+        if (next && next.trim()) {
+          state.operatorName = next.trim().slice(0, 24);
+          saveState();
+          renderHUD();
+        }
+      });
+
+      // Add Quest Modal
+      const addQuestModal = document.getElementById('addQuestModal');
+      document.getElementById('btnOpenAddQuest').addEventListener('click', () => {
+        playSfx('click');
+        addQuestModal.classList.add('open');
+        document.getElementById('qTitleInput').focus();
+      });
+      document.getElementById('btnCancelAddQuest').addEventListener('click', () => {
+        addQuestModal.classList.remove('open');
+      });
+      addQuestModal.addEventListener('click', (e) => {
+        if (e.target === addQuestModal) addQuestModal.classList.remove('open');
+      });
+      document.getElementById('addQuestForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('qTitleInput').value.trim();
+        if (!title) return;
+        const type = document.getElementById('qTypeInput').value;
+        const attr = document.getElementById('qAttrInput').value;
+        const diff = DIFF_MAP[document.getElementById('qDiffInput').value] || DIFF_MAP.normal;
+        state.quests.unshift({
+          id: 'q_' + Date.now(),
+          title,
+          type,
+          attr,
+          xp: diff.xp,
+          cr: diff.cr,
+          done: false,
+        });
+        document.getElementById('qTitleInput').value = '';
+        addQuestModal.classList.remove('open');
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderQuests();
+      });
+
+      // Data Vault: Export / Import / Reset
+      document.getElementById('btnExportData').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `life-os-backup-${todayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      });
+
+      document.getElementById('btnImportData').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            state = { ...createDefaultState(), ...imported };
+            saveState();
+            applyTheme();
+            renderHUD();
+            renderQuests();
+            if (currentTab === 'stats') renderStats();
+            if (currentTab === 'focus') renderShop();
+            spawnToast('存档导入成功');
+          } catch {
+            spawnToast('备份文件格式无效');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnResetData').addEventListener('click', () => {
+        if (!confirm('确定清空当前进度并恢复默认演示存档吗？')) return;
+        state = createDefaultState();
+        saveState();
+        applyTheme();
+        renderHUD();
+        renderQuests();
+        renderTimer();
+        renderShop();
+        spawnToast('已重置演示存档');
+      });
+
+      function updateClock() {
+        const d = new Date();
+        document.getElementById('liveClock').textContent =
+          `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Init
+      checkDailyReset();
+      applyTheme();
+      renderHUD();
+      renderQuests();
+      updateClock();
+      setInterval(updateClock, 15000);
+    })();
+  </script>
+</body>
+</html>

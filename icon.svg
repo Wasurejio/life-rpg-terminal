@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="hexClip">
+      <polygon points="256,112 380,184 380,328 256,400 132,328 132,184" />
+    </clipPath>
+  </defs>
+  <!-- Obsidian Rounded Backdrop -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#0B0D10" />
+  <!-- Subtle Grid Lines -->
+  <g stroke="#F3F4EF" stroke-opacity="0.06" stroke-width="2">
+    <line x1="128" y1="0" x2="128" y2="512" />
+    <line x1="256" y1="0" x2="256" y2="512" />
+    <line x1="384" y1="0" x2="384" y2="512" />
+    <line x1="0" y1="128" x2="512" y2="128" />
+    <line x1="0" y1="256" x2="512" y2="256" />
+    <line x1="0" y1="384" x2="512" y2="384" />
+  </g>
+  <!-- Outer Precision Tick Ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#F3F4EF" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="10 14" />
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#B8F200" stroke-opacity="0.35" stroke-width="2" />
+  <!-- Diagonal Acid Lime Shard Inside Hexagon -->
+  <g clip-path="url(#hexClip)">
+    <polygon points="100,320 412,132 412,232 100,420" fill="#B8F200" />
+  </g>
+  <!-- Bold Hexagonal Emblem Stroke -->
+  <polygon points="256,112 380,184 380,328 256,400 132,328 132,184" fill="none" stroke="#F3F4EF" stroke-width="14" stroke-linejoin="miter" />
+  <!-- Inner Orbital Arc & Safety Orange Core -->
+  <path d="M 308 214 A 66 66 0 1 1 206 300" fill="none" stroke="#0B0D10" stroke-width="12" stroke-linecap="square" />
+  <circle cx="256" cy="256" r="18" fill="#FF4D1A" />
+  <!-- Corner Registration Marks -->
+  <g stroke="#F3F4EF" stroke-opacity="0.45" stroke-width="4" fill="none">
+    <polyline points="56,92 56,56 92,56" />
+    <polyline points="420,56 456,56 456,92" />
+    <polyline points="456,420 456,456 420,456" />
+    <polyline points="92,456 56,456 56,420" />
+  </g>
+</svg>
