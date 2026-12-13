@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | `index.html` | 单文件终端应用（HTML + CSS + JS） | 零外部 CDN/字体依赖；Fairy H.D.D. 暗夜蓝 / 昼间白双主题；字号 >= 12px |
 | `manifest.json` | PWA 安装配置 | `display: standalone`，`short_name: MUSE`，`start_url: ./index.html` |
-| `sw.js` | Service Worker 离线缓存 | 当前版本 **`life-os-v10`**；HTML/Manifest 走 Network-First，`controllerchange` 自动重载 |
+| `sw.js` | Service Worker 离线缓存 | 当前版本 **`life-os-v11`**；HTML/Manifest 走 Network-First，`controllerchange` 自动重载 |
 | `icon.svg` / `icon-512.png` / `apple-touch-icon.png` | PWA & iOS 桌面图标 | Fairy 蓝眼造型；PNG 尺寸 `512x512` 与 `180x180` |
 
 ## 3. 模块状态
@@ -44,7 +44,7 @@
 
 ## 5. 发布与同步工作流
 
-1. 修改 `index.html` 或 `manifest.json` 时，**必须**同步递增 `sw.js` 中的 `CACHE_NAME`（如 `life-os-v10` → `life-os-v11`）。
+1. 修改 `index.html` 或 `manifest.json` 时，**必须**同步递增 `sw.js` 中的 `CACHE_NAME`（如 `life-os-v11` → `life-os-v12`）。
 2. 检查仓库内不得包含任何个人隐私信息（手机号、个人邮箱等）或失效模块残留。
 3. 使用 Node `vm` 单测验证核心减脂统计/迁移逻辑，并用 390px 移动端无头浏览器截图检查三页签排版。
 4. 同步镜像副本 `/home/antigravity/life-rpg-terminal/` 与 `/home/antigravity/PROJECT_HANDOFF.md`（若环境存在）后推送 GitHub `main` 并确认 GitHub Pages 构建为 `built`。

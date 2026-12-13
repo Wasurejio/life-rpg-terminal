@@ -4,8 +4,8 @@
   "description": "离线优先个人助理：待办、健康减脂与资产记账",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070A10",
-  "theme_color": "#070A10",
+  "background_color": "#07090F",
+  "theme_color": "#07090F",
   "orientation": "portrait",
   "icons": [
     {

@@ -13,56 +13,68 @@
   <link rel="icon" href="./icon-512.png" sizes="512x512" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <style>
-    :root {
-      --bg: #070A10;
-      --card: #101622;
-      --card-grad: linear-gradient(180deg, #141C2B 0%, #0E1420 100%);
-      --card-elevated: #172031;
-      --crt-well: #090E18;
-      --ink: #F0F6FF;
-      --muted: rgba(206, 226, 255, 0.58);
-      --border: rgba(155, 205, 255, 0.14);
-      --border-strong: rgba(56, 196, 255, 0.30);
-      --accent: #24BEFF;
-      --accent-strong: #1474FF;
-      --accent-soft: rgba(36, 190, 255, 0.14);
-      --accent-ink: #031222;
-      --btn-grad: linear-gradient(135deg, #24BEFF 0%, #58E1FF 100%);
-      --btn-ink: #031222;
-      --signal: #D7FF2A;
-      --orange: #FF5B37;
-      --emerald: #26E3A8;
-      --amber: #FFB020;
-      --bar-track: rgba(175, 215, 255, 0.11);
-      --nav-bg: rgba(11, 16, 26, 0.86);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
-      --inset-gloss: inset 0 1px 0 rgba(168, 222, 255, 0.12);
+    :root, html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #07090F;
+      --card: #0F141F;
+      --card-grad: linear-gradient(180deg, rgba(22, 30, 46, 0.94) 0%, rgba(14, 19, 30, 0.98) 100%);
+      --well: rgba(6, 10, 18, 0.62);
+      --card-elevated: rgba(255, 255, 255, 0.045);
+      --ink: #F2F7FF;
+      --ink-soft: rgba(235, 244, 255, 0.82);
+      --muted: rgba(188, 210, 240, 0.54);
+      --hairline: rgba(180, 215, 255, 0.08);
+      --border: rgba(180, 215, 255, 0.10);
+      --border-strong: rgba(53, 208, 255, 0.28);
+      --accent: #35D0FF;
+      --accent-strong: #0D68F0;
+      --accent-soft: rgba(53, 208, 255, 0.12);
+      --dock-active-bg: rgba(53, 208, 255, 0.13);
+      --btn-grad: linear-gradient(135deg, #0D68F0 0%, #0088F0 100%);
+      --btn-ink: #FFFFFF;
+      --seg-active-bg: #1B263B;
+      --seg-active-ink: #F2F7FF;
+      --signal: #D4FF3A;
+      --signal-soft: rgba(212, 255, 58, 0.14);
+      --orange: #FF6242;
+      --emerald: #28E0A8;
+      --amber: #FFB224;
+      --bar-track: rgba(180, 215, 255, 0.10);
+      --nav-bg: rgba(11, 16, 26, 0.84);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      --inset-gloss: inset 0 1px 0 rgba(200, 232, 255, 0.10);
     }
 
     html[data-theme="light"] {
-      --bg: #ECF2F9;
+      color-scheme: light;
+      --bg: #EEF3F8;
       --card: #FFFFFF;
-      --card-grad: linear-gradient(180deg, #FFFFFF 0%, #FAFDFE 100%);
-      --card-elevated: #F1F6FC;
-      --crt-well: #E9F2FC;
+      --card-grad: linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%);
+      --well: #F2F6FB;
+      --card-elevated: #F4F7FB;
       --ink: #0D1726;
-      --muted: rgba(13, 23, 38, 0.58);
-      --border: rgba(15, 42, 82, 0.11);
-      --border-strong: rgba(0, 122, 230, 0.28);
-      --accent: #0082EC;
+      --ink-soft: rgba(13, 23, 38, 0.80);
+      --muted: rgba(13, 23, 38, 0.52);
+      --hairline: rgba(15, 35, 70, 0.08);
+      --border: rgba(15, 35, 70, 0.09);
+      --border-strong: rgba(0, 114, 230, 0.24);
+      --accent: #007CE6;
       --accent-strong: #0058D6;
-      --accent-soft: rgba(0, 130, 236, 0.10);
-      --accent-ink: #FFFFFF;
-      --btn-grad: linear-gradient(135deg, #006CE6 0%, #008AF0 100%);
+      --accent-soft: rgba(0, 124, 230, 0.10);
+      --dock-active-bg: rgba(0, 124, 230, 0.11);
+      --btn-grad: linear-gradient(135deg, #0062E6 0%, #0082F0 100%);
       --btn-ink: #FFFFFF;
-      --signal: #659400;
+      --seg-active-bg: #FFFFFF;
+      --seg-active-ink: #0D1726;
+      --signal: #5F8F00;
+      --signal-soft: rgba(95, 143, 0, 0.12);
       --orange: #E54522;
       --emerald: #059669;
       --amber: #D97706;
-      --bar-track: rgba(15, 42, 82, 0.09);
+      --bar-track: rgba(15, 35, 70, 0.08);
       --nav-bg: rgba(255, 255, 255, 0.88);
-      --shadow: 0 8px 24px rgba(13, 32, 64, 0.08);
-      --inset-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      --shadow: 0 8px 26px rgba(13, 32, 64, 0.07);
+      --inset-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     * {
@@ -85,22 +97,22 @@
 
     body {
       background-image:
-        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(36, 190, 255, 0.16), transparent 68%),
-        radial-gradient(ellipse 55% 32% at 90% 10%, rgba(20, 116, 255, 0.10), transparent 70%),
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(53, 208, 255, 0.14), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 92% 10%, rgba(13, 104, 240, 0.10), transparent 70%),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
           transparent 2px,
-          rgba(255, 255, 255, 0.015) 2px,
-          rgba(255, 255, 255, 0.015) 3px
+          rgba(255, 255, 255, 0.014) 2px,
+          rgba(255, 255, 255, 0.014) 3px
         );
       background-attachment: fixed;
     }
 
     html[data-theme="light"] body {
       background-image:
-        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(0, 130, 236, 0.10), transparent 68%),
-        radial-gradient(ellipse 55% 32% at 92% 10%, rgba(38, 227, 168, 0.07), transparent 70%);
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(0, 124, 230, 0.09), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 92% 10%, rgba(40, 224, 168, 0.06), transparent 70%);
     }
 
     .mono {
@@ -111,13 +123,12 @@
     .app-shell {
       max-width: 500px;
       margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 14px calc(102px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom));
       position: relative;
     }
 
-    /* ZZZ Hardware Containers */
     .chamfer {
-      border-radius: 18px;
+      border-radius: 22px;
     }
 
     .chamfer-sm {
@@ -127,7 +138,7 @@
     .panel {
       background: var(--card-grad);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 22px;
       box-shadow: var(--shadow), var(--inset-gloss);
       position: relative;
       overflow: hidden;
@@ -148,9 +159,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--ink);
+      color: var(--ink-soft);
     }
 
     .status-diamond {
@@ -165,15 +176,41 @@
     .chip-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--card-elevated);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.16s ease, color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.active {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
     }
 
     .chip-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       background: var(--card-elevated);
-      color: var(--ink);
+      color: var(--ink-soft);
       font-size: 12px;
-      padding: 5px 11px;
+      font-weight: 600;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -187,16 +224,25 @@
     }
 
     .chip-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: transparent;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
       font-weight: 700;
     }
 
-    /* Fairy Optical HUD Card */
+    /* Sculpted Fairy Optical HUD Card */
     .hud-card {
-      padding: 15px 16px;
+      padding: 16px;
       margin-bottom: 14px;
+      background:
+        radial-gradient(circle 140px at 46px 46px, rgba(53, 208, 255, 0.15), transparent 72%),
+        var(--card-grad);
+    }
+
+    html[data-theme="light"] .hud-card {
+      background:
+        radial-gradient(circle 140px at 46px 46px, rgba(0, 124, 230, 0.08), transparent 72%),
+        var(--card-grad);
     }
 
     .hud-card::before {
@@ -205,25 +251,26 @@
       left: 0;
       right: 0;
       top: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent-strong) 0%, var(--accent) 78%, var(--signal) 100%);
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--accent-strong) 18%, var(--accent) 72%, var(--signal) 92%, transparent 100%);
     }
 
     .hud-fairy-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .fairy-eye-btn {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       padding: 0;
       border: none;
       background: none;
       cursor: pointer;
       flex-shrink: 0;
       border-radius: 50%;
+      filter: drop-shadow(0 0 10px rgba(53, 208, 255, 0.26));
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
@@ -279,8 +326,8 @@
       padding: 0;
       color: var(--ink);
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
       text-align: left;
       display: inline-flex;
@@ -292,11 +339,10 @@
     .date-pill {
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
-      padding: 3px 9px;
+      font-weight: 700;
+      padding: 3px 10px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid var(--border-strong);
       flex-shrink: 0;
     }
 
@@ -305,10 +351,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: 12px;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.04em;
     }
 
@@ -337,19 +383,95 @@
     }
 
     .muse-brief {
-      margin-top: 11px;
-      background: var(--crt-well);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 8px 11px;
+      margin-top: 12px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 11px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
-      color: var(--ink);
-      line-height: 1.48;
+      color: var(--ink-soft);
+      line-height: 1.45;
     }
 
-    .xp-wrap {
+    .brief-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Unified 3-Column Hairline HUD Metrics Strip */
+    .hud-metrics {
       margin-top: 10px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+    }
+
+    .hud-pill-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 9px 6px 13px;
+      color: var(--ink);
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      min-width: 0;
+      transition: background 0.16s ease;
+    }
+
+    .hud-pill-btn:not(:last-child) {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hud-pill-btn:active {
+      background: var(--card-elevated);
+    }
+
+    .hud-pill-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hud-pill-val {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .hud-micro-track {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 5px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
+    }
+
+    .hud-micro-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
     .xp-meta {
@@ -357,12 +479,12 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .bar-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: var(--bar-track);
       border-radius: 999px;
       overflow: hidden;
@@ -378,60 +500,94 @@
       position: relative;
     }
 
-    .bar-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-      transform: translateX(-100%);
-      animation: shimmer 2.8s infinite;
+    /* Section Headers & Unified Strips */
+    .section-card {
+      padding: 16px;
+      margin-bottom: 12px;
     }
 
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      45%, 100% { transform: translateX(120%); }
-    }
-
-    .hud-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 11px;
-      font-size: 12px;
-    }
-
-    .hud-pill-btn {
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 6px;
-      color: var(--ink);
-      font: inherit;
+    .sec-head {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 12px 0;
     }
 
-    .hud-pill-btn:active {
-      transform: scale(0.96);
+    .sec-h {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 0;
     }
 
-    .hud-pill-lbl {
+    .sec-sub {
       font-size: 12px;
       color: var(--muted);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .sec-meta {
+      font-size: 12px;
       font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
-    .hud-pill-val {
-      font-size: 13px;
+    .stat-strip {
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+    }
+
+    .stat-cell {
+      padding: 10px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .stat-cell:not(:last-child) {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 15px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    /* Section & Filters */
+    .group-list {
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+    }
+
+    .list-row:not(:last-child) {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* Filters & Buttons */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -452,12 +608,12 @@
       color: var(--btn-ink);
       border: none;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      letter-spacing: 0.02em;
-      box-shadow: 0 4px 14px rgba(20, 116, 255, 0.24);
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 16px rgba(13, 104, 240, 0.30);
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s;
     }
 
@@ -467,18 +623,36 @@
 
     .btn-secondary {
       background: var(--card-elevated);
-      color: var(--ink);
-      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      border: 1px solid var(--hairline);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
     .btn-secondary:active {
       transform: scale(0.95);
+    }
+
+    .btn-icon-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--card-elevated);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-icon-sm:active {
+      transform: scale(0.92);
     }
 
     /* Tasks List */
@@ -491,11 +665,11 @@
     .quest-card {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 12px 13px;
+      gap: 12px;
+      padding: 13px 14px;
       background: var(--card-grad);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       box-shadow: var(--inset-gloss);
       cursor: pointer;
       position: relative;
@@ -508,8 +682,7 @@
     }
 
     .quest-card.done {
-      opacity: 0.66;
-      border-color: var(--border-strong);
+      opacity: 0.62;
     }
 
     .quest-card.flash {
@@ -518,27 +691,28 @@
 
     @keyframes questFlash {
       0% { box-shadow: 0 0 0 0 var(--accent); }
-      40% { box-shadow: 0 0 0 5px rgba(36, 190, 255, 0.35); }
+      40% { box-shadow: 0 0 0 5px rgba(53, 208, 255, 0.30); }
       100% { box-shadow: 0 0 0 0 transparent; }
     }
 
     .q-check {
       width: 22px;
       height: 22px;
-      border: 2px solid var(--border-strong);
+      border: 1.8px solid var(--border-strong);
       border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      color: transparent;
       transition: all 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
     .quest-card.done .q-check {
       background: var(--btn-grad);
       border-color: transparent;
-      color: var(--btn-ink);
-      transform: scale(1.06);
+      color: #FFFFFF;
+      transform: scale(1.05);
     }
 
     .q-body {
@@ -547,7 +721,7 @@
     }
 
     .q-title {
-      font-weight: 700;
+      font-weight: 600;
       font-size: 14px;
       word-break: break-word;
     }
@@ -562,35 +736,43 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 5px;
+      margin-top: 6px;
       font-size: 12px;
     }
 
-    .tag {
-      padding: 2px 8px;
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-elevated);
+      border: none;
     }
 
-    .tag-daily { color: var(--accent); border-color: var(--border-strong); }
-    .tag-main { color: var(--amber); border-color: rgba(255, 176, 32, 0.36); }
+    .pill-daily { background: var(--accent-soft); color: var(--accent); }
+    .pill-once { background: rgba(255, 178, 36, 0.14); color: var(--amber); }
 
     .q-del {
+      width: 28px;
+      height: 28px;
       background: none;
       border: none;
       color: var(--muted);
       cursor: pointer;
-      padding: 6px;
-      font-size: 14px;
-      line-height: 1;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 8px;
+      flex-shrink: 0;
+      transition: color 0.18s ease, background 0.18s ease;
     }
 
     .q-del:hover {
       color: var(--orange);
+      background: rgba(255, 98, 66, 0.10);
     }
 
     /* Floating Status Toast */
@@ -598,13 +780,13 @@
       position: fixed;
       z-index: 90;
       pointer-events: none;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 12px;
-      color: var(--btn-ink);
+      color: #FFFFFF;
       background: var(--btn-grad);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(20, 116, 255, 0.38);
+      box-shadow: 0 8px 24px rgba(13, 104, 240, 0.36);
       animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -614,32 +796,14 @@
       100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
     }
 
-    /* Health & Fat-Loss Tab */
-    .section-card {
-      padding: 15px 15px;
-      margin-bottom: 12px;
-    }
-
-    .sec-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 0 0 10px 0;
+    /* Health Tab */
+    .health-hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .health-hero {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .weight-big {
@@ -661,12 +825,12 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      margin-bottom: 4px;
-      font-weight: 700;
+      margin-bottom: 5px;
+      font-weight: 600;
     }
 
     .attr-bar-track {
-      height: 10px;
+      height: 8px;
       background: var(--bar-track);
       border-radius: 999px;
       overflow: hidden;
@@ -679,38 +843,39 @@
       transition: width 0.72s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    /* Segmented Control Rails */
+    /* Native Segmented Controls */
     .metric-tabs, .ledger-kind-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      margin-bottom: 10px;
+      gap: 3px;
+      padding: 3.5px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      margin-bottom: 11px;
     }
 
     .metric-tabs .chip-btn, .ledger-kind-tabs .chip-btn {
       justify-content: center;
       padding: 7px 10px;
-      font-weight: 700;
+      font-weight: 600;
       border-radius: 9px;
-      border-color: transparent;
+      border: none;
       background: transparent;
       color: var(--muted);
     }
 
     .metric-tabs .chip-btn.active, .ledger-kind-tabs .chip-btn.active {
-      background: var(--btn-grad);
-      color: var(--btn-ink);
-      box-shadow: 0 2px 8px rgba(20, 116, 255, 0.25);
+      background: var(--seg-active-bg);
+      color: var(--seg-active-ink);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .metric-panel-note {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .metric-grid-2 {
@@ -723,10 +888,23 @@
     .chart-wrap {
       width: 100%;
       overflow: hidden;
-      background: var(--crt-well);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px 4px 2px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 8px 6px 4px;
+    }
+
+    .week-chart-box {
+      position: relative;
+      padding-top: 4px;
+    }
+
+    .sleep-ref-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(40, 224, 168, 0.35);
+      pointer-events: none;
     }
 
     .week-bars {
@@ -734,8 +912,9 @@
       grid-template-columns: repeat(7, 1fr);
       gap: 8px;
       align-items: end;
-      height: 106px;
-      padding-top: 16px;
+      height: 122px;
+      padding-top: 22px;
+      position: relative;
     }
 
     .week-col {
@@ -747,9 +926,17 @@
       justify-content: flex-end;
     }
 
+    .week-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1;
+      min-height: 12px;
+    }
+
     .week-bar-track {
       width: 100%;
-      max-width: 22px;
+      max-width: 18px;
       flex: 1;
       background: var(--bar-track);
       display: flex;
@@ -771,40 +958,12 @@
     }
 
     /* Ledger Tab */
-    .ledger-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .ledger-stat-box {
-      padding: 10px 8px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-elevated);
-      text-align: center;
-    }
-
-    .ledger-stat-lbl {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .ledger-stat-val {
-      font-size: 15px;
-      font-weight: 800;
-      word-break: break-all;
-    }
-
     .budget-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
+      margin-top: 12px;
       font-size: 12px;
       flex-wrap: wrap;
     }
@@ -818,10 +977,30 @@
       overflow: hidden;
     }
 
+    .amt-field {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .amt-prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
     .ledger-amt-input {
-      font-size: 22px !important;
+      font-size: 28px !important;
       font-weight: 800;
-      padding: 10px 12px !important;
+      letter-spacing: -0.02em;
+      padding: 10px 14px 10px 34px !important;
+      background: var(--well) !important;
+      border-color: var(--hairline) !important;
+      border-radius: 14px !important;
     }
 
     .ledger-cat-grid {
@@ -830,24 +1009,7 @@
       gap: 6px;
     }
 
-    .ledger-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ledger-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-elevated);
-    }
-
-    /* Floating Glass Bottom Dock */
+    /* Refined Floating Glass Bottom Dock */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -866,36 +1028,50 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      padding: 5px;
+      padding: 6px;
       pointer-events: auto;
       background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      border-radius: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     .nav-btn {
+      position: relative;
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 7px 6px;
-      border-radius: 17px;
+      padding: 8px 6px 6px;
+      border-radius: 20px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       transition: all 0.2s ease;
     }
 
     .nav-btn.active {
-      color: var(--btn-ink);
-      background: var(--btn-grad);
-      box-shadow: 0 4px 14px rgba(20, 116, 255, 0.28);
+      color: var(--accent);
+      background: var(--dock-active-bg);
+      font-weight: 700;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     /* Modals */
@@ -904,7 +1080,7 @@
       inset: 0;
       z-index: 80;
       background: rgba(5, 8, 15, 0.72);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -918,10 +1094,10 @@
     .modal-card {
       width: 100%;
       max-width: 400px;
-      padding: 18px;
+      padding: 20px;
       background: var(--card-grad);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--inset-gloss);
       animation: popIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
@@ -938,7 +1114,7 @@
     .field-label {
       display: block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
     }
@@ -946,11 +1122,11 @@
     .input, .select {
       width: 100%;
       padding: 10px 12px;
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
+      background: var(--well);
+      border: 1px solid var(--hairline);
       color: var(--ink);
       font-size: 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       outline: none;
       transition: border-color 0.2s ease;
     }
@@ -975,12 +1151,23 @@
     <div class="top-strip">
       <div class="brand-tag mono">
         <span class="status-diamond"></span>
-        <span>H.D.D. // MUSE OS</span>
+        <span>H.D.D. · MUSE</span>
       </div>
       <div class="chip-row">
         <span id="liveClock" class="mono" style="color: var(--muted);">00:00</span>
-        <button id="btnSfx" class="chip-btn mono" type="button">SFX: 关</button>
-        <button id="btnTheme" class="chip-btn" type="button">昼间白</button>
+        <button id="btnSfx" class="icon-btn" type="button" aria-label="切换音效" title="音效：关">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="切换明暗主题" title="切换昼间白">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -988,48 +1175,52 @@
     <section class="panel chamfer hud-card">
       <div class="hud-fairy-row">
         <button id="btnFairyEye" class="fairy-eye-btn" type="button" title="点击唤醒 Fairy / MUSE 状态检测" aria-label="Fairy Optical Sensor">
-          <svg viewBox="0 0 80 80" width="56" height="56" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
             <defs>
               <radialGradient id="fairyOuterBlue" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#3DD0FF" />
-                <stop offset="68%" stop-color="#1474FF" />
-                <stop offset="100%" stop-color="#0A3DA8" />
+                <stop offset="0%" stop-color="#45D8FF" />
+                <stop offset="66%" stop-color="#126BFF" />
+                <stop offset="100%" stop-color="#072D88" />
               </radialGradient>
-              <radialGradient id="fairyInnerCyan" cx="50%" cy="48%" r="52%">
-                <stop offset="0%" stop-color="#B2F8FF" />
-                <stop offset="62%" stop-color="#24B8FF" />
-                <stop offset="100%" stop-color="#062964" />
+              <radialGradient id="fairyInnerCyan" cx="50%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#C8FAFF" />
+                <stop offset="56%" stop-color="#28C6FF" />
+                <stop offset="100%" stop-color="#062760" />
               </radialGradient>
             </defs>
-            <circle cx="40" cy="40" r="37.5" fill="#060A14" stroke="#24BEFF" stroke-opacity="0.35" stroke-width="1.5" />
-            <circle class="fairy-orbit" cx="40" cy="40" r="33.5" fill="none" stroke="#5CE1FF" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="10 7 3 7" />
+            <circle cx="40" cy="40" r="38" fill="#050914" stroke="#35D0FF" stroke-opacity="0.30" stroke-width="1.2" />
+            <circle class="fairy-orbit" cx="40" cy="40" r="34" fill="none" stroke="#68E2FF" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="9 6 2 6" />
             <g class="fairy-iris-group">
-              <circle cx="40" cy="40" r="28" fill="url(#fairyOuterBlue)" />
-              <g fill="#F0F8FF" opacity="0.92">
-                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(45 40 40)" />
-                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(135 40 40)" />
-                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(225 40 40)" />
-                <polygon points="40,12 43.2,17.5 40,21 36.8,17.5" transform="rotate(315 40 40)" />
+              <circle cx="40" cy="40" r="28.5" fill="url(#fairyOuterBlue)" />
+              <circle cx="40" cy="40" r="24.5" fill="none" stroke="#8EE8FF" stroke-opacity="0.25" stroke-width="0.9" />
+              <g fill="#F4FAFF" opacity="0.96">
+                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(45 40 40)" />
+                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(135 40 40)" />
+                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(225 40 40)" />
+                <polygon points="40,12.2 42.3,20.2 37.7,20.2" transform="rotate(315 40 40)" />
               </g>
-              <circle cx="40" cy="40" r="20.5" fill="none" stroke="#F0F8FF" stroke-width="3" />
-              <circle cx="40" cy="40" r="17" fill="url(#fairyInnerCyan)" stroke="#7EE8FF" stroke-width="1" />
-              <ellipse cx="40" cy="40" rx="6" ry="8.5" fill="#040B18" stroke="#6CEEFF" stroke-width="1.2" />
-              <circle cx="35.5" cy="34.5" r="2.6" fill="#FFFFFF" opacity="0.95" />
-              <circle cx="44" cy="44.5" r="1.2" fill="#FFFFFF" opacity="0.82" />
+              <circle cx="40" cy="40" r="20.5" fill="none" stroke="#F4FAFF" stroke-width="2.6" />
+              <circle cx="40" cy="40" r="17.2" fill="url(#fairyInnerCyan)" stroke="#88EDFF" stroke-width="0.9" />
+              <ellipse cx="40" cy="40" rx="5.4" ry="8.4" fill="#040B18" stroke="#7AEFFF" stroke-width="1.1" />
+              <circle cx="36" cy="35" r="2.4" fill="#FFFFFF" opacity="0.96" />
+              <circle cx="43.5" cy="44.2" r="1.1" fill="#FFFFFF" opacity="0.82" />
             </g>
           </svg>
         </button>
 
         <div class="hud-identity">
           <div class="hud-top">
-            <button id="btnEditName" class="op-name-btn mono" type="button" title="点击修改助理称呼">
+            <button id="btnEditName" class="op-name-btn" type="button" title="点击修改助理称呼">
               <span id="opNameText">MUSE // 个人助理</span>
-              <span style="font-size:12px; color: var(--muted);">✎</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
             </button>
             <div id="dateBadge" class="date-pill mono">12/13 周日</div>
           </div>
           <div class="fairy-status-line mono">
-            <span>H.D.D. LINK · ONLINE</span>
+            <span>H.D.D. ONLINE</span>
             <span class="fairy-eq" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </span>
@@ -1037,30 +1228,26 @@
         </div>
       </div>
 
-      <div id="museBriefing" class="muse-brief">正在同步今日待办、减脂进度与资产状态...</div>
-
-      <div class="xp-wrap">
-        <div class="xp-meta mono">
-          <span>TODAY TASKS</span>
-          <span id="progressReadout">0 / 0 DONE</span>
-        </div>
-        <div class="bar-track">
-          <div id="taskBarFill" class="bar-fill"></div>
-        </div>
+      <div class="muse-brief">
+        <span class="brief-dot" aria-hidden="true"></span>
+        <span id="museBriefing">正在同步今日待办、减脂进度与资产状态...</span>
       </div>
 
-      <div class="hud-stats-row mono">
+      <div class="hud-metrics mono">
         <button class="hud-pill-btn" type="button" data-jump-tab="tasks">
-          <span class="hud-pill-lbl">待办进度</span>
+          <span class="hud-pill-lbl">待办</span>
           <span id="hudTasksText" class="hud-pill-val" style="color: var(--accent);">0/0</span>
+          <div class="hud-micro-track"><div id="taskBarFill" class="hud-micro-fill"></div></div>
         </button>
         <button class="hud-pill-btn" type="button" data-jump-tab="health">
-          <span class="hud-pill-lbl">当前体重</span>
+          <span class="hud-pill-lbl">体重</span>
           <span id="hudWeightText" class="hud-pill-val" style="color: var(--emerald);">-- kg</span>
+          <div class="hud-micro-track"><div id="hudFatBarFill" class="hud-micro-fill" style="background: var(--emerald);"></div></div>
         </button>
         <button class="hud-pill-btn" type="button" data-jump-tab="ledger">
-          <span class="hud-pill-lbl">本月支出</span>
+          <span class="hud-pill-lbl">本月</span>
           <span id="hudSpendText" class="hud-pill-val" style="color: var(--orange);">¥0.00</span>
+          <div class="hud-micro-track"><div id="hudBudgetBarFill" class="hud-micro-fill" style="background: var(--orange);"></div></div>
         </button>
       </div>
     </section>
@@ -1074,7 +1261,7 @@
           <button class="chip-btn" data-filter="once" type="button">单次</button>
           <button class="chip-btn" data-filter="done" type="button">已完成</button>
         </div>
-        <button id="btnOpenAddTask" class="btn-primary chamfer-sm" type="button">+ 新建待办</button>
+        <button id="btnOpenAddTask" class="btn-primary" type="button">+ 新建待办</button>
       </div>
       <div id="taskList" class="quest-list"></div>
     </main>
@@ -1082,19 +1269,19 @@
     <!-- TAB 2: HEALTH & FAT LOSS (健康与减脂) -->
     <main id="tabHealth" class="hidden">
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono">
-          <span>减脂进度看板 // FAT LOSS</span>
-          <button id="btnEditHealthGoal" class="chip-btn mono" type="button">设目标</button>
-        </h2>
+        <div class="sec-head">
+          <h2 class="sec-h">减脂进度<span class="sec-sub">身体数据</span></h2>
+          <button id="btnEditHealthGoal" class="chip-btn" type="button">设目标</button>
+        </div>
         <div class="health-hero">
           <div style="display:flex; align-items:baseline; gap:6px;">
             <span id="curWeightBig" class="weight-big mono">--</span>
-            <span class="mono" style="color:var(--muted); font-weight:700;">kg</span>
+            <span class="mono" style="color:var(--muted); font-weight:600;">kg</span>
           </div>
-          <span id="bmiPill" class="tag mono" style="color:var(--accent);">BMI --</span>
+          <span id="bmiPill" class="pill-badge mono" style="background:var(--accent-soft); color:var(--accent);">BMI --</span>
         </div>
 
-        <div style="margin-bottom:11px;">
+        <div style="margin-bottom:12px;">
           <div class="xp-meta mono">
             <span id="fatRangeText">起始 -- kg → 目标 -- kg</span>
             <span id="fatPctText" style="color:var(--accent); font-weight:700;">0%</span>
@@ -1104,42 +1291,45 @@
           </div>
         </div>
 
-        <div class="ledger-summary-grid">
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">已减 // LOST</div>
-            <div id="fatLostText" class="ledger-stat-val mono" style="color:var(--emerald);">0.0 kg</div>
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <div class="stat-lbl">已减</div>
+            <div id="fatLostText" class="stat-val mono" style="color:var(--emerald);">0.0 kg</div>
           </div>
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">目标 // TARGET</div>
-            <div id="fatTargetText" class="ledger-stat-val mono" style="color:var(--ink);">-- kg</div>
+          <div class="stat-cell">
+            <div class="stat-lbl">目标</div>
+            <div id="fatTargetText" class="stat-val mono" style="color:var(--ink);">-- kg</div>
           </div>
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">距目标 // LEFT</div>
-            <div id="fatLeftText" class="ledger-stat-val mono" style="color:var(--orange);">-- kg</div>
+          <div class="stat-cell">
+            <div class="stat-lbl">距目标</div>
+            <div id="fatLeftText" class="stat-val mono" style="color:var(--orange);">-- kg</div>
           </div>
         </div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono">
-          <span>体重趋势 // WEIGHT TREND</span>
-          <span id="weightTrendDelta">近 14 次</span>
-        </h2>
+        <div class="sec-head">
+          <h2 class="sec-h">体重趋势<span class="sec-sub">近 14 次</span></h2>
+          <span id="weightTrendDelta" class="sec-meta mono">近 14 次</span>
+        </div>
         <div class="chart-wrap">
-          <svg id="weightChartSvg" viewBox="0 0 320 155" style="width:100%; height:auto; display:block;"></svg>
+          <svg id="weightChartSvg" viewBox="0 0 340 168" style="width:100%; height:auto; display:block;"></svg>
         </div>
-        <div id="weightLogList" class="ledger-list" style="margin-top:10px;"></div>
+        <div id="weightLogList" class="group-list" style="margin-top:11px;"></div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>快捷记录 // QUICK LOG</span><span>HEALTH</span></h2>
+        <div class="sec-head">
+          <h2 class="sec-h">快捷记录</h2>
+          <span class="sec-meta">每日打卡</span>
+        </div>
         <div class="metric-tabs">
-          <button class="chip-btn active" data-health-tab="weight" type="button">记体重 WEIGHT</button>
-          <button class="chip-btn" data-health-tab="sleep" type="button">记睡眠 SLEEP</button>
+          <button class="chip-btn active" data-health-tab="weight" type="button">记体重</button>
+          <button class="chip-btn" data-health-tab="sleep" type="button">记睡眠</button>
         </div>
 
         <form id="healthPanelWeight">
-          <div class="metric-panel-note">记录每次称重，曲线与减脂进度条将自动更新。</div>
+          <div class="metric-panel-note">每次称重后保存，趋势曲线与减脂进度将同步刷新。</div>
           <div class="metric-grid-2">
             <div>
               <label class="field-label" for="wDateInput">日期</label>
@@ -1150,18 +1340,18 @@
               <input id="wValInput" class="input mono" type="number" step="0.1" min="25" max="250" placeholder="66.5" required />
             </div>
           </div>
-          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
+          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:12px;">
             <button class="chip-btn mono" data-w-delta="-0.5" type="button">-0.5</button>
             <button class="chip-btn mono" data-w-delta="-0.2" type="button">-0.2</button>
             <button class="chip-btn mono" data-w-delta="-0.1" type="button">-0.1</button>
             <button class="chip-btn mono" data-w-delta="0.1" type="button">+0.1</button>
             <button class="chip-btn mono" data-w-delta="0.2" type="button">+0.2</button>
           </div>
-          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">记录体重 // LOG WEIGHT</button>
+          <button class="btn-primary" type="submit" style="width:100%; padding:10px;">保存体重</button>
         </form>
 
         <form id="healthPanelSleep" class="hidden">
-          <div class="metric-panel-note">减脂期保证 7.0–8.5h/日睡眠有助于代谢与食欲稳定。</div>
+          <div class="metric-panel-note">减脂期保持 7.0–8.5h/日睡眠有助于代谢与食欲稳定。</div>
           <div class="metric-grid-2">
             <div>
               <label class="field-label" for="sDateInput">日期</label>
@@ -1172,54 +1362,60 @@
               <input id="sHoursInput" class="input mono" type="number" step="0.5" min="0" max="24" placeholder="7.5" required />
             </div>
           </div>
-          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
+          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:12px;">
             <button class="chip-btn mono" data-s-quick="6" type="button">6h</button>
             <button class="chip-btn mono" data-s-quick="7" type="button">7h</button>
             <button class="chip-btn mono" data-s-quick="7.5" type="button">7.5h</button>
             <button class="chip-btn mono" data-s-quick="8" type="button">8h</button>
             <button class="chip-btn mono" data-s-quick="8.5" type="button">8.5h</button>
           </div>
-          <button class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:9px;">记录睡眠 // LOG SLEEP</button>
+          <button class="btn-primary" type="submit" style="width:100%; padding:10px;">保存睡眠</button>
         </form>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono">
-          <span>近 7 日睡眠 // 7-DAY SLEEP</span>
-          <span id="sleepAvgText" style="color:var(--emerald);">均 0.0h / 日</span>
-        </h2>
-        <div id="sleepWeekBars" class="week-bars"></div>
+        <div class="sec-head">
+          <h2 class="sec-h">近 7 日睡眠</h2>
+          <span id="sleepAvgText" class="sec-meta mono" style="color:var(--emerald);">均 0.0h / 日</span>
+        </div>
+        <div class="week-chart-box">
+          <div id="sleepWeekBars" class="week-bars"></div>
+        </div>
       </section>
     </main>
 
     <!-- TAB 3: ASSETS (资产与记账) -->
     <main id="tabLedger" class="hidden">
       <section class="panel chamfer section-card">
-        <div class="sec-title mono" style="margin-bottom:10px;">
+        <div class="sec-head" style="align-items:center;">
           <div class="chip-row">
-            <button id="btnPrevMonth" class="chip-btn mono" type="button" title="上个月">◀</button>
-            <span id="ledgerMonthText" style="color:var(--ink); font-size:13px;">2026-12</span>
-            <button id="btnNextMonth" class="chip-btn mono" type="button" title="下个月">▶</button>
+            <button id="btnPrevMonth" class="btn-icon-sm" type="button" title="上个月" aria-label="上个月">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="ledgerMonthText" class="mono" style="color:var(--ink); font-size:15px; font-weight:700; min-width:68px; text-align:center;">2026-12</span>
+            <button id="btnNextMonth" class="btn-icon-sm" type="button" title="下个月" aria-label="下个月">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
-          <span id="ledgerTodaySpend" style="color:var(--orange);">今日流出 ¥0.00</span>
+          <span id="ledgerTodaySpend" class="sec-meta mono" style="color:var(--orange);">今日支出 ¥0.00</span>
         </div>
-        <div class="ledger-summary-grid">
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">流出 // OUT</div>
-            <div id="ledgerMonthExpense" class="ledger-stat-val mono" style="color:var(--orange);">¥0.00</div>
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <div class="stat-lbl">本月支出</div>
+            <div id="ledgerMonthExpense" class="stat-val mono" style="color:var(--orange);">¥0.00</div>
           </div>
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">流入 // IN</div>
-            <div id="ledgerMonthIncome" class="ledger-stat-val mono" style="color:var(--emerald);">¥0.00</div>
+          <div class="stat-cell">
+            <div class="stat-lbl">本月收入</div>
+            <div id="ledgerMonthIncome" class="stat-val mono" style="color:var(--emerald);">¥0.00</div>
           </div>
-          <div class="ledger-stat-box chamfer-sm">
-            <div class="ledger-stat-lbl mono">净结余 // NET</div>
-            <div id="ledgerMonthNet" class="ledger-stat-val mono" style="color:var(--accent);">+¥0.00</div>
+          <div class="stat-cell">
+            <div class="stat-lbl">月度净余</div>
+            <div id="ledgerMonthNet" class="stat-val mono" style="color:var(--accent);">+¥0.00</div>
           </div>
         </div>
         <div class="budget-strip mono">
           <span id="ledgerBudgetInfo" style="color:var(--muted);">本月预算 ¥3000 · 剩余 ¥3000.00 (已用 0%)</span>
-          <button id="btnEditBudget" class="chip-btn mono" type="button">设预算</button>
+          <button id="btnEditBudget" class="chip-btn" type="button">设预算</button>
         </div>
         <div class="budget-bar-track">
           <div id="budgetBarFill" class="bar-fill" style="width:0%;"></div>
@@ -1227,15 +1423,21 @@
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>资金流录入 // TX ENTRY</span><span>CNY ¥</span></h2>
+        <div class="sec-head">
+          <h2 class="sec-h">快速记一笔</h2>
+          <span class="sec-meta mono">CNY</span>
+        </div>
         <form id="ledgerForm">
-          <div class="ledger-kind-tabs" style="margin-bottom:10px;">
-            <button class="chip-btn active" data-ledger-kind="expense" type="button">支出 OUTFLOW</button>
-            <button class="chip-btn" data-ledger-kind="income" type="button">收入 INFLOW</button>
+          <div class="ledger-kind-tabs">
+            <button class="chip-btn active" data-ledger-kind="expense" type="button">支出</button>
+            <button class="chip-btn" data-ledger-kind="income" type="button">收入</button>
           </div>
-          <div class="field-group" style="margin-bottom:8px;">
-            <input id="ledgerAmountInput" class="input mono ledger-amt-input" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required />
-            <div class="chip-row" style="margin-top:6px; flex-wrap:wrap;">
+          <div class="field-group" style="margin-bottom:10px;">
+            <div class="amt-field">
+              <span class="amt-prefix mono">¥</span>
+              <input id="ledgerAmountInput" class="input mono ledger-amt-input" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required />
+            </div>
+            <div class="chip-row" style="flex-wrap:wrap;">
               <button class="chip-btn mono" data-quick-amt="10" type="button">¥10</button>
               <button class="chip-btn mono" data-quick-amt="25" type="button">¥25</button>
               <button class="chip-btn mono" data-quick-amt="50" type="button">¥50</button>
@@ -1246,68 +1448,82 @@
             <div class="field-label">分类标签</div>
             <div id="ledgerCatGrid" class="ledger-cat-grid"></div>
           </div>
-          <div class="field-group" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:10px;">
+          <div class="field-group" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:12px;">
             <input id="ledgerNoteInput" class="input" type="text" placeholder="备注（如：午饭 / 咖啡）" maxlength="32" />
             <input id="ledgerDateInput" class="input mono" type="date" required />
           </div>
-          <button id="btnAddLedger" class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:10px;">
-            写入流水 // COMMIT TX
+          <button id="btnAddLedger" class="btn-primary" type="submit" style="width:100%; padding:10px;">
+            记入账本
           </button>
         </form>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>支出结构 // ALLOCATION</span><span>RATIO</span></h2>
+        <div class="sec-head">
+          <h2 class="sec-h">支出结构</h2>
+          <span class="sec-meta">分类占比</span>
+        </div>
         <div id="ledgerCatWrap" class="attr-list"></div>
       </section>
 
       <section class="panel chamfer section-card">
-        <div class="sec-title mono">
-          <span>资金流水 // TELEMETRY LOG</span>
-          <span id="ledgerEntryCount">0 笔</span>
+        <div class="sec-head">
+          <h2 class="sec-h">收支明细</h2>
+          <span id="ledgerEntryCount" class="sec-meta mono">0 笔</span>
         </div>
         <div class="filter-pills" style="margin-bottom:10px;">
           <button class="chip-btn active" data-ledger-filter="all" type="button">全部</button>
           <button class="chip-btn" data-ledger-filter="expense" type="button">支出</button>
           <button class="chip-btn" data-ledger-filter="income" type="button">收入</button>
         </div>
-        <div id="ledgerList" class="ledger-list"></div>
+        <div id="ledgerList" class="group-list"></div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>本地存档 // DATA VAULT</span><span>OFFLINE READY</span></h2>
+        <div class="sec-head">
+          <h2 class="sec-h">数据备份</h2>
+          <span class="sec-meta">离线存储</span>
+        </div>
         <div class="chip-row" style="flex-wrap: wrap;">
-          <button id="btnExportData" class="btn-secondary" type="button">导出 JSON 备份</button>
+          <button id="btnExportData" class="btn-secondary" type="button">导出 JSON</button>
           <button id="btnImportData" class="btn-secondary" type="button">导入备份</button>
-          <button id="btnResetData" class="btn-secondary" type="button" style="color: var(--orange);">重置演示存档</button>
+          <button id="btnResetData" class="btn-secondary" type="button" style="color: var(--orange);">重置存档</button>
           <input id="importFileInput" type="file" accept="application/json" class="hidden" />
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Sticky Bottom Navigation -->
+  <!-- Floating Glass Bottom Dock -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="tasks" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="4"></rect>
+          <path d="M8.5 12l2.5 2.5 4.5-5"></path>
+        </svg>
         <span>待办</span>
-        <span class="mono" style="font-size:12px; opacity:0.8;">TASKS</span>
       </button>
       <button class="nav-btn" data-tab="health" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 12 18 12 15 20 9 4 6 12 2 12"></polyline>
+        </svg>
         <span>健康</span>
-        <span class="mono" style="font-size:12px; opacity:0.8;">HEALTH</span>
       </button>
       <button class="nav-btn" data-tab="ledger" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
         <span>资产</span>
-        <span class="mono" style="font-size:12px; opacity:0.8;">ASSETS</span>
       </button>
     </div>
   </nav>
 
   <!-- Add Task Modal -->
   <div id="addTaskModal" class="modal-backdrop">
-    <div class="modal-card chamfer">
-      <h3 class="mono" style="margin:0 0 12px 0; font-size:15px;">NEW TASK // 新建待办</h3>
+    <div class="modal-card">
+      <h3 style="margin:0 0 14px 0; font-size:16px; font-weight:700;">新建待办</h3>
       <form id="addTaskForm">
         <div class="field-group">
           <label class="field-label" for="tTitleInput">待办内容</label>
@@ -1330,9 +1546,9 @@
             </select>
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
           <button id="btnCancelAddTask" class="btn-secondary" type="button">取消</button>
-          <button class="btn-primary chamfer-sm" type="submit">确认添加</button>
+          <button class="btn-primary" type="submit">确认添加</button>
         </div>
       </form>
     </div>
@@ -1340,8 +1556,8 @@
 
   <!-- Health Goal Modal -->
   <div id="healthGoalModal" class="modal-backdrop">
-    <div class="modal-card chamfer">
-      <h3 class="mono" style="margin:0 0 12px 0; font-size:15px;">HEALTH GOAL // 设定减脂目标</h3>
+    <div class="modal-card">
+      <h3 style="margin:0 0 14px 0; font-size:16px; font-weight:700;">设定减脂目标</h3>
       <form id="healthGoalForm">
         <div class="field-group">
           <label class="field-label" for="goalHeightInput">身高 (cm)</label>
@@ -1357,14 +1573,13 @@
             <input id="goalTargetWeightInput" class="input mono" type="number" step="0.1" min="25" max="250" required />
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
           <button id="btnCancelHealthGoal" class="btn-secondary" type="button">取消</button>
-          <button class="btn-primary chamfer-sm" type="submit">保存目标 // SAVE GOAL</button>
+          <button class="btn-primary" type="submit">保存目标</button>
         </div>
       </form>
     </div>
   </div>
-
   <script>
     (() => {
       // Register Offline Service Worker if hosted via HTTP(S)
@@ -1388,9 +1603,9 @@
       const STORAGE_KEY = 'life_os_rpg_v1';
 
       const TASK_CATS = {
-        todo: { key: 'todo', name: '日常', color: 'var(--accent)' },
-        health: { key: 'health', name: '减脂', color: 'var(--orange)' },
-        finance: { key: 'finance', name: '财务', color: 'var(--signal)' },
+        todo: { key: 'todo', name: '日常', color: 'var(--accent)', bg: 'var(--accent-soft)' },
+        health: { key: 'health', name: '减脂', color: 'var(--orange)', bg: 'rgba(255, 98, 66, 0.13)' },
+        finance: { key: 'finance', name: '财务', color: 'var(--signal)', bg: 'var(--signal-soft)' },
       };
 
       function todayStr() {
@@ -1627,14 +1842,22 @@
         const btnTheme = document.getElementById('btnTheme');
         const metaTheme = document.getElementById('metaThemeColor');
         if (state.theme === 'dark') {
-          btnTheme.textContent = '昼间白';
-          if (metaTheme) metaTheme.setAttribute('content', '#070A10');
+          btnTheme.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+          btnTheme.title = '切换昼间白';
+          btnTheme.setAttribute('aria-label', '切换昼间白');
+          if (metaTheme) metaTheme.setAttribute('content', '#07090F');
         } else {
-          btnTheme.textContent = '暗夜蓝';
-          if (metaTheme) metaTheme.setAttribute('content', '#ECF2F9');
+          btnTheme.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+          btnTheme.title = '切换暗夜蓝';
+          btnTheme.setAttribute('aria-label', '切换暗夜蓝');
+          if (metaTheme) metaTheme.setAttribute('content', '#EEF3F8');
         }
         const btnSfx = document.getElementById('btnSfx');
-        btnSfx.textContent = state.sfx ? 'SFX: 开' : 'SFX: 关';
+        btnSfx.innerHTML = state.sfx
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+        btnSfx.title = state.sfx ? '音效：开' : '音效：关';
+        btnSfx.setAttribute('aria-label', btnSfx.title);
         btnSfx.classList.toggle('active', state.sfx);
       }
 
@@ -1773,36 +1996,49 @@
         const totalCount = state.quests.length;
         const doneCount = state.quests.filter((q) => q.done).length;
         const pendingCount = Math.max(0, totalCount - doneCount);
-        document.getElementById('progressReadout').textContent = `${doneCount} / ${totalCount} DONE`;
         const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
-        document.getElementById('taskBarFill').style.width = `${pct}%`;
         document.getElementById('hudTasksText').textContent = `${doneCount}/${totalCount}`;
+        const taskFill = document.getElementById('taskBarFill');
+        if (taskFill) taskFill.style.width = `${pct}%`;
 
         const fat = calcFatLossStats();
         document.getElementById('hudWeightText').textContent =
           fat.curWeight !== null ? `${fat.curWeight.toFixed(1)} kg` : '-- kg';
+        const fatFill = document.getElementById('hudFatBarFill');
+        if (fatFill) fatFill.style.width = `${fat.pct}%`;
 
         const fin = calcMonthFinance(todayStr().slice(0, 7));
         document.getElementById('hudSpendText').textContent = `¥${formatMoney(fin.monthExpense)}`;
+        const budFill = document.getElementById('hudBudgetBarFill');
+        if (budFill) {
+          const used = Math.min(100, Math.max(0, fin.usedPct));
+          budFill.style.width = `${used}%`;
+          budFill.style.background = fin.usedPct >= 100
+            ? 'var(--orange)'
+            : (fin.usedPct >= 80 ? 'var(--amber)' : 'var(--accent)');
+        }
 
         const todoMsg = totalCount === 0
-          ? '今日暂未安排待办'
-          : (pendingCount === 0 ? '今日待办已全部清零' : `待办还剩 ${pendingCount} 项`);
+          ? '暂未安排待办'
+          : (pendingCount === 0 ? '待办已全部清零' : `待办余 ${pendingCount} 项`);
         const healthMsg = fat.curWeight === null
-          ? '尚未录入当前体重'
+          ? '待录入体重'
           : (fat.leftKg <= 0
-              ? `当前 ${fat.curWeight.toFixed(1)}kg（已达减脂目标）`
-              : `当前 ${fat.curWeight.toFixed(1)}kg（距目标 ${fat.leftKg.toFixed(1)}kg）`);
+              ? `已达减脂目标 (${fat.curWeight.toFixed(1)}kg)`
+              : `减脂进度 ${fat.pct}%`);
         const finMsg = fin.remain >= 0
-          ? `本月预算余 ¥${formatMoney(fin.remain)}`
-          : `本月已超预算 ¥${formatMoney(Math.abs(fin.remain))}`;
+          ? `预算余 ¥${Math.round(fin.remain)}`
+          : `超预算 ¥${Math.round(Math.abs(fin.remain))}`;
         document.getElementById('museBriefing').textContent =
-          `MUSE ▸ ${todoMsg} · ${healthMsg} · ${finMsg}`;
+          `${todoMsg} · ${healthMsg} · ${finMsg}`;
       }
 
       // =======================================================================
       // Tab 1: Tasks (待办)
       // =======================================================================
+      const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      const DEL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
       function renderTasks() {
         const list = document.getElementById('taskList');
         const filtered = state.quests.filter((q) => {
@@ -1813,7 +2049,7 @@
         });
 
         if (filtered.length === 0) {
-          list.innerHTML = `<div class="panel chamfer-sm" style="padding:22px; text-align:center; color:var(--muted); font-size:13px;">
+          list.innerHTML = `<div class="panel" style="padding:24px; text-align:center; color:var(--muted); font-size:13px;">
             当前分类暂无待办 · 点击右上角「+ 新建待办」添加目标
           </div>`;
           return;
@@ -1822,22 +2058,22 @@
         list.innerHTML = '';
         filtered.forEach((q) => {
           const card = document.createElement('div');
-          card.className = `quest-card chamfer-sm${q.done ? ' done' : ''}`;
+          card.className = `quest-card${q.done ? ' done' : ''}`;
 
           const catMeta = TASK_CATS[q.cat] || TASK_CATS.todo;
           const typeLabel = q.type === 'daily' ? '每日' : '单次';
-          const typeClass = q.type === 'daily' ? 'tag-daily' : 'tag-main';
+          const typeClass = q.type === 'daily' ? 'pill-daily' : 'pill-once';
 
           card.innerHTML = `
-            <div class="q-check mono">${q.done ? '✓' : ''}</div>
+            <div class="q-check">${q.done ? CHECK_SVG : ''}</div>
             <div class="q-body">
               <div class="q-title">${escapeHtml(q.title)}</div>
-              <div class="q-tags mono">
-                <span class="tag ${typeClass}">${typeLabel}</span>
-                <span class="tag" style="color:${catMeta.color};">${catMeta.name}</span>
+              <div class="q-tags">
+                <span class="pill-badge ${typeClass}">${typeLabel}</span>
+                <span class="pill-badge" style="background:${catMeta.bg}; color:${catMeta.color};"><span style="width:5px;height:5px;border-radius:50%;background:${catMeta.color};"></span>${catMeta.name}</span>
               </div>
             </div>
-            <button class="q-del" type="button" title="删除待办">✕</button>
+            <button class="q-del" type="button" title="删除待办" aria-label="删除待办">${DEL_SVG}</button>
           `;
 
           card.addEventListener('click', (e) => {
@@ -1874,24 +2110,43 @@
       // =======================================================================
       // Tab 2: Health & Fat Loss (健康与减脂)
       // =======================================================================
+      function buildSmoothPath(pts, yMin, yMax) {
+        if (pts.length === 0) return '';
+        if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        const clampY = (y) => Math.max(yMin, Math.min(yMax, y));
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] || pts[i];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2] || p2;
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = clampY(p2.y - (p3.y - p1.y) / 6);
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+        return d;
+      }
+
       function renderWeightChart(logs, targetWeight) {
         const svg = document.getElementById('weightChartSvg');
         const plotLogs = logs.slice(-14);
 
         if (plotLogs.length === 0) {
           svg.innerHTML = `
-            <line x1="20" y1="125" x2="300" y2="125" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-            <text x="160" y="78" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">暂无体重记录 · 请在下方录入今日体重</text>
+            <line x1="20" y1="134" x2="320" y2="134" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="170" y="84" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">暂无体重记录 · 请在下方录入今日体重</text>
           `;
           return;
         }
 
         const padL = 44;
-        const padR = 16;
-        const padT = 24;
+        const padR = 18;
+        const padT = 28;
         const padB = 26;
-        const W = 320;
-        const H = 155;
+        const W = 340;
+        const H = 168;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
 
@@ -1910,9 +2165,9 @@
         // Grid lines + Y axis ticks (minimum 12px)
         [maxRaw, (maxRaw + minRaw) / 2, minRaw].forEach((tickVal, idx) => {
           const y = yOf(tickVal).toFixed(1);
-          html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" opacity="${idx === 1 ? '0.45' : '0.7'}" />`;
+          html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--hairline)" stroke-width="1" opacity="${idx === 1 ? '0.6' : '0.9'}" />`;
           if (idx !== 1) {
-            html += `<text x="${padL - 5}" y="${Number(y) + 4}" text-anchor="end" font-size="12" fill="var(--muted)" class="mono">${tickVal.toFixed(1)}</text>`;
+            html += `<text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="12" fill="var(--muted)" class="mono">${tickVal.toFixed(1)}</text>`;
           }
         });
 
@@ -1929,12 +2184,12 @@
         const pts = plotLogs.map((l, i) => ({ x: xs[i], y: yOf(l.weight), w: l.weight, date: l.date }));
 
         if (pts.length >= 2) {
-          html += `<defs><linearGradient id="wtAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:0.32;" /><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0.02;" /></linearGradient></defs>`;
-          const polyPts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          html += `<defs><linearGradient id="wtAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:0.28;" /><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0.01;" /></linearGradient></defs>`;
+          const linePath = buildSmoothPath(pts, padT, padT + plotH);
           const baseY = (padT + plotH).toFixed(1);
-          const areaPts = `${pts[0].x.toFixed(1)},${baseY} ${polyPts} ${pts[pts.length - 1].x.toFixed(1)},${baseY}`;
-          html += `<polygon points="${areaPts}" fill="url(#wtAreaGrad)" />`;
-          html += `<polyline points="${polyPts}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
+          const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+          html += `<path d="${areaPath}" fill="url(#wtAreaGrad)" />`;
+          html += `<path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />`;
         }
 
         pts.forEach((p, idx) => {
@@ -1943,15 +2198,20 @@
             html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8.5" fill="var(--accent)" opacity="0.22" />`;
             html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.6" />`;
           } else {
-            html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="var(--accent)" stroke="var(--card)" stroke-width="1.4" />`;
+            html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="var(--accent)" stroke="var(--card)" stroke-width="1.4" />`;
           }
         });
 
-        // Latest weight callout
+        // Latest weight pill callout
         const lastP = pts[pts.length - 1];
-        const lastLabelY = lastP.y > padT + 18 ? lastP.y - 8 : lastP.y + 16;
-        const anchor = pts.length === 1 ? 'middle' : 'end';
-        html += `<text x="${lastP.x.toFixed(1)}" y="${lastLabelY.toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="800" fill="var(--ink)" class="mono">${lastP.w.toFixed(1)}</text>`;
+        const pillW = 46;
+        const pillH = 20;
+        const pillX = pts.length === 1
+          ? lastP.x - pillW / 2
+          : Math.min(W - padR - pillW, Math.max(padL, lastP.x - pillW * 0.78));
+        const pillY = lastP.y > padT + 26 ? lastP.y - 28 : lastP.y + 10;
+        html += `<rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="${pillH}" rx="6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1" />`;
+        html += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 14).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" class="mono">${lastP.w.toFixed(1)}</text>`;
 
         // Bottom X date range labels
         if (pts.length === 1) {
@@ -1973,13 +2233,26 @@
         weekBars.innerHTML = '';
         const maxDay = Math.max(10, ...sleep.days.map((d) => d.val));
 
+        const box = weekBars.parentElement;
+        if (box && box.querySelector) {
+          let ref = box.querySelector('.sleep-ref-line');
+          if (!ref) {
+            ref = document.createElement('div');
+            ref.className = 'sleep-ref-line';
+            box.insertBefore(ref, weekBars);
+          }
+          ref.style.bottom = `${22 + Math.round((7.5 / maxDay) * 58)}px`;
+        }
+
         sleep.days.forEach((d) => {
           const col = document.createElement('div');
           col.className = 'week-col';
-          const hPct = d.val > 0 ? Math.max(10, Math.round((d.val / maxDay) * 100)) : 4;
+          const hPct = d.val > 0 ? Math.max(12, Math.round((d.val / maxDay) * 100)) : 4;
+          const valStr = d.val > 0 ? (Number.isInteger(d.val) ? `${d.val}` : d.val.toFixed(1)) : '';
           col.innerHTML = `
+            <span class="week-val mono">${valStr}</span>
             <div class="week-bar-track" title="${d.val}h">
-              <div class="week-bar-fill" style="height: 0%; background: linear-gradient(180deg, var(--accent), var(--emerald));"></div>
+              <div class="week-bar-fill" style="height: 0%;"></div>
             </div>
             <span class="week-lbl mono">${d.label}</span>
           `;
@@ -2086,15 +2359,15 @@
               ? 'var(--muted)'
               : (diff <= 0 ? 'var(--emerald)' : 'var(--orange)');
             const row = document.createElement('div');
-            row.className = 'ledger-item chamfer-sm';
+            row.className = 'list-row';
             row.innerHTML = `
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px;">
                 <span class="mono" style="font-size:12px; color:var(--muted);">${escapeHtml(entry.date)}</span>
-                <span class="mono" style="font-weight:800; font-size:14px;">${entry.weight.toFixed(1)} kg</span>
+                <span class="mono" style="font-weight:700; font-size:14px;">${entry.weight.toFixed(1)} kg</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
-                <span class="mono" style="font-size:12px; color:${diffColor};">${diffText}</span>
-                <button class="q-del" type="button" title="删除该条体重">✕</button>
+                <span class="mono" style="font-size:12px; font-weight:600; color:${diffColor};">${diffText}</span>
+                <button class="q-del" type="button" title="删除该条体重" aria-label="删除该条体重">${DEL_SVG}</button>
               </div>
             `;
             row.querySelector('.q-del').addEventListener('click', () => {
@@ -2243,21 +2516,21 @@
       // Tab 3: Assets & Ledger (资产与记账)
       // =======================================================================
       const EXPENSE_CATS = [
-        { key: '餐饮', color: '#FF5B37' },
-        { key: '交通', color: '#24BEFF' },
-        { key: '日用', color: '#A3D900' },
-        { key: '娱乐', color: '#FFB020' },
-        { key: '学习', color: '#26E3A8' },
-        { key: '医疗', color: '#FB7185' },
-        { key: '其他', color: '#94A3B8' },
+        { key: '餐饮', color: '#FF6242' },
+        { key: '交通', color: '#24B8F0' },
+        { key: '日用', color: '#78B800' },
+        { key: '娱乐', color: '#E09412' },
+        { key: '学习', color: '#16BA88' },
+        { key: '医疗', color: '#F05D7E' },
+        { key: '其他', color: '#7B8BA1' },
       ];
 
       const INCOME_CATS = [
-        { key: '工资', color: '#26E3A8' },
-        { key: '兼职', color: '#24BEFF' },
-        { key: '理财', color: '#A3D900' },
-        { key: '报销', color: '#FFB020' },
-        { key: '其他', color: '#94A3B8' },
+        { key: '工资', color: '#16BA88' },
+        { key: '兼职', color: '#24B8F0' },
+        { key: '理财', color: '#78B800' },
+        { key: '报销', color: '#E09412' },
+        { key: '其他', color: '#7B8BA1' },
       ];
 
       let ledgerMonth = todayStr().slice(0, 7);
@@ -2268,7 +2541,7 @@
       function getCatColor(kind, catKey) {
         const list = kind === 'income' ? INCOME_CATS : EXPENSE_CATS;
         const found = list.find((c) => c.key === catKey);
-        return found ? found.color : '#94A3B8';
+        return found ? found.color : '#7B8BA1';
       }
 
       function renderLedgerCats() {
@@ -2282,7 +2555,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `chip-btn${c.key === ledgerCat ? ' active' : ''}`;
-          btn.innerHTML = `<span style="color:${c.key === ledgerCat ? 'var(--accent-ink)' : c.color};">●</span> ${c.key}`;
+          btn.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:${c.color};"></span> ${c.key}`;
           btn.addEventListener('click', () => {
             playSfx('click');
             ledgerCat = c.key;
@@ -2320,7 +2593,7 @@
 
         const monthNet = monthIncome - monthExpense;
         document.getElementById('ledgerMonthText').textContent = ledgerMonth;
-        document.getElementById('ledgerTodaySpend').textContent = `今日流出 ¥${formatMoney(todayExpense)}`;
+        document.getElementById('ledgerTodaySpend').textContent = `今日支出 ¥${formatMoney(todayExpense)}`;
         document.getElementById('ledgerMonthExpense').textContent = `¥${formatMoney(monthExpense)}`;
         document.getElementById('ledgerMonthIncome').textContent = `¥${formatMoney(monthIncome)}`;
         const netEl = document.getElementById('ledgerMonthNet');
@@ -2362,7 +2635,7 @@
             const row = document.createElement('div');
             row.innerHTML = `
               <div class="attr-row-head mono">
-                <span><span style="color:${color};">■</span> ${escapeHtml(catName)}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${color};"></span>${escapeHtml(catName)}</span>
                 <span>¥${formatMoney(val)} (${pct}%)</span>
               </div>
               <div class="attr-bar-track">
@@ -2387,7 +2660,7 @@
         document.getElementById('ledgerEntryCount').textContent = `${filtered.length} 笔`;
         const list = document.getElementById('ledgerList');
         if (filtered.length === 0) {
-          list.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px 0;">
+          list.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:18px 0;">
             ${ledgerMonth} 暂无符合条件的流水记录
           </div>`;
           return;
@@ -2398,20 +2671,20 @@
           const isIncome = item.kind === 'income';
           const color = getCatColor(item.kind, item.category);
           const row = document.createElement('div');
-          row.className = 'ledger-item chamfer-sm';
+          row.className = 'list-row';
           row.innerHTML = `
             <div style="min-width:0; flex:1;">
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="tag mono" style="color:${color}; border-color:${color}55;">${escapeHtml(item.category || '其他')}</span>
-                <span style="font-weight:700; font-size:13px; word-break:break-word;">${escapeHtml(item.note || (isIncome ? '收入入账' : '日常支出'))}</span>
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span class="pill-badge" style="background:${color}1f; color:${color};"><span style="width:5px;height:5px;border-radius:50%;background:${color};"></span>${escapeHtml(item.category || '其他')}</span>
+                <span style="font-weight:600; font-size:13px; word-break:break-word;">${escapeHtml(item.note || (isIncome ? '收入入账' : '日常支出'))}</span>
               </div>
               <div class="mono" style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHtml(item.date || today)}</div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <span class="mono" style="font-weight:800; font-size:14px; color:${isIncome ? 'var(--emerald)' : 'var(--orange)'};">
+              <span class="mono" style="font-weight:700; font-size:14px; color:${isIncome ? 'var(--emerald)' : 'var(--orange)'};">
                 ${isIncome ? '+' : '-'}¥${formatMoney(item.amount)}
               </span>
-              <button class="q-del" type="button" title="删除记录">✕</button>
+              <button class="q-del" type="button" title="删除记录" aria-label="删除记录">${DEL_SVG}</button>
             </div>
           `;
           row.querySelector('.q-del').addEventListener('click', () => {
