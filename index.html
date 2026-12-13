@@ -867,7 +867,7 @@
     }
 
     /* Native Segmented Controls */
-    .metric-tabs, .ledger-kind-tabs {
+    .ledger-kind-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3px;
@@ -878,7 +878,7 @@
       margin-bottom: 11px;
     }
 
-    .metric-tabs .chip-btn, .ledger-kind-tabs .chip-btn {
+    .ledger-kind-tabs .chip-btn {
       justify-content: center;
       padding: 7px 10px;
       font-weight: 600;
@@ -888,7 +888,7 @@
       color: var(--muted);
     }
 
-    .metric-tabs .chip-btn.active, .ledger-kind-tabs .chip-btn.active {
+    .ledger-kind-tabs .chip-btn.active {
       background: var(--seg-active-bg);
       color: var(--seg-active-ink);
       font-weight: 700;
@@ -915,69 +915,6 @@
       border: 1px solid var(--hairline);
       border-radius: 14px;
       padding: 8px 6px 4px;
-    }
-
-    .week-chart-box {
-      position: relative;
-      padding-top: 4px;
-    }
-
-    .sleep-ref-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      border-top: 1px dashed rgba(40, 224, 168, 0.35);
-      pointer-events: none;
-    }
-
-    .week-bars {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      align-items: end;
-      height: 122px;
-      padding-top: 22px;
-      position: relative;
-    }
-
-    .week-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .week-val {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      line-height: 1;
-      min-height: 12px;
-    }
-
-    .week-bar-track {
-      width: 100%;
-      max-width: 18px;
-      flex: 1;
-      background: var(--bar-track);
-      display: flex;
-      align-items: flex-end;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .week-bar-fill {
-      width: 100%;
-      background: linear-gradient(180deg, var(--accent), var(--emerald));
-      border-radius: 999px;
-      transition: height 0.7s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-
-    .week-lbl {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     /* Ledger Tab */
@@ -1423,12 +1360,8 @@
 
       <section class="panel chamfer section-card">
         <div class="sec-head">
-          <h2 class="sec-h">快捷记录</h2>
-          <span class="sec-meta">每日打卡</span>
-        </div>
-        <div class="metric-tabs">
-          <button class="chip-btn active" data-health-tab="weight" type="button">记体重</button>
-          <button class="chip-btn" data-health-tab="sleep" type="button">记睡眠</button>
+          <h2 class="sec-h">记录体重</h2>
+          <span class="sec-meta">每日称重</span>
         </div>
 
         <form id="healthPanelWeight">
@@ -1452,38 +1385,6 @@
           </div>
           <button class="btn-primary" type="submit" style="width:100%; padding:10px;">保存体重</button>
         </form>
-
-        <form id="healthPanelSleep" class="hidden">
-          <div class="metric-panel-note">减脂期保持 7.0–8.5h/日睡眠有助于代谢与食欲稳定。</div>
-          <div class="metric-grid-2">
-            <div>
-              <label class="field-label" for="sDateInput">日期</label>
-              <input id="sDateInput" class="input mono" type="date" required />
-            </div>
-            <div>
-              <label class="field-label" for="sHoursInput">睡眠时长 (h)</label>
-              <input id="sHoursInput" class="input mono" type="number" step="0.5" min="0" max="24" placeholder="7.5" required />
-            </div>
-          </div>
-          <div class="chip-row" style="flex-wrap:wrap; margin-bottom:12px;">
-            <button class="chip-btn mono" data-s-quick="6" type="button">6h</button>
-            <button class="chip-btn mono" data-s-quick="7" type="button">7h</button>
-            <button class="chip-btn mono" data-s-quick="7.5" type="button">7.5h</button>
-            <button class="chip-btn mono" data-s-quick="8" type="button">8h</button>
-            <button class="chip-btn mono" data-s-quick="8.5" type="button">8.5h</button>
-          </div>
-          <button class="btn-primary" type="submit" style="width:100%; padding:10px;">保存睡眠</button>
-        </form>
-      </section>
-
-      <section class="panel chamfer section-card">
-        <div class="sec-head">
-          <h2 class="sec-h">近 7 日睡眠</h2>
-          <span id="sleepAvgText" class="sec-meta mono" style="color:var(--emerald);">均 0.0h / 日</span>
-        </div>
-        <div class="week-chart-box">
-          <div id="sleepWeekBars" class="week-bars"></div>
-        </div>
       </section>
     </main>
 
@@ -1719,15 +1620,6 @@
         return `${y}-${m}-${day}`;
       }
 
-      function dateKeyOffset(offsetDays) {
-        const d = new Date();
-        d.setDate(d.getDate() - offsetDays);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return { key: `${y}-${m}-${day}`, label: `${d.getMonth() + 1}/${d.getDate()}` };
-      }
-
       function isPlainObj(v) {
         return !!v && typeof v === 'object' && !Array.isArray(v);
       }
@@ -1747,7 +1639,6 @@
             startWeightKg: 68.0,
             targetWeightKg: 62.0,
             weightLogs: { [today]: 66.5 },
-            sleepLogs: { [today]: 7.5 },
           },
           quests: [
             { id: 'q1', title: '早睡恢复 · 23:30 前放下手机', type: 'daily', cat: 'health', done: false },
@@ -1790,7 +1681,6 @@
             startWeightKg: Number(ph.startWeightKg) >= 25 ? Number(ph.startWeightKg) : def.health.startWeightKg,
             targetWeightKg: Number(ph.targetWeightKg) >= 25 ? Number(ph.targetWeightKg) : def.health.targetWeightKg,
             weightLogs: isPlainObj(ph.weightLogs) ? { ...ph.weightLogs } : { ...def.health.weightLogs },
-            sleepLogs: isPlainObj(ph.sleepLogs) ? { ...ph.sleepLogs } : { ...def.health.sleepLogs },
           };
         } else if (isPlainObj(src.metrics)) {
           const today = todayStr();
@@ -1803,7 +1693,6 @@
             startWeightKg: curW,
             targetWeightKg: Math.max(40, Math.round((curW - 5) * 10) / 10),
             weightLogs: { [today]: curW },
-            sleepLogs: isPlainObj(pm.sleepLogs) ? { ...pm.sleepLogs } : { ...def.health.sleepLogs },
           };
         } else {
           merged.health = {
@@ -1811,7 +1700,6 @@
             startWeightKg: def.health.startWeightKg,
             targetWeightKg: def.health.targetWeightKg,
             weightLogs: { ...def.health.weightLogs },
-            sleepLogs: { ...def.health.sleepLogs },
           };
         }
 
@@ -1857,7 +1745,6 @@
       let state = loadState();
       let currentTab = 'tasks';
       let currentFilter = 'all';
-      let activeHealthTab = 'weight';
 
       // Automatic Daily Reset for Repeating Tasks
       function checkDailyReset() {
@@ -2059,21 +1946,6 @@
           pct,
           logs,
         };
-      }
-
-      function calcSleepStats() {
-        const logs = (state.health && state.health.sleepLogs) || {};
-        const days = [];
-        for (let i = 6; i >= 0; i--) {
-          const { key, label } = dateKeyOffset(i);
-          const raw = Number(logs[key]);
-          days.push({ key, label, val: Number.isFinite(raw) && raw > 0 ? raw : 0 });
-        }
-        const logged = days.filter((d) => d.val > 0);
-        const avgHours = logged.length > 0
-          ? Math.round((logged.reduce((s, d) => s + d.val, 0) / logged.length) * 10) / 10
-          : null;
-        return { days, daysLogged: logged.length, avgHours };
       }
 
       function calcMonthFinance(monthKey) {
@@ -2336,45 +2208,6 @@
         svg.innerHTML = html;
       }
 
-      function renderSleepWeek() {
-        const sleep = calcSleepStats();
-        document.getElementById('sleepAvgText').textContent =
-          sleep.avgHours !== null ? `均 ${sleep.avgHours.toFixed(1)}h / 日` : '暂无记录';
-
-        const weekBars = document.getElementById('sleepWeekBars');
-        weekBars.innerHTML = '';
-        const maxDay = Math.max(10, ...sleep.days.map((d) => d.val));
-
-        const box = weekBars.parentElement;
-        if (box && box.querySelector) {
-          let ref = box.querySelector('.sleep-ref-line');
-          if (!ref) {
-            ref = document.createElement('div');
-            ref.className = 'sleep-ref-line';
-            box.insertBefore(ref, weekBars);
-          }
-          ref.style.bottom = `${22 + Math.round((7.5 / maxDay) * 58)}px`;
-        }
-
-        sleep.days.forEach((d) => {
-          const col = document.createElement('div');
-          col.className = 'week-col';
-          const hPct = d.val > 0 ? Math.max(12, Math.round((d.val / maxDay) * 100)) : 4;
-          const valStr = d.val > 0 ? (Number.isInteger(d.val) ? `${d.val}` : d.val.toFixed(1)) : '';
-          col.innerHTML = `
-            <span class="week-val mono">${valStr}</span>
-            <div class="week-bar-track" title="${d.val}h">
-              <div class="week-bar-fill" style="height: 0%;"></div>
-            </div>
-            <span class="week-lbl mono">${d.label}</span>
-          `;
-          weekBars.appendChild(col);
-          requestAnimationFrame(() => {
-            col.querySelector('.week-bar-fill').style.height = `${hPct}%`;
-          });
-        });
-      }
-
       function syncHealthInputs() {
         const ae = document.activeElement;
         const wDateEl = document.getElementById('wDateInput');
@@ -2388,15 +2221,6 @@
             const logs = getSortedWeightLogs();
             wValEl.value = logs.length > 0 ? logs[logs.length - 1].weight : '';
           }
-        }
-
-        const sDateEl = document.getElementById('sDateInput');
-        if (!sDateEl.value) sDateEl.value = todayStr();
-        const sHrsEl = document.getElementById('sHoursInput');
-        if (ae !== sHrsEl && ae !== sDateEl) {
-          const sLogs = (state.health && state.health.sleepLogs) || {};
-          const logged = sLogs[sDateEl.value];
-          sHrsEl.value = logged !== undefined ? logged : '';
         }
       }
 
@@ -2495,20 +2319,8 @@
           });
         }
 
-        renderSleepWeek();
         syncHealthInputs();
       }
-
-      document.querySelectorAll('[data-health-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          activeHealthTab = btn.dataset.healthTab;
-          document.querySelectorAll('[data-health-tab]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('healthPanelWeight').classList.toggle('hidden', activeHealthTab !== 'weight');
-          document.getElementById('healthPanelSleep').classList.toggle('hidden', activeHealthTab !== 'sleep');
-        });
-      });
 
       document.querySelectorAll('[data-w-delta]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2548,38 +2360,6 @@
         renderHUD();
         renderHealth();
         spawnToast(`已记体重 ${weight.toFixed(1)}kg`, e.target);
-      });
-
-      document.querySelectorAll('[data-s-quick]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          document.getElementById('sHoursInput').value = btn.dataset.sQuick;
-        });
-      });
-
-      document.getElementById('sDateInput').addEventListener('change', (e) => {
-        const logged = state.health && state.health.sleepLogs && state.health.sleepLogs[e.target.value];
-        document.getElementById('sHoursInput').value = logged !== undefined ? logged : '';
-      });
-
-      document.getElementById('healthPanelSleep').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const date = document.getElementById('sDateInput').value || todayStr();
-        const hours = parseFloat(document.getElementById('sHoursInput').value);
-        if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
-          spawnToast('时长需在 0–24h 之间');
-          return;
-        }
-        const cleanH = Math.round(hours * 10) / 10;
-        if (!state.health) state.health = createDefaultState().health;
-        if (!state.health.sleepLogs) state.health.sleepLogs = {};
-        state.health.sleepLogs[date] = cleanH;
-        playSfx('complete');
-        triggerFairyBlink();
-        saveState();
-        renderHUD();
-        renderHealth();
-        spawnToast(`已记睡眠 ${cleanH}h`, e.target);
       });
 
       // Health Goal Modal
@@ -3091,7 +2871,6 @@
       // Init
       checkDailyReset();
       document.getElementById('wDateInput').value = todayStr();
-      document.getElementById('sDateInput').value = todayStr();
       document.getElementById('ledgerDateInput').value = todayStr();
       applyTheme();
       renderHUD();
