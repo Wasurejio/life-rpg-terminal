@@ -565,42 +565,63 @@
       justify-content: space-between;
     }
 
-    /* Focus & Supply Tab */
-    .timer-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 0 6px;
-      gap: 12px;
+    /* Ledger Tab */
+    .ledger-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .timer-ring-wrap {
-      position: relative;
-      width: 176px;
-      height: 176px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-text {
-      position: absolute;
+    .ledger-stat-box {
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
       text-align: center;
     }
 
-    .timer-digits {
-      font-size: 32px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
+    .ledger-stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
 
-    .shop-list {
+    .ledger-stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      word-break: break-all;
+    }
+
+    .ledger-kind-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ledger-kind-tabs .chip-btn {
+      justify-content: center;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    .ledger-amt-input {
+      font-size: 22px !important;
+      font-weight: 800;
+      padding: 10px 12px !important;
+    }
+
+    .ledger-cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ledger-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .shop-item {
+    .ledger-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -762,7 +783,7 @@
       <div class="hud-stats-row mono">
         <span class="hud-pill">连击 <span id="streakText" style="color: var(--orange);">1天</span></span>
         <span class="hud-pill">累计完成 <span id="totalDoneText" style="color: var(--accent);">0次</span></span>
-        <span class="hud-pill">信用点 <span id="creditsText" style="color: var(--cyan);">0 CR</span></span>
+        <span class="hud-pill">本月支出 <span id="monthExpenseText" style="color: var(--orange);">¥0.00</span></span>
       </div>
     </section>
 
@@ -805,47 +826,79 @@
       </section>
     </main>
 
-    <!-- TAB 3: FOCUS & SUPPLY -->
-    <main id="tabFocus" class="hidden">
+    <!-- TAB 3: LEDGER (记账小助手) -->
+    <main id="tabLedger" class="hidden">
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>战术专注副本 // FOCUS TIMER</span><span>+50 FOC / +40 CR</span></h2>
-        <div class="chip-row" style="justify-content:center; margin-bottom: 8px; flex-wrap: wrap;">
-          <button class="chip-btn mono preset-btn active" data-sec="1500" type="button">25m 标准</button>
-          <button class="chip-btn mono preset-btn" data-sec="900" type="button">15m 冲刺</button>
-          <button class="chip-btn mono preset-btn" data-sec="2700" type="button">45m 深度</button>
-          <button class="chip-btn mono preset-btn" data-sec="10" type="button">10s 演示</button>
-        </div>
-        <div class="timer-box">
-          <div class="timer-ring-wrap">
-            <svg width="176" height="176" viewBox="0 0 176 176">
-              <circle cx="88" cy="88" r="76" fill="none" stroke="var(--bar-track)" stroke-width="8" />
-              <circle id="timerRing" cx="88" cy="88" r="76" fill="none" stroke="var(--accent)" stroke-width="8"
-                stroke-linecap="square" stroke-dasharray="477.52" stroke-dashoffset="0"
-                transform="rotate(-90 88 88)" style="transition: stroke-dashoffset 0.25s linear;" />
-            </svg>
-            <div class="timer-text">
-              <div id="timerDisplay" class="timer-digits mono">25:00</div>
-              <div id="timerState" class="mono" style="font-size:12px; color: var(--muted);">STANDBY</div>
-            </div>
-          </div>
+        <div class="sec-title mono" style="margin-bottom:10px;">
           <div class="chip-row">
-            <button id="btnTimerToggle" class="btn-primary chamfer-sm" type="button">开始专注</button>
-            <button id="btnTimerReset" class="btn-secondary chamfer-sm" type="button">重置</button>
+            <button id="btnPrevMonth" class="chip-btn mono" type="button" title="上个月">◀</button>
+            <span id="ledgerMonthText" style="color:var(--ink); font-size:13px;">2026-12</span>
+            <button id="btnNextMonth" class="chip-btn mono" type="button" title="下个月">▶</button>
           </div>
-          <div class="mono" style="font-size:12px; color: var(--muted);">
-            累计专注通关：<span id="focusCountText" style="color: var(--ink); font-weight: 700;">0</span> 次
+          <span id="ledgerTodaySpend" style="color:var(--orange);">今日 ¥0.00</span>
+        </div>
+        <div class="ledger-summary-grid">
+          <div class="ledger-stat-box chamfer-sm">
+            <div class="ledger-stat-lbl mono">本月支出</div>
+            <div id="ledgerMonthExpense" class="ledger-stat-val mono" style="color:var(--orange);">¥0.00</div>
+          </div>
+          <div class="ledger-stat-box chamfer-sm">
+            <div class="ledger-stat-lbl mono">本月收入</div>
+            <div id="ledgerMonthIncome" class="ledger-stat-val mono" style="color:var(--emerald);">¥0.00</div>
+          </div>
+          <div class="ledger-stat-box chamfer-sm">
+            <div class="ledger-stat-lbl mono">本月结余</div>
+            <div id="ledgerMonthNet" class="ledger-stat-val mono" style="color:var(--accent);">+¥0.00</div>
           </div>
         </div>
       </section>
 
       <section class="panel chamfer section-card">
-        <h2 class="sec-title mono"><span>信用点补给站 // SUPPLY SHOP</span><span id="redeemCountText">已兑换 0 次</span></h2>
-        <div id="shopList" class="shop-list"></div>
-        <form id="addRewardForm" class="inline-form">
-          <input id="rewardNameInput" class="input" type="text" placeholder="自定义奖励（如：买杯瑞幸）" style="flex:2; min-width: 150px;" required />
-          <input id="rewardCostInput" class="input mono" type="number" min="10" max="9999" value="100" style="flex:1; min-width: 72px;" required />
-          <button class="btn-secondary" type="submit">+ 添加</button>
+        <h2 class="sec-title mono"><span>快速记一笔 // QUICK ENTRY</span><span>CNY ¥</span></h2>
+        <form id="ledgerForm">
+          <div class="ledger-kind-tabs" style="margin-bottom:10px;">
+            <button class="chip-btn active" data-ledger-kind="expense" type="button">支出 EXPENSE</button>
+            <button class="chip-btn" data-ledger-kind="income" type="button">收入 INCOME</button>
+          </div>
+          <div class="field-group" style="margin-bottom:8px;">
+            <input id="ledgerAmountInput" class="input mono ledger-amt-input" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required />
+            <div class="chip-row" style="margin-top:6px; flex-wrap:wrap;">
+              <button class="chip-btn mono" data-quick-amt="10" type="button">¥10</button>
+              <button class="chip-btn mono" data-quick-amt="25" type="button">¥25</button>
+              <button class="chip-btn mono" data-quick-amt="50" type="button">¥50</button>
+              <button class="chip-btn mono" data-quick-amt="100" type="button">¥100</button>
+            </div>
+          </div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <div class="field-label">分类标签</div>
+            <div id="ledgerCatGrid" class="ledger-cat-grid"></div>
+          </div>
+          <div class="field-group" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:10px;">
+            <input id="ledgerNoteInput" class="input" type="text" placeholder="备注（如：午饭 / 咖啡）" maxlength="32" />
+            <input id="ledgerDateInput" class="input mono" type="date" required />
+          </div>
+          <button id="btnAddLedger" class="btn-primary chamfer-sm" type="submit" style="width:100%; padding:10px;">
+            记一笔 // ADD ENTRY
+          </button>
         </form>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <h2 class="sec-title mono"><span>分类支出分布 // BREAKDOWN</span><span>EXPENSE</span></h2>
+        <div id="ledgerCatWrap" class="attr-list"></div>
+      </section>
+
+      <section class="panel chamfer section-card">
+        <div class="sec-title mono">
+          <span>收支流水 // TRANSACTIONS</span>
+          <span id="ledgerEntryCount">0 笔</span>
+        </div>
+        <div class="filter-pills" style="margin-bottom:10px;">
+          <button class="chip-btn active" data-ledger-filter="all" type="button">全部</button>
+          <button class="chip-btn" data-ledger-filter="expense" type="button">支出</button>
+          <button class="chip-btn" data-ledger-filter="income" type="button">收入</button>
+        </div>
+        <div id="ledgerList" class="ledger-list"></div>
       </section>
 
       <section class="panel chamfer section-card">
@@ -871,9 +924,9 @@
         <span>属性</span>
         <span class="mono" style="font-size:12px; opacity:0.8;">STATS</span>
       </button>
-      <button class="nav-btn" data-tab="focus" type="button">
-        <span>专注 & 补给</span>
-        <span class="mono" style="font-size:12px; opacity:0.8;">FOCUS</span>
+      <button class="nav-btn" data-tab="ledger" type="button">
+        <span>记账</span>
+        <span class="mono" style="font-size:12px; opacity:0.8;">LEDGER</span>
       </button>
     </div>
   </nav>
@@ -909,9 +962,9 @@
         <div class="field-group">
           <label class="field-label" for="qDiffInput">难度评级</label>
           <select id="qDiffInput" class="select">
-            <option value="normal">普通 (25 XP / 20 CR)</option>
-            <option value="hard">困难 (50 XP / 40 CR)</option>
-            <option value="epic">史诗 (100 XP / 85 CR)</option>
+            <option value="normal">普通 (25 XP)</option>
+            <option value="hard">困难 (50 XP)</option>
+            <option value="epic">史诗 (100 XP)</option>
           </select>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
@@ -942,9 +995,9 @@
       ];
 
       const DIFF_MAP = {
-        normal: { label: '普通', xp: 25, cr: 20 },
-        hard: { label: '困难', xp: 50, cr: 40 },
-        epic: { label: '史诗', xp: 100, cr: 85 },
+        normal: { label: '普通', xp: 25 },
+        hard: { label: '困难', xp: 50 },
+        epic: { label: '史诗', xp: 100 },
       };
 
       function todayStr() {
@@ -962,26 +1015,22 @@
           theme: 'dark',
           sfx: false,
           totalXp: 40,
-          credits: 60,
           streak: 1,
           lastActiveDate: today,
-          focusSessions: 0,
-          redeemCount: 0,
           totalCompletedEver: 0,
           attrs: { STR: 30, INT: 45, FOC: 40, VIT: 35, CHA: 25 },
           dailyHistory: { [today]: 40 },
           quests: [
-            { id: 'q1', title: '早睡行动 · 23:30 前放下手机', type: 'daily', attr: 'VIT', xp: 30, cr: 25, done: false },
-            { id: 'q2', title: '补水协议 · 饮水 1500ml', type: 'daily', attr: 'VIT', xp: 20, cr: 15, done: false },
-            { id: 'q3', title: '身体维护 · 运动/拉伸 20 分钟', type: 'daily', attr: 'STR', xp: 35, cr: 30, done: false },
-            { id: 'q4', title: '深度学习 · 阅读或学新技能 30 分钟', type: 'daily', attr: 'INT', xp: 40, cr: 35, done: false },
-            { id: 'q5', title: '主线：打造我的第一个 iPhone 桌面 App', type: 'main', attr: 'FOC', xp: 120, cr: 100, done: false },
-            { id: 'q6', title: '整理数字桌面与本周计划清单', type: 'main', attr: 'CHA', xp: 60, cr: 50, done: false },
+            { id: 'q1', title: '早睡行动 · 23:30 前放下手机', type: 'daily', attr: 'VIT', xp: 30, done: false },
+            { id: 'q2', title: '补水协议 · 饮水 1500ml', type: 'daily', attr: 'VIT', xp: 20, done: false },
+            { id: 'q3', title: '身体维护 · 运动/拉伸 20 分钟', type: 'daily', attr: 'STR', xp: 35, done: false },
+            { id: 'q4', title: '深度学习 · 阅读或学新技能 30 分钟', type: 'daily', attr: 'INT', xp: 40, done: false },
+            { id: 'q5', title: '主线：打造我的第一个 iPhone 桌面 App', type: 'main', attr: 'FOC', xp: 120, done: false },
+            { id: 'q6', title: '整理数字桌面与本周计划清单', type: 'main', attr: 'CHA', xp: 60, done: false },
           ],
-          rewards: [
-            { id: 'r1', name: '奶茶 / 咖啡补给一杯', cost: 80 },
-            { id: 'r2', name: '无罪恶感打游戏 1 小时', cost: 100 },
-            { id: 'r3', name: '周末大餐专项基金', cost: 300 },
+          ledger: [
+            { id: 'l1', kind: 'expense', amount: 24, category: '餐饮', note: '午间简餐', date: today, createdAt: Date.now() - 3600000 },
+            { id: 'l2', kind: 'expense', amount: 6, category: '交通', note: '地铁通勤', date: today, createdAt: Date.now() - 1800000 },
           ],
         };
       }
@@ -991,7 +1040,9 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          return { ...createDefaultState(), ...parsed };
+          const merged = { ...createDefaultState(), ...parsed };
+          if (!Array.isArray(merged.ledger)) merged.ledger = [];
+          return merged;
         } catch {
           return createDefaultState();
         }
@@ -1062,18 +1113,6 @@
             o.start(now + idx * 0.06);
             o.stop(now + idx * 0.06 + 0.17);
           });
-        } else if (kind === 'shop') {
-          [783.99, 1046.5].forEach((freq, idx) => {
-            const o = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(freq, now + idx * 0.05);
-            g.gain.setValueAtTime(0.08, now + idx * 0.05);
-            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.18);
-            o.connect(g).connect(audioCtx.destination);
-            o.start(now + idx * 0.05);
-            o.stop(now + idx * 0.05 + 0.2);
-          });
         }
       }
 
@@ -1112,6 +1151,10 @@
         btnSfx.classList.toggle('active', state.sfx);
       }
 
+      function formatMoney(num) {
+        return (Number(num) || 0).toFixed(2);
+      }
+
       // Render Operator HUD
       function renderHUD() {
         document.getElementById('opNameText').textContent = state.operatorName;
@@ -1125,13 +1168,16 @@
 
         document.getElementById('streakText').textContent = `${state.streak || 1}天`;
         document.getElementById('totalDoneText').textContent = `${state.totalCompletedEver || 0}次`;
-        document.getElementById('creditsText').textContent = `${state.credits} CR`;
+        const curMonth = todayStr().slice(0, 7);
+        const monthSpend = (state.ledger || [])
+          .filter((x) => x.kind !== 'income' && (x.date || '').startsWith(curMonth))
+          .reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+        document.getElementById('monthExpenseText').textContent = `¥${formatMoney(monthSpend)}`;
       }
 
-      // Award XP & Credits
-      function grantReward(xpDelta, crDelta, attrKey) {
+      // Award XP
+      function grantReward(xpDelta, attrKey) {
         state.totalXp = Math.max(0, state.totalXp + xpDelta);
-        state.credits = Math.max(0, state.credits + crDelta);
         if (attrKey && state.attrs[attrKey] !== undefined) {
           state.attrs[attrKey] = Math.max(0, state.attrs[attrKey] + xpDelta);
         }
@@ -1176,7 +1222,6 @@
               <div class="q-tags mono">
                 <span class="tag ${typeClass}">${typeLabel}</span>
                 <span class="tag" style="color:${attrMeta.color};">+${q.xp} ${q.attr}</span>
-                <span class="tag">+${q.cr} CR</span>
               </div>
             </div>
             <button class="q-del" type="button" title="删除委托">✕</button>
@@ -1198,11 +1243,11 @@
               state.totalCompletedEver = (state.totalCompletedEver || 0) + 1;
               playSfx('complete');
               card.classList.add('flash');
-              spawnToast(`+${q.xp} ${q.attr} · +${q.cr} CR`, card);
-              grantReward(q.xp, q.cr, q.attr);
+              spawnToast(`+${q.xp} ${q.attr}`, card);
+              grantReward(q.xp, q.attr);
             } else {
               playSfx('click');
-              grantReward(-q.xp, -q.cr, q.attr);
+              grantReward(-q.xp, q.attr);
             }
             saveState();
             renderQuests();
@@ -1317,7 +1362,7 @@
           { name: '三连执行', desc: '连续活跃达到 3 天', ok: (state.streak || 1) >= 3 },
           { name: '自律之躯', desc: 'STR 或 VIT 达到 100', ok: state.attrs.STR >= 100 || state.attrs.VIT >= 100 },
           { name: '智识跃迁', desc: 'INT 或 FOC 达到 100', ok: state.attrs.INT >= 100 || state.attrs.FOC >= 100 },
-          { name: '信用大亨', desc: '持有或累计 200+ CR', ok: state.credits >= 200 || (state.redeemCount || 0) >= 1 },
+          { name: '账目清晰', desc: '累计记账达到 5 笔', ok: (state.ledger || []).length >= 5 },
           { name: '十次执行', desc: '累计完成 10 次委托', ok: (state.totalCompletedEver || 0) >= 10 },
         ];
         const unlockedCount = badges.filter((b) => b.ok).length;
@@ -1339,126 +1384,242 @@
       }
 
       // =======================================================================
-      // Focus Timer & Supply Shop
+      // Bookkeeping Ledger (记账小助手)
       // =======================================================================
-      const timer = {
-        total: 1500,
-        rem: 1500,
-        running: false,
-        intervalId: null,
-      };
-      const RING_CIRC = 477.52;
+      const EXPENSE_CATS = [
+        { key: '餐饮', color: '#FF4D1A' },
+        { key: '交通', color: '#38BDF8' },
+        { key: '日用', color: '#B8F200' },
+        { key: '娱乐', color: '#A78BFA' },
+        { key: '学习', color: '#34D399' },
+        { key: '医疗', color: '#F472B6' },
+        { key: '其他', color: '#94A3B8' },
+      ];
 
-      function renderTimer() {
-        const mins = Math.floor(timer.rem / 60);
-        const secs = timer.rem % 60;
-        document.getElementById('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        const ratio = timer.total > 0 ? timer.rem / timer.total : 1;
-        document.getElementById('timerRing').style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
-        document.getElementById('timerState').textContent = timer.running ? 'RUNNING // LOCKED' : 'STANDBY';
-        document.getElementById('btnTimerToggle').textContent = timer.running ? '暂停专注' : '开始专注';
-        document.getElementById('focusCountText').textContent = state.focusSessions || 0;
+      const INCOME_CATS = [
+        { key: '工资', color: '#34D399' },
+        { key: '兼职', color: '#38BDF8' },
+        { key: '理财', color: '#B8F200' },
+        { key: '报销', color: '#A78BFA' },
+        { key: '其他', color: '#94A3B8' },
+      ];
+
+      let ledgerMonth = todayStr().slice(0, 7);
+      let ledgerKind = 'expense';
+      let ledgerCat = EXPENSE_CATS[0].key;
+      let ledgerFilter = 'all';
+
+      function getCatColor(kind, catKey) {
+        const list = kind === 'income' ? INCOME_CATS : EXPENSE_CATS;
+        const found = list.find((c) => c.key === catKey);
+        return found ? found.color : '#94A3B8';
       }
 
-      function stopTimer() {
-        timer.running = false;
-        if (timer.intervalId) {
-          clearInterval(timer.intervalId);
-          timer.intervalId = null;
+      function renderLedgerCats() {
+        const cats = ledgerKind === 'income' ? INCOME_CATS : EXPENSE_CATS;
+        if (!cats.some((c) => c.key === ledgerCat)) {
+          ledgerCat = cats[0].key;
         }
-        renderTimer();
+        const wrap = document.getElementById('ledgerCatGrid');
+        wrap.innerHTML = '';
+        cats.forEach((c) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chip-btn${c.key === ledgerCat ? ' active' : ''}`;
+          btn.innerHTML = `<span style="color:${c.key === ledgerCat ? 'var(--accent-ink)' : c.color};">●</span> ${c.key}`;
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            ledgerCat = c.key;
+            renderLedgerCats();
+          });
+          wrap.appendChild(btn);
+        });
       }
 
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          stopTimer();
-          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          timer.total = parseInt(btn.dataset.sec, 10) || 1500;
-          timer.rem = timer.total;
-          renderTimer();
-        });
-      });
+      function renderLedger() {
+        const entries = Array.isArray(state.ledger) ? state.ledger : [];
+        const today = todayStr();
+        const monthEntries = entries.filter((item) => (item.date || '').startsWith(ledgerMonth));
 
-      document.getElementById('btnTimerToggle').addEventListener('click', () => {
-        playSfx('click');
-        if (timer.running) {
-          stopTimer();
+        let monthExpense = 0;
+        let monthIncome = 0;
+        let todayExpense = 0;
+        const catTotals = {};
+
+        monthEntries.forEach((item) => {
+          const amt = Number(item.amount) || 0;
+          if (item.kind === 'income') {
+            monthIncome += amt;
+          } else {
+            monthExpense += amt;
+            catTotals[item.category || '其他'] = (catTotals[item.category || '其他'] || 0) + amt;
+          }
+        });
+
+        entries.forEach((item) => {
+          if (item.kind !== 'income' && item.date === today) {
+            todayExpense += Number(item.amount) || 0;
+          }
+        });
+
+        const monthNet = monthIncome - monthExpense;
+        document.getElementById('ledgerMonthText').textContent = ledgerMonth;
+        document.getElementById('ledgerTodaySpend').textContent = `今日 ¥${formatMoney(todayExpense)}`;
+        document.getElementById('ledgerMonthExpense').textContent = `¥${formatMoney(monthExpense)}`;
+        document.getElementById('ledgerMonthIncome').textContent = `¥${formatMoney(monthIncome)}`;
+        const netEl = document.getElementById('ledgerMonthNet');
+        netEl.textContent = `${monthNet >= 0 ? '+' : '-'}¥${formatMoney(Math.abs(monthNet))}`;
+        netEl.style.color = monthNet >= 0 ? 'var(--accent)' : 'var(--orange)';
+
+        // Category breakdown bars
+        const catWrap = document.getElementById('ledgerCatWrap');
+        const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+        if (sortedCats.length === 0) {
+          catWrap.innerHTML = `<div style="color:var(--muted); font-size:12px; padding:6px 0;">本月暂无支出分类统计</div>`;
+        } else {
+          catWrap.innerHTML = '';
+          sortedCats.forEach(([catName, val]) => {
+            const pct = monthExpense > 0 ? Math.max(4, Math.round((val / monthExpense) * 100)) : 0;
+            const color = getCatColor('expense', catName);
+            const row = document.createElement('div');
+            row.innerHTML = `
+              <div class="attr-row-head mono">
+                <span><span style="color:${color};">■</span> ${escapeHtml(catName)}</span>
+                <span>¥${formatMoney(val)} (${pct}%)</span>
+              </div>
+              <div class="attr-bar-track">
+                <div class="attr-bar-fill" style="background:${color}; width: 0%;"></div>
+              </div>
+            `;
+            catWrap.appendChild(row);
+            requestAnimationFrame(() => {
+              row.querySelector('.attr-bar-fill').style.width = `${pct}%`;
+            });
+          });
+        }
+
+        // Filtered transaction list for selected month
+        const filtered = monthEntries
+          .filter((item) => (ledgerFilter === 'all' ? true : item.kind === ledgerFilter))
+          .sort((a, b) => {
+            if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+
+        document.getElementById('ledgerEntryCount').textContent = `${filtered.length} 笔`;
+        const list = document.getElementById('ledgerList');
+        if (filtered.length === 0) {
+          list.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:16px 0;">
+            ${ledgerMonth} 暂无符合条件的流水记录
+          </div>`;
           return;
         }
-        if (timer.rem <= 0) timer.rem = timer.total;
-        timer.running = true;
-        renderTimer();
-        timer.intervalId = setInterval(() => {
-          timer.rem -= 1;
-          if (timer.rem <= 0) {
-            timer.rem = 0;
-            stopTimer();
-            state.focusSessions = (state.focusSessions || 0) + 1;
-            playSfx('complete');
-            spawnToast('+50 FOC · +40 CR', document.getElementById('timerDisplay'));
-            grantReward(50, 40, 'FOC');
-            timer.rem = timer.total;
-            renderTimer();
-          } else {
-            renderTimer();
-          }
-        }, 1000);
-      });
 
-      document.getElementById('btnTimerReset').addEventListener('click', () => {
-        playSfx('click');
-        stopTimer();
-        timer.rem = timer.total;
-        renderTimer();
-      });
-
-      function renderShop() {
-        document.getElementById('redeemCountText').textContent = `已兑换 ${state.redeemCount || 0} 次`;
-        const shopList = document.getElementById('shopList');
-        shopList.innerHTML = '';
-        state.rewards.forEach((r) => {
+        list.innerHTML = '';
+        filtered.forEach((item) => {
+          const isIncome = item.kind === 'income';
+          const color = getCatColor(item.kind, item.category);
           const row = document.createElement('div');
-          row.className = 'shop-item chamfer-sm';
-          const canBuy = state.credits >= r.cost;
+          row.className = 'ledger-item chamfer-sm';
           row.innerHTML = `
             <div style="min-width:0; flex:1;">
-              <div style="font-weight:700; font-size:13px;">${escapeHtml(r.name)}</div>
-              <div class="mono" style="font-size:12px; color: var(--cyan);">${r.cost} CR</div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="tag mono" style="color:${color}; border-color:${color}55;">${escapeHtml(item.category || '其他')}</span>
+                <span style="font-weight:700; font-size:13px; word-break:break-word;">${escapeHtml(item.note || (isIncome ? '收入入账' : '日常支出'))}</span>
+              </div>
+              <div class="mono" style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHtml(item.date || today)}</div>
             </div>
-            <button class="${canBuy ? 'btn-primary' : 'btn-secondary'} chamfer-sm mono" type="button" ${canBuy ? '' : 'style="opacity:0.5"'}>
-              兑换
-            </button>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span class="mono" style="font-weight:800; font-size:14px; color:${isIncome ? 'var(--emerald)' : 'var(--orange)'};">
+                ${isIncome ? '+' : '-'}¥${formatMoney(item.amount)}
+              </span>
+              <button class="q-del" type="button" title="删除记录">✕</button>
+            </div>
           `;
-          row.querySelector('button').addEventListener('click', (e) => {
-            if (state.credits < r.cost) {
-              playSfx('click');
-              spawnToast(`信用点不足 (差 ${r.cost - state.credits} CR)`, e.target);
-              return;
-            }
-            state.credits -= r.cost;
-            state.redeemCount = (state.redeemCount || 0) + 1;
-            playSfx('shop');
-            spawnToast(`已兑换：${r.name}`, e.target);
+          row.querySelector('.q-del').addEventListener('click', () => {
+            playSfx('click');
+            state.ledger = state.ledger.filter((x) => x.id !== item.id);
             saveState();
             renderHUD();
-            renderShop();
+            renderLedger();
           });
-          shopList.appendChild(row);
+          list.appendChild(row);
         });
       }
 
-      document.getElementById('addRewardForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('rewardNameInput').value.trim();
-        const cost = Math.max(10, parseInt(document.getElementById('rewardCostInput').value, 10) || 100);
-        if (!name) return;
+      document.getElementById('btnPrevMonth').addEventListener('click', () => {
         playSfx('click');
-        state.rewards.push({ id: 'r_' + Date.now(), name, cost });
-        document.getElementById('rewardNameInput').value = '';
+        const [y, m] = ledgerMonth.split('-').map(Number);
+        const d = new Date(y, m - 2, 1);
+        ledgerMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        renderLedger();
+      });
+
+      document.getElementById('btnNextMonth').addEventListener('click', () => {
+        playSfx('click');
+        const [y, m] = ledgerMonth.split('-').map(Number);
+        const d = new Date(y, m, 1);
+        ledgerMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        renderLedger();
+      });
+
+      document.querySelectorAll('[data-ledger-kind]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          ledgerKind = btn.dataset.ledgerKind;
+          document.querySelectorAll('[data-ledger-kind]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLedgerCats();
+        });
+      });
+
+      document.querySelectorAll('[data-quick-amt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          document.getElementById('ledgerAmountInput').value = btn.dataset.quickAmt;
+        });
+      });
+
+      document.querySelectorAll('[data-ledger-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          ledgerFilter = btn.dataset.ledgerFilter;
+          document.querySelectorAll('[data-ledger-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLedger();
+        });
+      });
+
+      document.getElementById('ledgerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawAmt = parseFloat(document.getElementById('ledgerAmountInput').value);
+        if (!Number.isFinite(rawAmt) || rawAmt <= 0) {
+          spawnToast('请输入有效金额');
+          return;
+        }
+        const amount = Math.round(rawAmt * 100) / 100;
+        const note = document.getElementById('ledgerNoteInput').value.trim();
+        const date = document.getElementById('ledgerDateInput').value || todayStr();
+
+        if (!Array.isArray(state.ledger)) state.ledger = [];
+        state.ledger.unshift({
+          id: 'l_' + Date.now(),
+          kind: ledgerKind,
+          amount,
+          category: ledgerCat,
+          note,
+          date,
+          createdAt: Date.now(),
+        });
+
+        ledgerMonth = date.slice(0, 7);
+        document.getElementById('ledgerAmountInput').value = '';
+        document.getElementById('ledgerNoteInput').value = '';
+        playSfx('complete');
+        spawnToast(`已记${ledgerKind === 'income' ? '收入' : '支出'} ¥${formatMoney(amount)}`, document.getElementById('btnAddLedger'));
         saveState();
-        renderShop();
+        renderHUD();
+        renderLedger();
       });
 
       // =======================================================================
@@ -1472,9 +1633,9 @@
           btn.classList.add('active');
           document.getElementById('tabQuests').classList.toggle('hidden', currentTab !== 'quests');
           document.getElementById('tabStats').classList.toggle('hidden', currentTab !== 'stats');
-          document.getElementById('tabFocus').classList.toggle('hidden', currentTab !== 'focus');
+          document.getElementById('tabLedger').classList.toggle('hidden', currentTab !== 'ledger');
           if (currentTab === 'stats') renderStats();
-          if (currentTab === 'focus') { renderTimer(); renderShop(); }
+          if (currentTab === 'ledger') { renderLedgerCats(); renderLedger(); }
         });
       });
 
@@ -1537,7 +1698,6 @@
           type,
           attr,
           xp: diff.xp,
-          cr: diff.cr,
           done: false,
         });
         document.getElementById('qTitleInput').value = '';
@@ -1572,12 +1732,13 @@
           try {
             const imported = JSON.parse(reader.result);
             state = { ...createDefaultState(), ...imported };
+            if (!Array.isArray(state.ledger)) state.ledger = [];
             saveState();
             applyTheme();
             renderHUD();
             renderQuests();
             if (currentTab === 'stats') renderStats();
-            if (currentTab === 'focus') renderShop();
+            if (currentTab === 'ledger') { renderLedgerCats(); renderLedger(); }
             spawnToast('存档导入成功');
           } catch {
             spawnToast('备份文件格式无效');
@@ -1593,8 +1754,8 @@
         applyTheme();
         renderHUD();
         renderQuests();
-        renderTimer();
-        renderShop();
+        renderLedgerCats();
+        renderLedger();
         spawnToast('已重置演示存档');
       });
 
@@ -1614,9 +1775,12 @@
 
       // Init
       checkDailyReset();
+      document.getElementById('ledgerDateInput').value = todayStr();
       applyTheme();
       renderHUD();
       renderQuests();
+      renderLedgerCats();
+      renderLedger();
       updateClock();
       setInterval(updateClock, 15000);
     })();

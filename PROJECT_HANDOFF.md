@@ -33,7 +33,7 @@
 | **托管与云端路线** | **Cloudflare 免费托管**（已接入 Cloudflare 插件） | 静态资源托管永久免费、自动 HTTPS；后续若需 Windows ↔ iPhone 云端同步，可平滑升级接入 Cloudflare Workers + KV / D1。 |
 | **部署 CLI 策略** | 新 Cloudflare 项目优先使用官方 **`cf` CLI** | 遵循 Cloudflare 技能规范；本机 Node `v26.14.0` 已满足 `cf` 对 Node 22.18+ 的运行要求（当前尚未安装 `cf`，将在部署阶段按需安装）。 |
 | **视觉与交互风格** | **莱茵生命工业科技 HUD + 弹性动效** | 支持「战术黑 `#0B0D10` + 荧光绿 `#B8F200` + 警示橙 `#FF4D1A`」与「莱茵白 `#F2F3EE` + `#76BD00` + `#FF4D1A`」一键切换；使用切角（`clip-path`）、弹簧阻尼贝塞尔曲线（`cubic-bezier(0.22, 1.4, 0.36, 1)`）与 Web Audio API 合成拟音。 |
-| **游戏化数值闭环** | `委托 / 专注副本` → `EXP / 五维属性 / CR` → `属性雷达 / 补给站` | 五维属性固定为 `STR 体能`、`INT 智识`、`FOC 专注`、`VIT 作息`、`CHA 探索`；去除繁冗的等级/头衔晋升体系，聚焦今日委托完成度、连击天数（`streak`）与信用点奖励闭环。 |
+| **核心功能闭环** | `委托打卡` → `EXP / 五维属性雷达`；`记账小助手` → `月度收支 / 分类分布` | 五维属性固定为 `STR 体能`、`INT 智识`、`FOC 专注`、`VIT 作息`、`CHA 探索`；去除等级晋升与信用点兑换商店，第 3 页改为离线记账小助手（收支统计、分类分布与流水管理）。 |
 
 ---
 
@@ -47,23 +47,23 @@
   - 已安装插件 `antigravity-plugins-partners/plugin/cloudflare`
   - Cloudflare MCP `whoami` 验证通过，已连接账号：`<configured-cloudflare-account>`
 
-### 3.2 可部署 PWA 主工程（已同步至云端 `/home/antigravity/life-rpg-terminal`，原 Windows 路径 `<local-windows-workspace>/life-rpg-terminal`）
-该目录下 6 个文件构成完整可部署的离线 PWA 工程，已通过 `JSON.parse`、`node --check` 与 JS 语法检查：
+### 3.2 可部署 PWA 主工程（已托管于 GitHub `Wasurejio/life-rpg-terminal`）
+该目录下 6 个核心文件构成完整可部署的离线 PWA 工程，已通过 `JSON.parse`、`node --check` 与 JS 语法检查：
 
 | 文件 | 作用说明 | 链接 |
 | :--- | :--- | :--- |
-| `index.html` | 完整应用主页面（HUD 面板、委托页、属性页、专注与补给页、本地存档管理、SW 注册） | [index.html](file:///home/antigravity/life-rpg-terminal/index.html) |
-| `manifest.json` | PWA 应用清单（`LIFE-OS // 个人RPG终端`，`standalone` 模式，暗夜主题色 `#0B0D10`，含 SVG/PNG 图标） | [manifest.json](file:///home/antigravity/life-rpg-terminal/manifest.json) |
-| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v3'`，Cache-First 策略与旧缓存清理） | [sw.js](file:///home/antigravity/life-rpg-terminal/sw.js) |
-| `icon.svg` | 512×512 莱茵生命几何风格矢量图标 | [icon.svg](file:///home/antigravity/life-rpg-terminal/icon.svg) |
-| `icon-512.png` | 512×512 PNG 应用图标（PWA/跨平台兼容） | [icon-512.png](file:///home/antigravity/life-rpg-terminal/icon-512.png) |
-| `apple-touch-icon.png` | 180×180 PNG iOS 桌面图标（全出血 `#0B0D10` 背景适配 SpringBoard 圆角裁剪） | [apple-touch-icon.png](file:///home/antigravity/life-rpg-terminal/apple-touch-icon.png) |
+| `index.html` | 完整应用主页面（HUD 面板、委托页、属性页、记账小助手页、本地存档管理、SW 注册） | [index.html](./index.html) |
+| `manifest.json` | PWA 应用清单（`LIFE-OS // 个人RPG终端`，`standalone` 模式，暗夜主题色 `#0B0D10`，含 SVG/PNG 图标） | [manifest.json](./manifest.json) |
+| `sw.js` | 离线缓存 Service Worker（`CACHE_NAME = 'life-os-v4'`，Cache-First 策略与旧缓存清理） | [sw.js](./sw.js) |
+| `icon.svg` | 512×512 莱茵生命几何风格矢量图标 | [icon.svg](./icon.svg) |
+| `icon-512.png` | 512×512 PNG 应用图标（PWA/跨平台兼容） | [icon-512.png](./icon-512.png) |
+| `apple-touch-icon.png` | 180×180 PNG iOS 桌面图标（全出血 `#0B0D10` 背景适配 SpringBoard 圆角裁剪） | [apple-touch-icon.png](./apple-touch-icon.png) |
 
 ### 3.3 交互预览与前期技术原型（Artifacts）
 
 | 产出名称 | 说明 | 链接 |
 | :--- | :--- | :--- |
-| `life_rpg_preview.html` | LIFE-OS v1 侧边栏手机屏比例交互预览版（无 SW 依赖，使用 `life_os_rpg_preview_v1` 存储键） | [life_rpg_preview.html](./artifacts/life_rpg_preview.html) |
+| `life_rpg_preview.html` | LIFE-OS 侧边栏手机屏比例交互预览版（无 SW 依赖，使用 `life_os_rpg_preview_v1` 存储键） | [life_rpg_preview.html](./artifacts/life_rpg_preview.html) |
 | `rhine_lab_intro.html` | 12 秒 60fps 莱茵生命风纯代码科技开场动画（含进度拖拽、Web Audio 音效与 WebM 导出） | [rhine_lab_intro.html](./artifacts/rhine_lab_intro.html) |
 | `firefly_live.html` | 基于用户上传流萤插画的 WebGL 1.0 2.5D 动态着色器原型（含全身/特写切换、风力调节、WebM 导出） | [firefly_live.html](./artifacts/firefly_live.html) |
 
@@ -71,12 +71,12 @@
 
 | 模块 | 状态 | 已实现 / 待补充细节 |
 | :--- | :---: | :--- |
-| 操作员 HUD 面板 | 已完成 | 代号点击修改、累计 XP 徽标、今日委托完成进度条、连击天数、累计完成次数、信用点展示（已按反馈移除等级与头衔晋升弹窗） |
-| 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、6 条预设任务、新建委托、跨天自动重置、浮动 `+XP/+CR` 跳字、删除 |
+| 操作员 HUD 面板 | 已完成 | 代号点击修改、累计 XP 徽标、今日委托完成进度条、连击天数、累计完成次数、本月支出统计 |
+| 委托系统（`QUESTS`） | 已完成 | 全部/每日/主线/已完成筛选、6 条预设任务、新建委托、跨天自动重置、浮动 `+XP` 跳字、删除 |
 | 属性统计（`STATS`） | 已完成 | SVG 五维能力雷达图、5 条弹性属性进度条、近 7 日经验柱状图、6 枚动态战术勋章 |
-| 专注与补给（`FOCUS`） | 已完成 | 25m/15m/45m/`10s 演示` 倒计时圆环、通关结算 `+50 FOC / +40 CR`、补给商店、自定义奖励、JSON 导入/导出/重置 |
-| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v3`） |
-| Cloudflare 线上部署 | 待完成 | 尚未创建线上 Worker/Pages 站点与完成 iPhone 真机「添加到主屏幕」验收 |
+| 记账小助手（`LEDGER`） | 已完成 | 支出/收入录入、快捷金额、分类标签、按月切换收支结余、分类支出占比条、流水筛选删除、JSON 导入/导出/重置 |
+| iOS PNG 桌面图标适配 | 已完成 | 已生成 `apple-touch-icon.png`（180×180）与 `icon-512.png`（512×512），并同步更新 `index.html`、`manifest.json` 与 `sw.js`（`life-os-v4`） |
+| 线上部署 | 已上线 GitHub Pages | 已发布至 `https://wasurejio.github.io/life-rpg-terminal/`，待 iPhone 真机「添加到主屏幕」及后续可选 Cloudflare Pages 部署 |
 
 ---
 
