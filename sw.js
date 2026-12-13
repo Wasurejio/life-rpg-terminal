@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-os-v14';
+const CACHE_NAME = 'life-os-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -30,6 +30,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   const accept = event.request.headers.get('accept') || '';
   const isDocOrManifest =
     event.request.mode === 'navigate' ||

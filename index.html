@@ -216,6 +216,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), border-color 0.2s, background 0.2s, color 0.2s;
     }
 
@@ -533,6 +535,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin: 0 0 12px 0;
     }
@@ -636,6 +639,8 @@
       font-weight: 700;
       cursor: pointer;
       letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: 0 4px 16px rgba(13, 104, 240, 0.30);
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.2s;
     }
@@ -653,6 +658,8 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
@@ -866,35 +873,6 @@
       transition: width 0.72s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    /* Native Segmented Controls */
-    .ledger-kind-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      padding: 3.5px;
-      background: var(--well);
-      border: 1px solid var(--hairline);
-      border-radius: 12px;
-      margin-bottom: 11px;
-    }
-
-    .ledger-kind-tabs .chip-btn {
-      justify-content: center;
-      padding: 7px 10px;
-      font-weight: 600;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .ledger-kind-tabs .chip-btn.active {
-      background: var(--seg-active-bg);
-      color: var(--seg-active-ink);
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
     .metric-panel-note {
       font-size: 12px;
       color: var(--muted);
@@ -917,56 +895,227 @@
       padding: 8px 6px 4px;
     }
 
-    /* Ledger Tab */
-    .budget-strip {
+    /* Top Bar Cloud Sync & AI Badges */
+    .sync-icon-btn {
+      position: relative;
+    }
+
+    .sync-dot {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      border: 1.5px solid var(--card);
+    }
+
+    .sync-dot.is-ok,
+    .status-diamond.is-ok {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .sync-dot.is-busy,
+    .status-diamond.is-busy {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: syncPulse 1s ease-in-out infinite;
+    }
+
+    .sync-dot.is-err,
+    .status-diamond.is-err {
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+
+    .sync-dot.is-off,
+    .status-diamond.is-off {
+      background: var(--muted);
+      box-shadow: none;
+    }
+
+    @keyframes syncPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .btn-primary:disabled,
+    .chip-btn:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Diet Planner Tab */
+    .diet-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .water-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 999px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+    }
+
+    .water-strip .chip-btn {
+      padding: 4px 9px;
+    }
+
+    .meal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meal-card {
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .meal-card.eaten {
+      opacity: 0.72;
+      border-left-color: var(--emerald);
+    }
+
+    .meal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 12px;
-      font-size: 12px;
       flex-wrap: wrap;
     }
 
-    .budget-bar-track {
-      margin-top: 8px;
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--bar-track);
-      overflow: hidden;
-    }
-
-    .amt-field {
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .amt-prefix {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .ledger-amt-input {
-      font-size: 28px !important;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      padding: 10px 14px 10px 34px !important;
-      background: var(--well) !important;
-      border-color: var(--hairline) !important;
-      border-radius: 14px !important;
-    }
-
-    .ledger-cat-grid {
+    .meal-tags {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meal-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.6px solid var(--border-strong);
+      background: transparent;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .meal-card.eaten .meal-check {
+      background: var(--emerald);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .meal-macros {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meal-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 7px 0 4px;
+    }
+
+    .meal-card.eaten .meal-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .meal-guide {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .meal-avoid {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 178, 36, 0.10);
+      border: 1px solid rgba(255, 178, 36, 0.22);
+      color: var(--amber);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    html[data-theme="light"] .meal-avoid {
+      background: rgba(217, 119, 6, 0.08);
+      border-color: rgba(217, 119, 6, 0.24);
+      color: #B45309;
+    }
+
+    .meal-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .ai-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .ai-ask-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ai-ask-row .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ai-ask-row .btn-primary {
+      flex-shrink: 0;
+      padding: 10px 16px;
+    }
+
+    .ai-box {
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     /* Refined Floating Glass Bottom Dock */
@@ -1053,13 +1202,58 @@
 
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 440px;
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
       padding: 20px;
       background: var(--card-grad);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), var(--inset-gloss);
       animation: popIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .modal-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-status {
+      font-size: 12px;
+      color: var(--ink-soft);
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 14px 0;
+    }
+
+    .sync-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .sync-check-row input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
     }
 
     @keyframes popIn {
@@ -1136,11 +1330,7 @@
         color: var(--ink);
       }
 
-      .ledger-kind-tabs .chip-btn:hover:not(.active) {
-        color: var(--ink);
-      }
-
-      .btn-primary:hover {
+      .btn-primary:hover:not(:disabled) {
         filter: brightness(1.08);
         box-shadow: 0 6px 22px rgba(13, 104, 240, 0.42);
       }
@@ -1159,6 +1349,15 @@
       }
 
       .list-row:hover {
+        background: var(--card-elevated);
+      }
+
+      .meal-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .rail-foot:hover {
+        color: var(--ink-soft);
         background: var(--card-elevated);
       }
     }
@@ -1186,7 +1385,7 @@
       }
 
       #tabHealth,
-      #tabLedger {
+      #tabDiet {
         display: grid;
         gap: 14px;
         align-items: start;
@@ -1209,18 +1408,17 @@
         padding: 6px 9px;
       }
 
-      #tabLedger {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      #tabDiet {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
         grid-template-areas:
-          "summary summary"
-          "entry details"
-          "struct details"
+          "overview overview"
+          "meals coach"
           "backup backup";
-        grid-template-rows: auto auto auto auto;
+        grid-template-rows: auto auto auto;
       }
 
       #tabHealth > .section-card,
-      #tabLedger > .section-card {
+      #tabDiet > .section-card {
         margin-bottom: 0;
         min-width: 0;
       }
@@ -1228,11 +1426,10 @@
       .health-progress { grid-area: progress; }
       .health-trend { grid-area: trend; }
       .health-record { grid-area: record; }
-      .ledger-summary { grid-area: summary; }
-      .ledger-entry { grid-area: entry; }
-      .ledger-struct { grid-area: struct; }
-      .ledger-details { grid-area: details; }
-      .ledger-backup {
+      .diet-overview { grid-area: overview; }
+      .diet-meals { grid-area: meals; }
+      .diet-coach { grid-area: coach; }
+      .diet-backup {
         grid-area: backup;
         display: flex;
         align-items: center;
@@ -1241,7 +1438,7 @@
         flex-wrap: wrap;
       }
 
-      .ledger-backup .sec-head {
+      .diet-backup .sec-head {
         margin-bottom: 0;
         gap: 10px;
         align-items: baseline;
@@ -1282,7 +1479,7 @@
 
       #tabTasks,
       #tabHealth,
-      #tabLedger {
+      #tabDiet {
         grid-column: 2;
         grid-row: 2;
         min-width: 0;
@@ -1372,10 +1569,17 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 0 8px;
+        width: 100%;
+        padding: 6px 10px;
+        border: none;
+        background: none;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: left;
         font-size: 12px;
         color: var(--muted);
         letter-spacing: 0.04em;
+        transition: background 0.18s ease, color 0.18s ease;
       }
 
       .rail-foot .status-diamond {
@@ -1430,7 +1634,7 @@
       }
 
       #tabHealth .page-head,
-      #tabLedger .page-head {
+      #tabDiet .page-head {
         grid-area: head;
         margin-bottom: 0;
       }
@@ -1445,15 +1649,14 @@
         gap: 16px;
       }
 
-      #tabLedger {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      #tabDiet {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
         grid-template-areas:
           "head head"
-          "summary summary"
-          "entry details"
-          "struct details"
+          "overview overview"
+          "meals coach"
           "backup backup";
-        grid-template-rows: auto auto auto auto auto;
+        grid-template-rows: auto auto auto auto;
         gap: 16px;
       }
 
@@ -1491,6 +1694,18 @@
       </div>
       <div class="chip-row">
         <span id="liveClock" class="mono" style="color: var(--muted);">00:00</span>
+        <button id="btnSyncSettings" class="icon-btn sync-icon-btn" type="button" aria-label="云端同步设置" title="免费云同步：未开启">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+          </svg>
+          <span id="syncDot" class="sync-dot is-off" aria-hidden="true"></span>
+        </button>
+        <button id="btnAiSettings" class="icon-btn" type="button" aria-label="AI 引擎配置" title="AI 引擎：未配置">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+            <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+          </svg>
+        </button>
         <button id="btnSfx" class="icon-btn" type="button" aria-label="切换音效" title="音效：关">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1647,7 +1862,7 @@
 
       <div class="muse-brief">
         <span class="brief-dot" aria-hidden="true"></span>
-        <span id="museBriefing">正在同步今日待办、减脂进度与资产状态...</span>
+        <span id="museBriefing">正在同步今日待办、减脂进度与饮食计划...</span>
       </div>
 
       <div class="hud-metrics mono">
@@ -1661,10 +1876,10 @@
           <span id="hudWeightText" class="hud-pill-val" style="color: var(--emerald);">-- kg</span>
           <div class="hud-micro-track"><div id="hudFatBarFill" class="hud-micro-fill" style="background: var(--emerald);"></div></div>
         </button>
-        <button class="hud-pill-btn" type="button" data-jump-tab="ledger">
-          <span class="hud-pill-lbl">本月</span>
-          <span id="hudSpendText" class="hud-pill-val" style="color: var(--orange);">¥0.00</span>
-          <div class="hud-micro-track"><div id="hudBudgetBarFill" class="hud-micro-fill" style="background: var(--orange);"></div></div>
+        <button class="hud-pill-btn" type="button" data-jump-tab="diet">
+          <span class="hud-pill-lbl">饮食</span>
+          <span id="hudDietText" class="hud-pill-val" style="color: var(--amber);">0/3 餐</span>
+          <div class="hud-micro-track"><div id="hudDietBarFill" class="hud-micro-fill" style="background: var(--amber);"></div></div>
         </button>
       </div>
     </section>
@@ -1688,21 +1903,22 @@
           <span class="nav-text">健康</span>
           <span class="nav-kbd mono" aria-hidden="true">2</span>
         </button>
-        <button class="nav-btn" data-tab="ledger" type="button">
+        <button class="nav-btn" data-tab="diet" type="button">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
-            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+            <path d="M7 2v20"></path>
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"></path>
           </svg>
-          <span class="nav-text">资产</span>
+          <span class="nav-text">食谱</span>
           <span class="nav-kbd mono" aria-hidden="true">3</span>
         </button>
       </div>
     </nav>
 
-    <div class="rail-foot mono">
-      <span class="status-diamond"></span>
-      <span>OFFLINE · 本地存储 · 快捷键 1/2/3</span>
-    </div>
+    <button id="btnRailSync" class="rail-foot mono" type="button" title="点击配置免费云端同步">
+      <span id="railSyncDot" class="status-diamond"></span>
+      <span id="railSyncText">LOCAL · 本地存储 · 快捷键 1/2/3</span>
+    </button>
     </aside>
 
     <!-- TAB 1: TASKS (待办) -->
@@ -1815,114 +2031,105 @@
       </section>
     </main>
 
-    <!-- TAB 3: ASSETS (资产与记账) -->
-    <main id="tabLedger" class="hidden">
+    <!-- TAB 3: DIET PLANNER (每日减脂食谱) -->
+    <main id="tabDiet" class="hidden">
       <header class="page-head">
         <div>
-          <div class="page-kicker mono">ASSET LEDGER</div>
-          <h1 class="page-title">资产记账</h1>
+          <div class="page-kicker mono">DIET PLANNER</div>
+          <h1 class="page-title">每日食谱</h1>
         </div>
-        <div class="page-desc">月度收支 · 预算进度 · 分类结构</div>
+        <div class="page-desc">外卖与食堂减脂搭配 · 本地科学引擎 + AI 实时定制</div>
       </header>
-      <section class="panel chamfer section-card ledger-summary">
+
+      <section class="panel chamfer section-card diet-overview">
         <div class="sec-head" style="align-items:center;">
+          <h2 class="sec-h">今日减脂饮食<span id="dietDateLabel" class="sec-sub mono">--</span></h2>
           <div class="chip-row">
-            <button id="btnPrevMonth" class="btn-icon-sm" type="button" title="上个月" aria-label="上个月">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <span id="ledgerMonthText" class="mono" style="color:var(--ink); font-size:15px; font-weight:700; min-width:68px; text-align:center;">2026-12</span>
-            <button id="btnNextMonth" class="btn-icon-sm" type="button" title="下个月" aria-label="下个月">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
+            <button id="btnEditDietKcal" class="chip-btn" type="button">设热量</button>
+            <button id="btnDietSyncQuick" class="chip-btn" type="button" title="云端同步设置与立即同步">☁️ 同步</button>
           </div>
-          <span id="ledgerTodaySpend" class="sec-meta mono" style="color:var(--orange);">今日支出 ¥0.00</span>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div class="xp-meta mono">
+            <span id="dietKcalMeta">已摄入 0 / 1600 kcal</span>
+            <span id="dietKcalPct" style="color:var(--accent); font-weight:700;">0%</span>
+          </div>
+          <div class="bar-track">
+            <div id="dietKcalBarFill" class="bar-fill" style="background: linear-gradient(90deg, var(--accent-strong), var(--emerald));"></div>
+          </div>
         </div>
         <div class="stat-strip">
           <div class="stat-cell">
-            <div class="stat-lbl">本月支出</div>
-            <div id="ledgerMonthExpense" class="stat-val mono" style="color:var(--orange);">¥0.00</div>
+            <div class="stat-lbl">目标蛋白</div>
+            <div id="dietProteinTarget" class="stat-val mono" style="color:var(--emerald);">-- g</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-lbl">本月收入</div>
-            <div id="ledgerMonthIncome" class="stat-val mono" style="color:var(--emerald);">¥0.00</div>
+            <div class="stat-lbl">目标碳水</div>
+            <div id="dietCarbTarget" class="stat-val mono" style="color:var(--accent);">-- g</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-lbl">月度净余</div>
-            <div id="ledgerMonthNet" class="stat-val mono" style="color:var(--accent);">+¥0.00</div>
+            <div class="stat-lbl">目标脂肪</div>
+            <div id="dietFatTarget" class="stat-val mono" style="color:var(--amber);">-- g</div>
           </div>
         </div>
-        <div class="budget-strip mono">
-          <span id="ledgerBudgetInfo" style="color:var(--muted);">本月预算 ¥3000 · 剩余 ¥3000.00 (已用 0%)</span>
-          <button id="btnEditBudget" class="chip-btn" type="button">设预算</button>
-        </div>
-        <div class="budget-bar-track">
-          <div id="budgetBarFill" class="bar-fill" style="width:0%;"></div>
+        <div class="diet-toolbar">
+          <div class="filter-pills" role="group" aria-label="饮食场景筛选">
+            <button class="chip-btn active" data-diet-scene="all" type="button">全部</button>
+            <button class="chip-btn" data-diet-scene="外卖" type="button">外卖</button>
+            <button class="chip-btn" data-diet-scene="食堂" type="button">食堂</button>
+            <button class="chip-btn" data-diet-scene="便利店" type="button">便利店</button>
+          </div>
+          <div class="water-strip">
+            <span style="color:var(--muted); font-size:12px; font-weight:600;">喝水</span>
+            <span id="waterText" class="mono" style="font-weight:700; color:var(--accent);">0/8 杯</span>
+            <button id="btnWaterMinus" class="chip-btn mono" type="button" aria-label="减少一杯水">-1</button>
+            <button id="btnWaterPlus" class="chip-btn mono" type="button" aria-label="增加一杯水">+1 杯</button>
+          </div>
         </div>
       </section>
 
-      <section class="panel chamfer section-card ledger-entry">
-        <div class="sec-head">
-          <h2 class="sec-h">快速记一笔</h2>
-          <span class="sec-meta mono">CNY</span>
+      <section class="panel chamfer section-card diet-meals">
+        <div class="sec-head" style="align-items:center;">
+          <h2 class="sec-h">今日推荐食谱<span id="dietPlanSource" class="sec-sub">本地减脂库</span></h2>
+          <div class="chip-row">
+            <button id="btnShuffleDiet" class="chip-btn" type="button">换一套</button>
+            <button id="btnAiGenDiet" class="btn-primary" type="button">✦ AI 定制今日</button>
+          </div>
         </div>
-        <form id="ledgerForm">
-          <div class="ledger-kind-tabs">
-            <button class="chip-btn active" data-ledger-kind="expense" type="button">支出</button>
-            <button class="chip-btn" data-ledger-kind="income" type="button">收入</button>
-          </div>
-          <div class="field-group" style="margin-bottom:10px;">
-            <div class="amt-field">
-              <span class="amt-prefix mono">¥</span>
-              <input id="ledgerAmountInput" class="input mono ledger-amt-input" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required />
-            </div>
-            <div class="chip-row" style="flex-wrap:wrap;">
-              <button class="chip-btn mono" data-quick-amt="10" type="button">¥10</button>
-              <button class="chip-btn mono" data-quick-amt="25" type="button">¥25</button>
-              <button class="chip-btn mono" data-quick-amt="50" type="button">¥50</button>
-              <button class="chip-btn mono" data-quick-amt="100" type="button">¥100</button>
-            </div>
-          </div>
-          <div class="field-group" style="margin-bottom:10px;">
-            <div class="field-label">分类标签</div>
-            <div id="ledgerCatGrid" class="ledger-cat-grid"></div>
-          </div>
-          <div class="field-group" style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:12px;">
-            <input id="ledgerNoteInput" class="input" type="text" placeholder="备注（如：午饭 / 咖啡）" maxlength="32" />
-            <input id="ledgerDateInput" class="input mono" type="date" required />
-          </div>
-          <button id="btnAddLedger" class="btn-primary" type="submit" style="width:100%; padding:10px;">
-            记入账本
-          </button>
+        <div class="field-group" style="margin-bottom:10px;">
+          <input id="dietPromptInput" class="input" type="text" maxlength="120" placeholder="输入今日需求（如：中午只有沙县和麻辣烫 / 不吃香菜 / 晚上有聚餐）" />
+        </div>
+        <div id="dietAiBanner" class="ai-banner hidden"></div>
+        <div id="mealList" class="meal-list"></div>
+      </section>
+
+      <section class="panel chamfer section-card diet-coach">
+        <div class="sec-head" style="align-items:center;">
+          <h2 class="sec-h">MUSE AI 饮食顾问<span class="sec-sub">外卖/食堂急救</span></h2>
+          <button id="btnOpenAiFromCoach" class="chip-btn" type="button">AI 配置</button>
+        </div>
+        <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
+          <button class="chip-btn" data-ai-quick="今晚聚餐吃火锅/烧烤吃多了，接下来24小时怎么补救最有效？" type="button">聚餐补救</button>
+          <button class="chip-btn" data-ai-quick="请给我一份外卖和大学/公司食堂点餐的减脂防踩雷速查清单，简洁分点。" type="button">外卖避坑</button>
+          <button class="chip-btn" data-ai-quick="下午突然很想喝奶茶或晚上想吃夜宵，外卖/便利店有哪些低卡高满足平替？" type="button">奶茶夜宵平替</button>
+          <button class="chip-btn" data-ai-quick="最近体重卡在平台期几天不动了，饮食和外卖选择上怎么微调突破？" type="button">平台期突破</button>
+        </div>
+        <form id="dietAskForm" class="ai-ask-row">
+          <input id="dietAskInput" class="input" type="text" maxlength="140" placeholder="问 MUSE：如「楼下只有黄焖鸡和牛肉面选哪个？」" required />
+          <button id="btnDietAsk" class="btn-primary" type="submit">提问</button>
         </form>
+        <div id="dietAdviceBox" class="ai-box" style="margin-top:10px;">
+          外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 MUSE 结合今日体重实时点评点餐。
+        </div>
       </section>
 
-      <section class="panel chamfer section-card ledger-struct">
+      <section class="panel chamfer section-card diet-backup">
         <div class="sec-head">
-          <h2 class="sec-h">支出结构</h2>
-          <span class="sec-meta">分类占比</span>
-        </div>
-        <div id="ledgerCatWrap" class="attr-list"></div>
-      </section>
-
-      <section class="panel chamfer section-card ledger-details">
-        <div class="sec-head">
-          <h2 class="sec-h">收支明细</h2>
-          <span id="ledgerEntryCount" class="sec-meta mono">0 笔</span>
-        </div>
-        <div class="filter-pills" style="margin-bottom:10px;">
-          <button class="chip-btn active" data-ledger-filter="all" type="button">全部</button>
-          <button class="chip-btn" data-ledger-filter="expense" type="button">支出</button>
-          <button class="chip-btn" data-ledger-filter="income" type="button">收入</button>
-        </div>
-        <div id="ledgerList" class="group-list"></div>
-      </section>
-
-      <section class="panel chamfer section-card ledger-backup">
-        <div class="sec-head">
-          <h2 class="sec-h">数据备份</h2>
-          <span class="sec-meta">离线存储</span>
+          <h2 class="sec-h">数据与同步</h2>
+          <span class="sec-meta">离线安全存储</span>
         </div>
         <div class="chip-row" style="flex-wrap: wrap;">
+          <button id="btnOpenSyncFromBackup" class="btn-secondary" type="button">☁️ 云同步设置</button>
           <button id="btnExportData" class="btn-secondary" type="button">导出 JSON</button>
           <button id="btnImportData" class="btn-secondary" type="button">导入备份</button>
           <button id="btnResetData" class="btn-secondary" type="button" style="color: var(--orange);">重置存档</button>
@@ -1939,7 +2146,7 @@
       <form id="addTaskForm">
         <div class="field-group">
           <label class="field-label" for="tTitleInput">待办内容</label>
-          <input id="tTitleInput" class="input" type="text" placeholder="例如：有氧慢跑 30 分钟 / 核对账单" required />
+          <input id="tTitleInput" class="input" type="text" placeholder="例如：有氧慢跑 30 分钟 / 控油午餐打卡" required />
         </div>
         <div class="field-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <div>
@@ -1954,7 +2161,7 @@
             <select id="tCatInput" class="select">
               <option value="todo">日常</option>
               <option value="health">减脂</option>
-              <option value="finance">财务</option>
+              <option value="diet">饮食</option>
             </select>
           </div>
         </div>
@@ -1992,6 +2199,96 @@
       </form>
     </div>
   </div>
+
+  <!-- Free Cloud Sync Modal (Private GitHub Gist) -->
+  <div id="syncModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="sec-head" style="margin-bottom:10px; align-items:center;">
+        <h3 style="margin:0; font-size:16px; font-weight:700;">免费云端实时同步</h3>
+        <button id="btnCloseSyncModal" class="btn-icon-sm" type="button" aria-label="关闭同步设置">×</button>
+      </div>
+      <div class="modal-note">
+        完全免费、无需自建服务器：数据将存储在你个人名下的 <strong>私有 Secret Gist</strong> 中。Token 仅保存在当前设备浏览器，绝不会写入公开代码库。
+        <div style="margin-top:6px;">
+          <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=MUSE-Terminal-Sync" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">去 GitHub 一键生成 gist Token ↗</a>
+        </div>
+      </div>
+      <form id="syncForm">
+        <div class="field-group">
+          <label class="field-label" for="syncTokenInput">GitHub Token（仅需勾选 gist 权限）</label>
+          <input id="syncTokenInput" class="input mono" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="syncGistIdInput">Gist ID（可选）</label>
+          <input id="syncGistIdInput" class="input mono" type="text" autocomplete="off" placeholder="留空将自动查找或新建私有同步 Gist" />
+        </div>
+        <label class="sync-check-row">
+          <input id="syncAutoPollInput" type="checkbox" checked />
+          <span>前台自动近实时同步（每 20 秒静默检查云端变更）</span>
+        </label>
+        <div id="syncModalStatus" class="mono modal-status">状态：未开启（仅本地离线存储）</div>
+        <div class="chip-row" style="flex-wrap:wrap; margin-top:12px;">
+          <button id="btnSyncConnect" class="btn-primary" type="submit">连接并同步</button>
+          <button id="btnSyncPull" class="btn-secondary" type="button">拉取云端</button>
+          <button id="btnSyncPush" class="btn-secondary" type="button">推送覆盖</button>
+          <button id="btnSyncDisconnect" class="btn-secondary" type="button" style="color:var(--orange);">断开</button>
+        </div>
+      </form>
+      <div class="modal-divider"></div>
+      <div class="field-label">跨端快速迁移口令（手机/电脑免重敲）</div>
+      <div class="chip-row" style="flex-wrap:wrap;">
+        <button id="btnCopyConfigCode" class="btn-secondary" type="button">复制配置码给手机</button>
+        <button id="btnPasteConfigCode" class="btn-secondary" type="button">粘贴配置码导入</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:6px;">包含本机同步与 AI 配置，请仅在自己设备间私密传输。</div>
+    </div>
+  </div>
+
+  <!-- BYOK AI Settings Modal -->
+  <div id="aiModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="sec-head" style="margin-bottom:10px; align-items:center;">
+        <h3 style="margin:0; font-size:16px; font-weight:700;">AI 饮食引擎配置</h3>
+        <button id="btnCloseAiModal" class="btn-icon-sm" type="button" aria-label="关闭 AI 配置">×</button>
+      </div>
+      <div class="modal-note">
+        API Key 仅保存在当前设备本地 <span class="mono">localStorage</span>，不会写入公开仓库，也不会随普通 JSON 备份导出。支持 DeepSeek、Google Gemini、OpenAI 及各类兼容中转接口。
+      </div>
+      <form id="aiForm">
+        <div class="field-group">
+          <label class="field-label" for="aiProviderSelect">服务商预设</label>
+          <select id="aiProviderSelect" class="select">
+            <option value="deepseek">DeepSeek (推荐性价比)</option>
+            <option value="gemini">Google Gemini (直连原生接口)</option>
+            <option value="openai">OpenAI / GPT</option>
+            <option value="siliconflow">硅基流动 SiliconFlow</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="custom">自定义 OpenAI 兼容中转</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="aiBaseUrlInput">API Base URL</label>
+          <input id="aiBaseUrlInput" class="input mono" type="url" placeholder="https://api.deepseek.com/v1" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="aiModelInput">模型名称</label>
+          <input id="aiModelInput" class="input mono" type="text" placeholder="deepseek-chat" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="aiApiKeyInput">API Key</label>
+          <input id="aiApiKeyInput" class="input mono" type="password" autocomplete="off" placeholder="sk-... 或 AIza..." />
+        </div>
+        <div id="aiModalStatus" class="mono modal-status">状态：未配置（当前使用本地科学食谱库）</div>
+        <div class="chip-row" style="flex-wrap:wrap; justify-content:space-between; margin-top:12px;">
+          <div class="chip-row">
+            <button id="btnTestAi" class="btn-secondary" type="button">测试连接</button>
+            <button id="btnClearAi" class="btn-secondary" type="button" style="color:var(--orange);">清除 Key</button>
+          </div>
+          <button id="btnSaveAi" class="btn-primary" type="submit">保存配置</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <script>
     (() => {
       // Register Offline Service Worker if hosted via HTTP(S)
@@ -2013,11 +2310,21 @@
       }
 
       const STORAGE_KEY = 'life_os_rpg_v1';
+      const SECRETS_KEY = 'muse_secrets_v1';
 
       const TASK_CATS = {
         todo: { key: 'todo', name: '日常', color: 'var(--accent)', bg: 'var(--accent-soft)' },
         health: { key: 'health', name: '减脂', color: 'var(--orange)', bg: 'rgba(255, 98, 66, 0.13)' },
-        finance: { key: 'finance', name: '财务', color: 'var(--signal)', bg: 'var(--signal-soft)' },
+        diet: { key: 'diet', name: '饮食', color: 'var(--signal)', bg: 'var(--signal-soft)' },
+      };
+
+      const AI_PRESETS = {
+        deepseek: { provider: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+        gemini: { provider: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-flash' },
+        openai: { provider: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+        siliconflow: { provider: 'siliconflow', baseUrl: 'https://api.siliconflow.cn/v1', model: 'deepseek-ai/DeepSeek-V3' },
+        openrouter: { provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-chat' },
+        custom: { provider: 'custom', baseUrl: '', model: '' },
       };
 
       function todayStr() {
@@ -2032,33 +2339,104 @@
         return !!v && typeof v === 'object' && !Array.isArray(v);
       }
 
+      function createDefaultSecrets() {
+        return {
+          sync: { enabled: false, token: '', gistId: '', autoPoll: true },
+          ai: {
+            provider: 'deepseek',
+            baseUrl: AI_PRESETS.deepseek.baseUrl,
+            model: AI_PRESETS.deepseek.model,
+            apiKey: '',
+          },
+        };
+      }
+
+      function normalizeSecrets(parsed) {
+        const def = createDefaultSecrets();
+        const src = isPlainObj(parsed) ? parsed : {};
+        const sSync = isPlainObj(src.sync) ? src.sync : {};
+        const sAi = isPlainObj(src.ai) ? src.ai : {};
+        const provider = AI_PRESETS[sAi.provider] ? sAi.provider : 'deepseek';
+        const preset = AI_PRESETS[provider];
+        return {
+          sync: {
+            enabled: !!sSync.enabled && !!String(sSync.token || '').trim(),
+            token: String(sSync.token || '').trim(),
+            gistId: String(sSync.gistId || '').trim(),
+            autoPoll: sSync.autoPoll !== false,
+          },
+          ai: {
+            provider,
+            baseUrl: String(sAi.baseUrl || preset.baseUrl).trim(),
+            model: String(sAi.model || preset.model).trim(),
+            apiKey: String(sAi.apiKey || '').trim(),
+          },
+        };
+      }
+
+      function loadSecrets() {
+        try {
+          const raw = localStorage.getItem(SECRETS_KEY);
+          if (!raw) return createDefaultSecrets();
+          return normalizeSecrets(JSON.parse(raw));
+        } catch {
+          return createDefaultSecrets();
+        }
+      }
+
+      function saveSecrets() {
+        try {
+          localStorage.setItem(SECRETS_KEY, JSON.stringify(secrets));
+        } catch {}
+      }
+
       function createDefaultState() {
         const today = todayStr();
         return {
+          updatedAt: Date.now(),
           operatorName: 'MUSE // 个人助理',
           theme: 'dark',
           sfx: false,
           streak: 1,
           lastActiveDate: today,
           totalCompletedEver: 0,
-          monthlyBudget: 3000,
           health: {
             heightCm: 175,
             startWeightKg: 68.0,
             targetWeightKg: 62.0,
             weightLogs: { [today]: 66.5 },
           },
+          diet: {
+            scene: 'all',
+            customKcal: null,
+            preference: '',
+            water: { date: today, cups: 0 },
+            plans: {},
+            aiAdvice: { date: '', question: '', answer: '' },
+          },
           quests: [
             { id: 'q1', title: '早睡恢复 · 23:30 前放下手机', type: 'daily', cat: 'health', done: false },
             { id: 'q2', title: '燃脂训练 · 有氧或拉伸 30 分钟', type: 'daily', cat: 'health', done: false },
-            { id: 'q3', title: '每日对账 · 记录今日收支明细', type: 'daily', cat: 'finance', done: false },
+            { id: 'q3', title: '控油控碳 · 按今日减脂食谱打卡', type: 'daily', cat: 'diet', done: false },
             { id: 'q4', title: '日程清零 · 处理今日重点待办', type: 'daily', cat: 'todo', done: false },
             { id: 'q5', title: '完成 iPhone 主屏幕离线安装验收', type: 'once', cat: 'todo', done: false },
           ],
-          ledger: [
-            { id: 'l1', kind: 'expense', amount: 24, category: '餐饮', note: '午间轻食', date: today, createdAt: Date.now() - 3600000 },
-            { id: 'l2', kind: 'expense', amount: 6, category: '交通', note: '地铁通勤', date: today, createdAt: Date.now() - 1800000 },
-          ],
+        };
+      }
+
+      function normalizeMealEntry(raw) {
+        if (!isPlainObj(raw)) return null;
+        return {
+          title: String(raw.title || '减脂餐推荐').slice(0, 60),
+          scene: ['外卖', '食堂', '便利店'].includes(raw.scene) ? raw.scene : '外卖',
+          orderGuide: String(raw.orderGuide || '').slice(0, 160),
+          avoid: String(raw.avoid || '').slice(0, 140),
+          kcal: Math.max(0, Math.min(2500, Math.round(Number(raw.kcal) || 0))),
+          protein: Math.max(0, Math.min(200, Math.round(Number(raw.protein) || 0))),
+          carbs: Math.max(0, Math.min(300, Math.round(Number(raw.carbs) || 0))),
+          fat: Math.max(0, Math.min(150, Math.round(Number(raw.fat) || 0))),
+          eaten: !!raw.eaten,
+          ai: !!raw.ai,
         };
       }
 
@@ -2066,6 +2444,8 @@
         const def = createDefaultState();
         const src = isPlainObj(parsed) ? parsed : {};
         const merged = { ...def, ...src };
+
+        merged.updatedAt = Number(src.updatedAt) > 0 ? Number(src.updatedAt) : 0;
 
         if (!src.operatorName || src.operatorName === 'OPERATOR // 01') {
           merged.operatorName = 'MUSE // 个人助理';
@@ -2075,12 +2455,6 @@
 
         merged.theme = src.theme === 'light' ? 'light' : 'dark';
         merged.sfx = !!src.sfx;
-
-        const srcBudget = Number(src.monthlyBudget);
-        const legacyBudget = isPlainObj(src.metrics) ? Number(src.metrics.monthlyBudget) : NaN;
-        merged.monthlyBudget = srcBudget >= 100
-          ? srcBudget
-          : (legacyBudget >= 100 ? legacyBudget : def.monthlyBudget);
 
         if (isPlainObj(src.health)) {
           const ph = src.health;
@@ -2111,6 +2485,54 @@
           };
         }
 
+        if (isPlainObj(src.diet)) {
+          const pd = src.diet;
+          const validScene = ['all', '外卖', '食堂', '便利店'].includes(pd.scene) ? pd.scene : 'all';
+          const rawCustom = Number(pd.customKcal);
+          const customKcal = (Number.isFinite(rawCustom) && rawCustom >= 1000 && rawCustom <= 3500)
+            ? Math.round(rawCustom)
+            : null;
+          const pw = isPlainObj(pd.water) ? pd.water : {};
+          const pAdv = isPlainObj(pd.aiAdvice) ? pd.aiAdvice : {};
+          const cleanPlans = {};
+          if (isPlainObj(pd.plans)) {
+            const keys = Object.keys(pd.plans)
+              .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && isPlainObj(pd.plans[k]) && isPlainObj(pd.plans[k].meals))
+              .sort()
+              .slice(-14);
+            keys.forEach((k) => {
+              const p = pd.plans[k];
+              const mOut = {};
+              ['breakfast', 'lunch', 'dinner', 'snack'].forEach((slot) => {
+                const nm = normalizeMealEntry(p.meals[slot]);
+                if (nm) mOut[slot] = nm;
+              });
+              cleanPlans[k] = {
+                source: p.source === 'ai' ? 'ai' : 'local',
+                note: typeof p.note === 'string' ? p.note.slice(0, 140) : '',
+                meals: mOut,
+              };
+            });
+          }
+          merged.diet = {
+            scene: validScene,
+            customKcal,
+            preference: typeof pd.preference === 'string' ? pd.preference.slice(0, 120) : '',
+            water: {
+              date: typeof pw.date === 'string' ? pw.date : todayStr(),
+              cups: Math.max(0, Math.min(20, Math.round(Number(pw.cups) || 0))),
+            },
+            plans: cleanPlans,
+            aiAdvice: {
+              date: typeof pAdv.date === 'string' ? pAdv.date : '',
+              question: typeof pAdv.question === 'string' ? pAdv.question.slice(0, 160) : '',
+              answer: typeof pAdv.answer === 'string' ? pAdv.answer.slice(0, 1500) : '',
+            },
+          };
+        } else {
+          merged.diet = def.diet;
+        }
+
         if (!Array.isArray(src.quests)) {
           merged.quests = def.quests;
         } else {
@@ -2118,20 +2540,24 @@
             if (!isPlainObj(q)) return null;
             const nextType = q.type === 'main' ? 'once' : (q.type === 'daily' || q.type === 'once' ? q.type : 'once');
             let nextCat = 'todo';
-            if (q.cat && TASK_CATS[q.cat]) {
+            if (q.cat === 'diet') {
+              nextCat = 'diet';
+            } else if (q.cat === 'finance') {
+              nextCat = 'todo';
+            } else if (q.cat && TASK_CATS[q.cat]) {
               nextCat = q.cat;
             } else if (q.attr === 'FIT' || q.attr === 'SLP' || q.attr === 'STR' || q.attr === 'VIT') {
               nextCat = 'health';
             } else if (q.attr === 'FIN' || q.attr === 'FOC') {
-              nextCat = 'finance';
+              nextCat = 'todo';
             }
             const { attr, xp, cr, ...rest } = q;
             return { ...rest, type: nextType, cat: nextCat };
           }).filter(Boolean);
         }
 
-        merged.ledger = Array.isArray(src.ledger) ? src.ledger : (src.ledger === undefined ? def.ledger : []);
-
+        delete merged.ledger;
+        delete merged.monthlyBudget;
         delete merged.metrics;
         delete merged.totalXp;
         delete merged.attrs;
@@ -2150,6 +2576,7 @@
         }
       }
 
+      let secrets = loadSecrets();
       let state = loadState();
       let currentTab = 'tasks';
       let currentFilter = 'all';
@@ -2170,14 +2597,20 @@
             if (q.type === 'daily') q.done = false;
           });
           state.lastActiveDate = today;
-          saveState();
+          saveState({ skipPush: true });
         }
       }
 
-      function saveState() {
+      function saveState(opts = {}) {
+        if (!opts.fromRemote && !opts.skipPush) {
+          state.updatedAt = Date.now();
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {}
+        if (!opts.fromRemote && !opts.skipPush && secrets.sync && secrets.sync.enabled && secrets.sync.token) {
+          scheduleGistPush();
+        }
       }
 
       // =======================================================================
@@ -2356,24 +2789,6 @@
         };
       }
 
-      function calcMonthFinance(monthKey) {
-        const m = monthKey || todayStr().slice(0, 7);
-        const entries = Array.isArray(state.ledger) ? state.ledger : [];
-        let monthExpense = 0;
-        let monthIncome = 0;
-        entries.forEach((item) => {
-          if ((item.date || '').startsWith(m)) {
-            const amt = Number(item.amount) || 0;
-            if (item.kind === 'income') monthIncome += amt;
-            else monthExpense += amt;
-          }
-        });
-        const budget = Math.max(100, Number(state.monthlyBudget) || 3000);
-        const remain = budget - monthExpense;
-        const usedPct = Math.round((monthExpense / budget) * 100);
-        return { monthExpense, monthIncome, budget, remain, usedPct };
-      }
-
       // =======================================================================
       // MUSE Assistant HUD & Briefing
       // =======================================================================
@@ -2399,15 +2814,14 @@
         const fatFill = document.getElementById('hudFatBarFill');
         if (fatFill) fatFill.style.width = `${fat.pct}%`;
 
-        const fin = calcMonthFinance(todayStr().slice(0, 7));
-        document.getElementById('hudSpendText').textContent = `¥${formatMoney(fin.monthExpense)}`;
-        const budFill = document.getElementById('hudBudgetBarFill');
-        if (budFill) {
-          const used = Math.min(100, Math.max(0, fin.usedPct));
-          budFill.style.width = `${used}%`;
-          budFill.style.background = fin.usedPct >= 100
+        const dietSum = getDietSummaryForToday();
+        document.getElementById('hudDietText').textContent = `${dietSum.eatenMainCount}/${dietSum.mainTotal} 餐`;
+        const dietFill = document.getElementById('hudDietBarFill');
+        if (dietFill) {
+          dietFill.style.width = `${dietSum.kcalPct}%`;
+          dietFill.style.background = dietSum.eatenKcal > dietSum.targetKcal
             ? 'var(--orange)'
-            : (fin.usedPct >= 80 ? 'var(--amber)' : 'var(--accent)');
+            : 'var(--amber)';
         }
 
         const todoMsg = totalCount === 0
@@ -2418,11 +2832,9 @@
           : (fat.leftKg <= 0
               ? `已达减脂目标 (${fat.curWeight.toFixed(1)}kg)`
               : `减脂进度 ${fat.pct}%`);
-        const finMsg = fin.remain >= 0
-          ? `预算余 ¥${Math.round(fin.remain)}`
-          : `超预算 ¥${Math.round(Math.abs(fin.remain))}`;
+        const dietMsg = `今日饮食 ${dietSum.eatenKcal}/${dietSum.targetKcal}kcal`;
         document.getElementById('museBriefing').textContent =
-          `${todoMsg} · ${healthMsg} · ${finMsg}`;
+          `${todoMsg} · ${healthMsg} · ${dietMsg}`;
       }
 
       // =======================================================================
@@ -2722,6 +3134,7 @@
               saveState();
               renderHUD();
               renderHealth();
+              renderDiet();
             });
             logWrap.appendChild(row);
           });
@@ -2767,6 +3180,7 @@
         saveState();
         renderHUD();
         renderHealth();
+        renderDiet();
         spawnToast(`已记体重 ${weight.toFixed(1)}kg`, e.target);
       });
 
@@ -2809,286 +3223,1270 @@
         saveState();
         renderHUD();
         renderHealth();
+        renderDiet();
         spawnToast('减脂目标已更新');
       });
 
       // =======================================================================
-      // Tab 3: Assets & Ledger (资产与记账)
+      // Tab 3: Daily Diet Planner (每日减脂食谱 · 外卖与食堂专属)
       // =======================================================================
-      const EXPENSE_CATS = [
-        { key: '餐饮', color: '#FF6242' },
-        { key: '交通', color: '#24B8F0' },
-        { key: '日用', color: '#78B800' },
-        { key: '娱乐', color: '#E09412' },
-        { key: '学习', color: '#16BA88' },
-        { key: '医疗', color: '#F05D7E' },
-        { key: '其他', color: '#7B8BA1' },
+      const MEAL_SLOTS = [
+        { key: 'breakfast', label: '早餐' },
+        { key: 'lunch', label: '午餐' },
+        { key: 'dinner', label: '晚餐' },
+        { key: 'snack', label: '加餐' },
       ];
 
-      const INCOME_CATS = [
-        { key: '工资', color: '#16BA88' },
-        { key: '兼职', color: '#24B8F0' },
-        { key: '理财', color: '#78B800' },
-        { key: '报销', color: '#E09412' },
-        { key: '其他', color: '#7B8BA1' },
-      ];
+      const DIET_POOL = {
+        breakfast: [
+          {
+            title: '玉米 + 双蛋 + 无糖豆浆',
+            scene: '便利店',
+            orderGuide: '甜玉米 1 根 + 茶叶蛋 2 个（留 1 个蛋黄）+ 冰博克/无糖黑豆浆 300ml',
+            avoid: '避开手抓饼、烤肠、含糖调味豆乳与炼乳面包，省油约 260 kcal。',
+            kcal: 370, protein: 22, carbs: 46, fat: 9,
+          },
+          {
+            title: '全麦火鸡鸡蛋三明治 + 黑美式',
+            scene: '外卖',
+            orderGuide: '轻食/便利店全麦火鸡或鸡胸三明治（要求少蛋黄酱）+ 冰美式',
+            avoid: '避开厚蛋烧加千岛酱、炸猪排三明治与拿铁加糖浆。',
+            kcal: 390, protein: 26, carbs: 44, fat: 11,
+          },
+          {
+            title: '食堂杂粮馒头 + 水煮蛋 + 无糖豆浆',
+            scene: '食堂',
+            orderGuide: '玉米/全麦馒头 1 个 + 水煮蛋 2 个 + 现磨原味豆浆（不加糖）',
+            avoid: '避开油条、麻球、葱油拌面以及大肉包汤汁浸透的底皮。',
+            kcal: 380, protein: 23, carbs: 48, fat: 9,
+          },
+          {
+            title: '帕尼尼 / 板烧麦满分 + 美式 + 卤蛋',
+            scene: '外卖',
+            orderGuide: '快餐早餐选烤鸡排全麦堡/帕尼尼（备注不加蛋黄酱）+ 黑咖啡 + 1 颗卤蛋',
+            avoid: '避开脆薯饼、油炸鸡排麦满分以及焦糖风味热饮。',
+            kcal: 410, protein: 24, carbs: 42, fat: 14,
+          },
+          {
+            title: '鲜肉蒸饺 5 只 + 紫菜蛋花汤 + 凉拌菜',
+            scene: '食堂',
+            orderGuide: '蒸饺 5~6 只配无油紫菜汤 + 1 小碟凉拌海带丝/黄瓜',
+            avoid: '避开煎饺/锅贴、辣椒油蘸碟过量以及油腻大骨汤底。',
+            kcal: 395, protein: 20, carbs: 45, fat: 13,
+          },
+          {
+            title: '即食鸡胸肉丸 + 半个全麦欧包 + 低脂奶',
+            scene: '便利店',
+            orderGuide: '黑椒即食鸡胸/鸡肉棒 1 份 + 无糖全麦欧包半个 + 脱脂/低脂纯牛奶 250ml',
+            avoid: '避开表面铺满芝士、卡仕达酱或奶油夹心的软欧包。',
+            kcal: 365, protein: 27, carbs: 38, fat: 10,
+          },
+        ],
+        lunch: [
+          {
+            title: '沙县营养套餐：去皮卤鸡腿饭 + 青菜',
+            scene: '外卖',
+            orderGuide: '单点卤鸡腿（动手去皮）+ 备注米饭减半 + 加一份白灼/清炒青菜',
+            avoid: '忌浇鸭腿卤汁或肉燥汁拌饭，拌酱一勺热量堪比多吃半碗饭。',
+            kcal: 540, protein: 36, carbs: 58, fat: 15,
+          },
+          {
+            title: '自选减脂麻辣烫（清汤/番茄底）',
+            scene: '外卖',
+            orderGuide: '汤底选清汤/微辣/番茄 + 鸡胸/牛肉/巴沙鱼 + 绿叶菜占一半 + 玉米/魔芋/腐竹',
+            avoid: '忌选麻酱/骨汤浓底、油炸响铃卷、火腿肠和吸油炸面饼，不喝汤。',
+            kcal: 510, protein: 38, carbs: 46, fat: 16,
+          },
+          {
+            title: '食堂一荤两素 + 清水涮油',
+            scene: '食堂',
+            orderGuide: '清蒸鱼/去皮白切鸡/瘦牛肉 1 份 + 2 份少油蔬菜 + 约 1 拳头米饭',
+            avoid: '避开糖醋/干锅/红烧大油肉；菜表层油多可用免费清汤或开水涮一下。',
+            kcal: 520, protein: 35, carbs: 56, fat: 14,
+          },
+          {
+            title: '黑椒鸡胸杂粮波奇饭（油醋汁分装）',
+            scene: '外卖',
+            orderGuide: '轻食店点黑椒鸡胸/烟熏牛肉糙米饭 + 备注「油醋汁单独分装」，只蘸一半',
+            avoid: '避开蛋黄酱、培根碎、脆炸洋葱和大量牛油果坚果叠加。',
+            kcal: 490, protein: 37, carbs: 50, fat: 13,
+          },
+          {
+            title: '麦当劳减脂经典：去酱板烧鸡腿堡 + 零度',
+            scene: '外卖',
+            orderGuide: '原味板烧鸡腿堡（点单备注「去美乃滋酱」）+ 零度可乐/黑美式',
+            avoid: '避开麦辣鸡腿堡（油炸脆皮）、炸薯条以及鸡块配甜酸酱。',
+            kcal: 460, protein: 29, carbs: 41, fat: 18,
+          },
+          {
+            title: '潮汕/现煮牛肉汤粉（肉双份、粉减半）',
+            scene: '食堂',
+            orderGuide: '现烫鲜牛肉加肉一份 + 粿条/米粉备注少半份 + 自己多加生菜/豆芽',
+            avoid: '避开油炸蒜酥过多、高钠沙茶浓汤全喝光，多吃肉菜少嗦粉。',
+            kcal: 505, protein: 34, carbs: 54, fat: 14,
+          },
+        ],
+        dinner: [
+          {
+            title: '广式白切鸡/豉油鸡双拼少饭（去皮）',
+            scene: '外卖',
+            orderGuide: '去皮白切鸡或瘦叉烧 + 1 份白灼菜心 + 米饭吃 1/3~半份即可',
+            avoid: '避开烧鸭、肥腩、脆皮烧肉以及浇满甜酱油的油浸菜。',
+            kcal: 450, protein: 36, carbs: 42, fat: 13,
+          },
+          {
+            title: '食堂清淡搭配：肉末蒸蛋 + 时蔬 + 粗粮',
+            scene: '食堂',
+            orderGuide: '蒸水蛋或清蒸豆腐 + 大份蒜蓉生菜/西兰花 + 蒸红薯/玉米半块',
+            avoid: '避开干煸豆角、油焖茄子、地三鲜等超级吸油素菜。',
+            kcal: 420, protein: 24, carbs: 49, fat: 12,
+          },
+          {
+            title: '手撕鸡胸 / 酱牛肉凉拌轻食碗',
+            scene: '外卖',
+            orderGuide: '点高蛋白手撕鸡胸或卤牛腱子拼蔬菜碗 + 少辣鲜酱油/柠檬汁',
+            avoid: '避开芝麻沙拉酱、凯撒酱与红油浸泡的凉拌菜。',
+            kcal: 390, protein: 40, carbs: 26, fat: 11,
+          },
+          {
+            title: '便利店关东煮轻碳搭配',
+            scene: '便利店',
+            orderGuide: '白萝卜 2 块 + 魔芋丝 + 海带结 + 卤蛋 1~2 个 + 甜玉米半根/鸡肉丸',
+            avoid: '避开芝士年糕、油豆腐泡、炸鱼饼，并且少喝过咸高钠原汤。',
+            kcal: 360, protein: 25, carbs: 40, fat: 8,
+          },
+          {
+            title: '韩式/日式牛肉海带豆腐汤 + 少饭',
+            scene: '外卖',
+            orderGuide: '海带豆腐肥牛/牛肉汤（备注少辣少油）+ 吃肉和豆腐，米饭仅吃 1/3',
+            avoid: '避开芝士部队锅、炸猪排饭以及浓汤泡饭全部吃光。',
+            kcal: 440, protein: 33, carbs: 44, fat: 13,
+          },
+          {
+            title: '食堂蒸菜：去脂鸡块/鱼片 + 菌菇青菜',
+            scene: '食堂',
+            orderGuide: '清蒸鸡肉/巴沙鱼 + 菌菇油菜 + 半拳杂粮饭（吃够蛋白质收尾）',
+            avoid: '睡前 3 小时尽量结束晚餐，避开勾芡浓汁与重辣夜宵加餐。',
+            kcal: 435, protein: 31, carbs: 45, fat: 14,
+          },
+        ],
+        snack: [
+          {
+            title: '无糖酸奶 + 原味巴旦木 10 颗',
+            scene: '便利店',
+            orderGuide: '0 蔗糖简醇/纯希腊酸奶 1 小盒 + 每日坚果中约 10 颗原味杏仁',
+            avoid: '避开果粒风味乳酸菌饮料、蜂蜜坚果与脆皮风味酸奶。',
+            kcal: 160, protein: 12, carbs: 12, fat: 6,
+          },
+          {
+            title: '纯茶 / 美式咖啡（去糖去奶盖）',
+            scene: '外卖',
+            orderGuide: '霸王/奈雪/喜茶选纯茶茶底（鸭屎香/白桃乌龙等，0 糖 0 奶盖）或冰美式',
+            avoid: '避开芝士奶盖、波霸珍珠、芋泥麻薯与红糖厚乳茶。',
+            kcal: 15, protein: 0, carbs: 3, fat: 0,
+          },
+          {
+            title: '小番茄 / 苹果 + 无糖气泡水',
+            scene: '便利店',
+            orderGuide: '圣女果 200g 或中号苹果 1 个，搭配青柠无糖气泡水增加饱腹感',
+            avoid: '避开水果切盒配甘梅粉/酸奶捞，以及 100% 高糖浓缩果汁。',
+            kcal: 95, protein: 1, carbs: 22, fat: 0,
+          },
+          {
+            title: '卤鸡蛋白 2 个 + 黄瓜 1 根',
+            scene: '食堂',
+            orderGuide: '晚上饥饿应急吃 2 个鸡蛋白（最多吃 1 个蛋黄）+ 脆黄瓜',
+            avoid: '避开泡面、辣条、炸鸡排和便利店甜味酥皮点心。',
+            kcal: 90, protein: 14, carbs: 3, fat: 2,
+          },
+        ],
+      };
 
-      let ledgerMonth = todayStr().slice(0, 7);
-      let ledgerKind = 'expense';
-      let ledgerCat = EXPENSE_CATS[0].key;
-      let ledgerFilter = 'all';
-
-      function getCatColor(kind, catKey) {
-        const list = kind === 'income' ? INCOME_CATS : EXPENSE_CATS;
-        const found = list.find((c) => c.key === catKey);
-        return found ? found.color : '#7B8BA1';
-      }
-
-      function renderLedgerCats() {
-        const cats = ledgerKind === 'income' ? INCOME_CATS : EXPENSE_CATS;
-        if (!cats.some((c) => c.key === ledgerCat)) {
-          ledgerCat = cats[0].key;
+      function hashDateStr(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
         }
-        const wrap = document.getElementById('ledgerCatGrid');
-        wrap.innerHTML = '';
-        cats.forEach((c) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `chip-btn${c.key === ledgerCat ? ' active' : ''}`;
-          btn.innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:${c.color};"></span> ${c.key}`;
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            ledgerCat = c.key;
-            renderLedgerCats();
-          });
-          wrap.appendChild(btn);
-        });
+        return h >>> 0;
       }
 
-      function renderLedger() {
-        const entries = Array.isArray(state.ledger) ? state.ledger : [];
+      function pickPoolMeal(slot, scene, excludeTitle, offset) {
+        const all = DIET_POOL[slot] || DIET_POOL.lunch;
+        let pool = scene && scene !== 'all' ? all.filter((m) => m.scene === scene) : all.slice();
+        if (pool.length === 0) pool = all.slice();
+        let candidates = excludeTitle ? pool.filter((m) => m.title !== excludeTitle) : pool;
+        if (candidates.length === 0) {
+          candidates = all.filter((m) => m.title !== excludeTitle);
+          if (candidates.length === 0) candidates = all;
+        }
+        const idx = Math.abs(offset) % candidates.length;
+        return { ...candidates[idx], eaten: false, ai: false };
+      }
+
+      function calcDietTargets() {
+        const fat = calcFatLossStats();
+        const weightKg = fat.curWeight !== null ? fat.curWeight : (fat.startWeight || 66.5);
+        const heightCm = fat.heightCm || 175;
+        const bmr = 10 * weightKg + 6.25 * heightCm - 130;
+        const tdee = bmr * 1.45;
+        const autoRaw = (fat.leftKg !== null && fat.leftKg <= 0) ? tdee : (tdee - 450);
+        const autoKcal = Math.max(1250, Math.min(2600, Math.round(autoRaw / 50) * 50));
+        const customKcal = state.diet && Number(state.diet.customKcal) >= 1000 ? Math.round(Number(state.diet.customKcal)) : null;
+        const targetKcal = customKcal || autoKcal;
+        const proteinG = Math.round(weightKg * 1.6);
+        const fatG = Math.round((targetKcal * 0.25) / 9);
+        const carbG = Math.max(80, Math.round((targetKcal - proteinG * 4 - fatG * 9) / 4));
+        return { targetKcal, autoKcal, isCustom: !!customKcal, proteinG, carbG, fatG, weightKg, heightCm, fat };
+      }
+
+      function buildLocalDayPlan(dateKey, scene, seedBump = 0) {
+        const baseHash = hashDateStr(`${dateKey}:${scene || 'all'}`) + seedBump;
+        return {
+          source: 'local',
+          note: '',
+          meals: {
+            breakfast: pickPoolMeal('breakfast', scene, '', baseHash + 1),
+            lunch: pickPoolMeal('lunch', scene, '', baseHash + 2),
+            dinner: pickPoolMeal('dinner', scene, '', baseHash + 3),
+            snack: pickPoolMeal('snack', scene, '', baseHash + 4),
+          },
+        };
+      }
+
+      function getTodayDietPlan(createSilent = true) {
         const today = todayStr();
-        const monthEntries = entries.filter((item) => (item.date || '').startsWith(ledgerMonth));
+        if (!isPlainObj(state.diet)) state.diet = createDefaultState().diet;
+        if (!isPlainObj(state.diet.plans)) state.diet.plans = {};
+        if (!isPlainObj(state.diet.plans[today]) || !isPlainObj(state.diet.plans[today].meals)) {
+          state.diet.plans[today] = buildLocalDayPlan(today, state.diet.scene || 'all', 0);
+          if (createSilent) {
+            saveState({ skipPush: true });
+          }
+        }
+        const plan = state.diet.plans[today];
+        MEAL_SLOTS.forEach((slot, idx) => {
+          if (!isPlainObj(plan.meals[slot.key])) {
+            plan.meals[slot.key] = pickPoolMeal(slot.key, state.diet.scene || 'all', '', hashDateStr(today) + idx);
+          }
+        });
+        return plan;
+      }
 
-        let monthExpense = 0;
-        let monthIncome = 0;
-        let todayExpense = 0;
-        const catTotals = {};
+      function getDietSummaryForToday() {
+        const today = todayStr();
+        const plan = getTodayDietPlan(true);
+        const targets = calcDietTargets();
+        let eatenKcal = 0;
+        let eatenMainCount = 0;
+        ['breakfast', 'lunch', 'dinner', 'snack'].forEach((slotKey) => {
+          const meal = plan.meals[slotKey];
+          if (meal && meal.eaten) {
+            eatenKcal += Number(meal.kcal) || 0;
+            if (slotKey !== 'snack') eatenMainCount += 1;
+          }
+        });
+        const kcalPct = targets.targetKcal > 0
+          ? Math.min(100, Math.round((eatenKcal / targets.targetKcal) * 100))
+          : 0;
+        const waterCups = (state.diet.water && state.diet.water.date === today)
+          ? Math.max(0, Number(state.diet.water.cups) || 0)
+          : 0;
+        return {
+          ...targets,
+          eatenKcal: Math.round(eatenKcal),
+          kcalPct,
+          eatenMainCount,
+          mainTotal: 3,
+          waterCups,
+          plan,
+        };
+      }
 
-        monthEntries.forEach((item) => {
-          const amt = Number(item.amount) || 0;
-          if (item.kind === 'income') {
-            monthIncome += amt;
-          } else {
-            monthExpense += amt;
-            catTotals[item.category || '其他'] = (catTotals[item.category || '其他'] || 0) + amt;
+      function renderDiet() {
+        const today = todayStr();
+        const summary = getDietSummaryForToday();
+        const { plan, targetKcal, eatenKcal, kcalPct, proteinG, carbG, fatG, waterCups } = summary;
+
+        document.getElementById('dietDateLabel').textContent =
+          summary.isCustom ? `${today} · 自定义热量` : `${today} · 按体重自动推算`;
+        document.getElementById('dietKcalMeta').textContent =
+          `已摄入 ${eatenKcal} / ${targetKcal} kcal`;
+        document.getElementById('dietKcalPct').textContent = `${kcalPct}%`;
+        requestAnimationFrame(() => {
+          const fill = document.getElementById('dietKcalBarFill');
+          if (fill) {
+            fill.style.width = `${kcalPct}%`;
+            fill.style.background = eatenKcal > targetKcal
+              ? 'var(--orange)'
+              : 'linear-gradient(90deg, var(--accent-strong), var(--emerald))';
           }
         });
 
-        entries.forEach((item) => {
-          if (item.kind !== 'income' && item.date === today) {
-            todayExpense += Number(item.amount) || 0;
-          }
+        document.getElementById('dietProteinTarget').textContent = `${proteinG} g`;
+        document.getElementById('dietCarbTarget').textContent = `${carbG} g`;
+        document.getElementById('dietFatTarget').textContent = `${fatG} g`;
+        document.getElementById('waterText').textContent = `${waterCups}/8 杯`;
+
+        const activeScene = (state.diet && state.diet.scene) || 'all';
+        document.querySelectorAll('[data-diet-scene]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.dietScene === activeScene);
         });
 
-        const monthNet = monthIncome - monthExpense;
-        document.getElementById('ledgerMonthText').textContent = ledgerMonth;
-        document.getElementById('ledgerTodaySpend').textContent = `今日支出 ¥${formatMoney(todayExpense)}`;
-        document.getElementById('ledgerMonthExpense').textContent = `¥${formatMoney(monthExpense)}`;
-        document.getElementById('ledgerMonthIncome').textContent = `¥${formatMoney(monthIncome)}`;
-        const netEl = document.getElementById('ledgerMonthNet');
-        netEl.textContent = `${monthNet >= 0 ? '+' : '-'}¥${formatMoney(Math.abs(monthNet))}`;
-        netEl.style.color = monthNet >= 0 ? 'var(--accent)' : 'var(--orange)';
+        const promptInput = document.getElementById('dietPromptInput');
+        if (document.activeElement !== promptInput) {
+          promptInput.value = (state.diet && state.diet.preference) || '';
+        }
 
-        const budget = Math.max(100, Number(state.monthlyBudget) || 3000);
-        const remain = budget - monthExpense;
-        const viewUsedPct = Math.round((monthExpense / budget) * 100);
-        const isCurrentMonth = ledgerMonth === today.slice(0, 7);
-        if (isCurrentMonth) {
-          const remText = remain >= 0
-            ? `剩余 ¥${formatMoney(remain)}`
-            : `超支 ¥${formatMoney(Math.abs(remain))}`;
-          document.getElementById('ledgerBudgetInfo').textContent =
-            `本月预算 ¥${Math.round(budget)} · ${remText} (已用 ${viewUsedPct}%)`;
+        const sourceEl = document.getElementById('dietPlanSource');
+        sourceEl.textContent = plan.source === 'ai' ? 'AI 实时定制' : '本地减脂库';
+        sourceEl.style.color = plan.source === 'ai' ? 'var(--accent)' : 'var(--muted)';
+
+        const bannerEl = document.getElementById('dietAiBanner');
+        if (plan.note) {
+          bannerEl.textContent = `✦ MUSE 营养提示：${plan.note}`;
+          bannerEl.classList.remove('hidden');
         } else {
-          document.getElementById('ledgerBudgetInfo').textContent =
-            `${ledgerMonth} 支出占预算 ${viewUsedPct}% · 月预算 ¥${Math.round(budget)}`;
-        }
-        const bFill = document.getElementById('budgetBarFill');
-        if (bFill) {
-          bFill.style.width = `${Math.min(100, Math.max(0, viewUsedPct))}%`;
-          bFill.style.background = viewUsedPct >= 100
-            ? 'var(--orange)'
-            : (viewUsedPct >= 80 ? 'var(--amber)' : 'linear-gradient(90deg, var(--accent-strong), var(--accent))');
+          bannerEl.textContent = '';
+          bannerEl.classList.add('hidden');
         }
 
-        // Category breakdown bars
-        const catWrap = document.getElementById('ledgerCatWrap');
-        const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-        if (sortedCats.length === 0) {
-          catWrap.innerHTML = `<div style="color:var(--muted); font-size:12px; padding:6px 0;">本月暂无支出分类统计</div>`;
-        } else {
-          catWrap.innerHTML = '';
-          sortedCats.forEach(([catName, val]) => {
-            const pct = monthExpense > 0 ? Math.max(4, Math.round((val / monthExpense) * 100)) : 0;
-            const color = getCatColor('expense', catName);
-            const row = document.createElement('div');
-            row.innerHTML = `
-              <div class="attr-row-head mono">
-                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${color};"></span>${escapeHtml(catName)}</span>
-                <span>¥${formatMoney(val)} (${pct}%)</span>
+        const listEl = document.getElementById('mealList');
+        listEl.innerHTML = '';
+        MEAL_SLOTS.forEach((slot) => {
+          const meal = plan.meals[slot.key];
+          if (!meal) return;
+          const card = document.createElement('div');
+          card.className = `meal-card${meal.eaten ? ' eaten' : ''}`;
+          const sceneClass = meal.scene === '外卖' ? 'pill-once' : 'pill-daily';
+          const aiBadge = meal.ai
+            ? `<span class="pill-badge" style="background:var(--signal-soft); color:var(--signal);">✦ AI 定制</span>`
+            : '';
+          const avoidHtml = meal.avoid
+            ? `<div class="meal-avoid">避坑：${escapeHtml(meal.avoid)}</div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="meal-head">
+              <div class="meal-tags">
+                <button class="meal-check" type="button" title="${meal.eaten ? '取消已吃打卡' : '标记已吃'}" aria-label="标记${slot.label}已吃">${meal.eaten ? CHECK_SVG : ''}</button>
+                <span class="pill-badge pill-daily">${slot.label}</span>
+                <span class="pill-badge ${sceneClass}">${escapeHtml(meal.scene || '外卖')}</span>
+                ${aiBadge}
               </div>
-              <div class="attr-bar-track">
-                <div class="attr-bar-fill" style="background:${color}; width: 0%;"></div>
-              </div>
-            `;
-            catWrap.appendChild(row);
-            requestAnimationFrame(() => {
-              row.querySelector('.attr-bar-fill').style.width = `${pct}%`;
-            });
-          });
-        }
-
-        // Filtered transaction list for selected month
-        const filtered = monthEntries
-          .filter((item) => (ledgerFilter === 'all' ? true : item.kind === ledgerFilter))
-          .sort((a, b) => {
-            if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-            return (b.createdAt || 0) - (a.createdAt || 0);
-          });
-
-        document.getElementById('ledgerEntryCount').textContent = `${filtered.length} 笔`;
-        const list = document.getElementById('ledgerList');
-        if (filtered.length === 0) {
-          list.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:18px 0;">
-            ${ledgerMonth} 暂无符合条件的流水记录
-          </div>`;
-          return;
-        }
-
-        list.innerHTML = '';
-        filtered.forEach((item) => {
-          const isIncome = item.kind === 'income';
-          const color = getCatColor(item.kind, item.category);
-          const row = document.createElement('div');
-          row.className = 'list-row';
-          row.innerHTML = `
-            <div style="min-width:0; flex:1;">
-              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-                <span class="pill-badge" style="background:${color}1f; color:${color};"><span style="width:5px;height:5px;border-radius:50%;background:${color};"></span>${escapeHtml(item.category || '其他')}</span>
-                <span style="font-weight:600; font-size:13px; word-break:break-word;">${escapeHtml(item.note || (isIncome ? '收入入账' : '日常支出'))}</span>
-              </div>
-              <div class="mono" style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHtml(item.date || today)}</div>
+              <span class="meal-macros mono">${Math.round(Number(meal.kcal) || 0)} kcal · 蛋白 ${Math.round(Number(meal.protein) || 0)}g</span>
             </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <span class="mono" style="font-weight:700; font-size:14px; color:${isIncome ? 'var(--emerald)' : 'var(--orange)'};">
-                ${isIncome ? '+' : '-'}¥${formatMoney(item.amount)}
-              </span>
-              <button class="q-del" type="button" title="删除记录" aria-label="删除记录">${DEL_SVG}</button>
+            <div class="meal-title">${escapeHtml(meal.title || '减脂餐推荐')}</div>
+            <div class="meal-guide">${escapeHtml(meal.orderGuide || '')}</div>
+            ${avoidHtml}
+            <div class="meal-actions">
+              <button class="chip-btn meal-toggle-btn" type="button">${meal.eaten ? '已打卡 ✓' : '已吃打卡'}</button>
+              <button class="chip-btn meal-swap-btn" type="button">换一餐</button>
+              <button class="chip-btn meal-ai-swap-btn" type="button">✦ AI 换这顿</button>
             </div>
           `;
-          row.querySelector('.q-del').addEventListener('click', () => {
-            playSfx('click');
-            state.ledger = state.ledger.filter((x) => x.id !== item.id);
+
+          const toggleEaten = () => {
+            meal.eaten = !meal.eaten;
+            if (meal.eaten) {
+              playSfx('complete');
+              const nowMainDone = ['breakfast', 'lunch', 'dinner'].filter((k) => plan.meals[k] && plan.meals[k].eaten).length;
+              triggerMuseExpr(nowMainDone >= 3 ? 'star' : 'happy', 1500);
+              spawnToast(`已打卡${slot.label} · ${Math.round(Number(meal.kcal) || 0)}kcal`, card);
+            } else {
+              playSfx('click');
+            }
             saveState();
             renderHUD();
-            renderLedger();
+            renderDiet();
+          };
+
+          card.querySelector('.meal-check').addEventListener('click', toggleEaten);
+          card.querySelector('.meal-toggle-btn').addEventListener('click', toggleEaten);
+
+          card.querySelector('.meal-swap-btn').addEventListener('click', () => {
+            playSfx('click');
+            const scene = (state.diet && state.diet.scene) || 'all';
+            const all = DIET_POOL[slot.key] || DIET_POOL.lunch;
+            const filtered = scene !== 'all' ? all.filter((m) => m.scene === scene) : all;
+            const pool = filtered.length > 0 ? filtered : all;
+            const curIdx = pool.findIndex((m) => m.title === meal.title);
+            const next = pickPoolMeal(slot.key, scene, meal.title, curIdx >= 0 ? curIdx + 1 : Math.floor(Math.random() * pool.length));
+            plan.meals[slot.key] = next;
+            saveState();
+            renderHUD();
+            renderDiet();
+            spawnToast(`已换${slot.label}`, card);
           });
-          list.appendChild(row);
+
+          card.querySelector('.meal-ai-swap-btn').addEventListener('click', async (ev) => {
+            await handleAiSwapMeal(slot, meal, ev.currentTarget);
+          });
+
+          listEl.appendChild(card);
         });
+
+        const adviceEl = document.getElementById('dietAdviceBox');
+        const adv = state.diet && state.diet.aiAdvice;
+        if (adv && adv.answer) {
+          adviceEl.textContent = adv.question
+            ? `Q：${adv.question}\n\nMUSE：${adv.answer}`
+            : adv.answer;
+        } else {
+          adviceEl.textContent = '外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 MUSE 结合今日体重实时点评点餐。';
+        }
       }
 
-      document.getElementById('btnEditBudget').addEventListener('click', () => {
+      document.querySelectorAll('[data-diet-scene]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          if (!isPlainObj(state.diet)) state.diet = createDefaultState().diet;
+          state.diet.scene = btn.dataset.dietScene || 'all';
+          const today = todayStr();
+          const curPlan = state.diet.plans && state.diet.plans[today];
+          if (curPlan && curPlan.source !== 'ai') {
+            const eatenFlags = {};
+            MEAL_SLOTS.forEach((s) => {
+              if (curPlan.meals && curPlan.meals[s.key] && curPlan.meals[s.key].eaten) eatenFlags[s.key] = true;
+            });
+            const nextPlan = buildLocalDayPlan(today, state.diet.scene, Math.floor(Math.random() * 100));
+            MEAL_SLOTS.forEach((s) => {
+              if (eatenFlags[s.key]) nextPlan.meals[s.key].eaten = true;
+            });
+            state.diet.plans[today] = nextPlan;
+          }
+          saveState();
+          renderHUD();
+          renderDiet();
+        });
+      });
+
+      document.getElementById('dietPromptInput').addEventListener('change', (e) => {
+        if (!isPlainObj(state.diet)) state.diet = createDefaultState().diet;
+        state.diet.preference = e.target.value.trim().slice(0, 120);
+        saveState();
+      });
+
+      document.getElementById('btnEditDietKcal').addEventListener('click', () => {
         playSfx('click');
-        const next = prompt('设置本月支出预算 (¥)：', String(Math.round(state.monthlyBudget || 3000)));
+        const targets = calcDietTargets();
+        const curText = targets.isCustom ? String(targets.targetKcal) : '';
+        const next = prompt(`设置每日目标热量 (kcal，范围 1000–3500；留空或填 0 恢复自动推算 ${targets.autoKcal} kcal)：`, curText);
         if (next === null) return;
-        const val = parseFloat(next);
-        if (!Number.isFinite(val) || val < 100) {
-          spawnToast('预算需不少于 ¥100');
-          return;
+        const trimmed = next.trim();
+        if (!trimmed || trimmed === '0') {
+          state.diet.customKcal = null;
+          spawnToast(`已恢复自动推算 ${targets.autoKcal} kcal`, document.getElementById('btnEditDietKcal'));
+        } else {
+          const val = parseInt(trimmed, 10);
+          if (!Number.isFinite(val) || val < 1000 || val > 3500) {
+            spawnToast('热量需在 1000–3500 kcal 之间');
+            return;
+          }
+          state.diet.customKcal = val;
+          spawnToast(`目标热量已设为 ${val} kcal`, document.getElementById('btnEditDietKcal'));
         }
-        state.monthlyBudget = Math.round(val * 100) / 100;
         saveState();
         renderHUD();
-        renderLedger();
-        spawnToast(`月预算已设为 ¥${Math.round(state.monthlyBudget)}`, document.getElementById('btnEditBudget'));
+        renderDiet();
       });
 
-      document.getElementById('btnPrevMonth').addEventListener('click', () => {
+      document.getElementById('btnWaterMinus').addEventListener('click', () => {
         playSfx('click');
-        const [y, m] = ledgerMonth.split('-').map(Number);
-        const d = new Date(y, m - 2, 1);
-        ledgerMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        renderLedger();
+        const today = todayStr();
+        const cur = (state.diet.water && state.diet.water.date === today) ? (Number(state.diet.water.cups) || 0) : 0;
+        state.diet.water = { date: today, cups: Math.max(0, cur - 1) };
+        saveState();
+        renderDiet();
       });
 
-      document.getElementById('btnNextMonth').addEventListener('click', () => {
-        playSfx('click');
-        const [y, m] = ledgerMonth.split('-').map(Number);
-        const d = new Date(y, m, 1);
-        ledgerMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        renderLedger();
-      });
-
-      document.querySelectorAll('[data-ledger-kind]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          ledgerKind = btn.dataset.ledgerKind;
-          document.querySelectorAll('[data-ledger-kind]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderLedgerCats();
-        });
-      });
-
-      document.querySelectorAll('[data-quick-amt]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          document.getElementById('ledgerAmountInput').value = btn.dataset.quickAmt;
-        });
-      });
-
-      document.querySelectorAll('[data-ledger-filter]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          playSfx('click');
-          ledgerFilter = btn.dataset.ledgerFilter;
-          document.querySelectorAll('[data-ledger-filter]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          renderLedger();
-        });
-      });
-
-      document.getElementById('ledgerForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const rawAmt = parseFloat(document.getElementById('ledgerAmountInput').value);
-        if (!Number.isFinite(rawAmt) || rawAmt <= 0) {
-          spawnToast('请输入有效金额');
-          return;
-        }
-        const amount = Math.round(rawAmt * 100) / 100;
-        const note = document.getElementById('ledgerNoteInput').value.trim();
-        const date = document.getElementById('ledgerDateInput').value || todayStr();
-
-        if (!Array.isArray(state.ledger)) state.ledger = [];
-        state.ledger.unshift({
-          id: 'l_' + Date.now(),
-          kind: ledgerKind,
-          amount,
-          category: ledgerCat,
-          note,
-          date,
-          createdAt: Date.now(),
-        });
-
-        ledgerMonth = date.slice(0, 7);
-        document.getElementById('ledgerAmountInput').value = '';
-        document.getElementById('ledgerNoteInput').value = '';
+      document.getElementById('btnWaterPlus').addEventListener('click', () => {
         playSfx('complete');
-        triggerFairyBlink();
-        spawnToast(`已记${ledgerKind === 'income' ? '收入' : '支出'} ¥${formatMoney(amount)}`, document.getElementById('btnAddLedger'));
+        const today = todayStr();
+        const cur = (state.diet.water && state.diet.water.date === today) ? (Number(state.diet.water.cups) || 0) : 0;
+        state.diet.water = { date: today, cups: Math.min(20, cur + 1) };
+        if (state.diet.water.cups === 8) triggerMuseExpr('happy', 1500);
+        saveState();
+        renderDiet();
+        spawnToast(`已喝水 ${state.diet.water.cups}/8 杯`, document.getElementById('btnWaterPlus'));
+      });
+
+      document.getElementById('btnShuffleDiet').addEventListener('click', () => {
+        playSfx('click');
+        const today = todayStr();
+        const scene = (state.diet && state.diet.scene) || 'all';
+        state.diet.plans[today] = buildLocalDayPlan(today, scene, Math.floor(Math.random() * 997) + 1);
         saveState();
         renderHUD();
-        renderLedger();
+        renderDiet();
+        spawnToast('已从减脂库换一套搭配', document.getElementById('btnShuffleDiet'));
       });
+
+      // =======================================================================
+      // BYOK AI Diet Engine (DeepSeek / Gemini / OpenAI Compatible)
+      // =======================================================================
+      function extractJsonObject(text) {
+        const cleaned = String(text || '')
+          .replace(/^```(?:json)?\s*/i, '')
+          .replace(/```\s*$/i, '')
+          .trim();
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start === -1 || end === -1 || end <= start) {
+          throw new Error('AI 未返回有效 JSON 结构');
+        }
+        return JSON.parse(cleaned.slice(start, end + 1));
+      }
+
+      function normalizeAiMeal(raw, fallbackSlot) {
+        const fb = DIET_POOL[fallbackSlot][0];
+        const m = isPlainObj(raw) ? raw : {};
+        const kcal = Math.round(Number(m.kcal));
+        const protein = Math.round(Number(m.protein));
+        const carbs = Math.round(Number(m.carbs));
+        const fat = Math.round(Number(m.fat));
+        return {
+          title: String(m.title || fb.title).trim().slice(0, 48),
+          scene: ['外卖', '食堂', '便利店'].includes(m.scene) ? m.scene : (state.diet.scene !== 'all' ? state.diet.scene : '外卖'),
+          orderGuide: String(m.orderGuide || m.guide || fb.orderGuide).trim().slice(0, 140),
+          avoid: String(m.avoid || '').trim().slice(0, 120),
+          kcal: Number.isFinite(kcal) && kcal >= 10 && kcal <= 1800 ? kcal : fb.kcal,
+          protein: Number.isFinite(protein) && protein >= 0 && protein <= 150 ? protein : fb.protein,
+          carbs: Number.isFinite(carbs) && carbs >= 0 && carbs <= 250 ? carbs : fb.carbs,
+          fat: Number.isFinite(fat) && fat >= 0 && fat <= 100 ? fat : fb.fat,
+          eaten: false,
+          ai: true,
+        };
+      }
+
+      async function callDietAi(systemPrompt, userPrompt) {
+        const ai = secrets.ai || {};
+        const apiKey = String(ai.apiKey || '').trim();
+        if (!apiKey) {
+          throw new Error('NO_API_KEY');
+        }
+        const provider = ai.provider || 'deepseek';
+        const baseUrl = String(ai.baseUrl || (AI_PRESETS[provider] && AI_PRESETS[provider].baseUrl) || '').replace(/\/+$/, '');
+        const model = String(ai.model || (AI_PRESETS[provider] && AI_PRESETS[provider].model) || '').trim();
+        if (!baseUrl || !model) {
+          throw new Error('请先填写完整 API Base URL 与模型名称');
+        }
+
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 45000);
+        try {
+          if (provider === 'gemini') {
+            const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: 0.7 },
+              }),
+              signal: ctrl.signal,
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              const msg = (data.error && data.error.message) || `HTTP ${res.status}`;
+              throw new Error(mapAiHttpError(res.status, msg));
+            }
+            const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+            const out = Array.isArray(parts) ? parts.map((p) => p.text || '').join('') : '';
+            if (!out.trim()) throw new Error('Gemini 返回内容为空');
+            return out.trim();
+          }
+
+          const url = baseUrl.endsWith('/chat/completions') ? baseUrl : `${baseUrl}/chat/completions`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: userPrompt },
+              ],
+              temperature: 0.7,
+            }),
+            signal: ctrl.signal,
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = (data.error && data.error.message) || `HTTP ${res.status}`;
+            throw new Error(mapAiHttpError(res.status, msg));
+          }
+          const out = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!out || !String(out).trim()) throw new Error('模型返回内容为空');
+          return String(out).trim();
+        } catch (err) {
+          if (err && err.name === 'AbortError') throw new Error('AI 请求超时（45秒），请检查网络或稍后重试');
+          if (err && err.message === 'Failed to fetch') throw new Error('网络或跨域 CORS 受限：请检查接口地址是否支持浏览器直连');
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function mapAiHttpError(status, rawMsg) {
+        if (status === 401 || status === 403) return `API Key 无效或无权限 (${status})`;
+        if (status === 402) return 'API 账户余额不足 (402)';
+        if (status === 429) return 'AI 请求频率或配额超限 (429)';
+        return `AI 请求失败 (${status}): ${rawMsg}`;
+      }
+
+      function buildDietContextString() {
+        const sum = getDietSummaryForToday();
+        const scene = (state.diet && state.diet.scene) || 'all';
+        const sceneDesc = scene === 'all' ? '外卖、大学/公司食堂与便利店混合（重点以外卖和食堂为主）' : `优先${scene}场景`;
+        const eatenList = MEAL_SLOTS
+          .map((s) => ({ s, m: sum.plan.meals[s.key] }))
+          .filter((x) => x.m && x.m.eaten)
+          .map((x) => `${x.s.label}:${x.m.title}(${x.m.kcal}kcal)`)
+          .join('；');
+        return [
+          `身高 ${sum.heightCm}cm，当前体重 ${sum.weightKg.toFixed(1)}kg，目标体重 ${sum.fat.targetWeight.toFixed(1)}kg（BMI ${sum.fat.bmi || '--'} ${sum.fat.bmiLabel}）。`,
+          `今日饮食目标：总热量 ${sum.targetKcal} kcal，蛋白质 ${sum.proteinG}g，碳水 ${sum.carbG}g，脂肪 ${sum.fatG}g。`,
+          `用餐场景偏好：${sceneDesc}。`,
+          state.diet.preference ? `用户特别需求/忌口：${state.diet.preference}` : '',
+          eatenList ? `今日已打卡饮食：${eatenList}（共约 ${sum.eatenKcal} kcal）。` : '今日暂未打卡任何餐食。',
+        ].filter(Boolean).join('\n');
+      }
+
+      document.getElementById('btnAiGenDiet').addEventListener('click', async () => {
+        playSfx('click');
+        if (!secrets.ai || !secrets.ai.apiKey) {
+          openAiModal('请先填写你的 API Key 后即可使用 AI 定制食谱');
+          return;
+        }
+        const prefEl = document.getElementById('dietPromptInput');
+        state.diet.preference = prefEl.value.trim().slice(0, 120);
+        const btn = document.getElementById('btnAiGenDiet');
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'AI 生成中...';
+        try {
+          const sys = '你是专业中国本土减脂营养师「MUSE」，擅长结合中国常见的外卖、食堂、便利店真实餐品给出精准控卡不踩雷的一日减脂食谱。你必须严格只输出纯 JSON，禁止任何额外文字或 markdown 代码块外解释。';
+          const usr = `${buildDietContextString()}\n\n请定制今日四餐方案，各餐热量之和接近 ${calcDietTargets().targetKcal} kcal，且非常贴近真实外卖/食堂下单操作。\n严格返回 JSON 格式：\n{"note":"今日一句话减脂饮食要点","meals":{"breakfast":{"title":"餐名","scene":"外卖|食堂|便利店","orderGuide":"具体怎么点/备注怎么写","avoid":"避坑提醒","kcal":380,"protein":24,"carbs":44,"fat":10},"lunch":{...},"dinner":{...},"snack":{...}}}`;
+          const raw = await callDietAi(sys, usr);
+          const parsed = extractJsonObject(raw);
+          const mObj = parsed.meals || parsed;
+          const today = todayStr();
+          state.diet.plans[today] = {
+            source: 'ai',
+            note: String(parsed.note || '').trim().slice(0, 120),
+            meals: {
+              breakfast: normalizeAiMeal(mObj.breakfast, 'breakfast'),
+              lunch: normalizeAiMeal(mObj.lunch, 'lunch'),
+              dinner: normalizeAiMeal(mObj.dinner, 'dinner'),
+              snack: normalizeAiMeal(mObj.snack, 'snack'),
+            },
+          };
+          playSfx('complete');
+          triggerMuseExpr('star', 1700);
+          saveState();
+          renderHUD();
+          renderDiet();
+          spawnToast('AI 今日减脂食谱已生成', btn);
+        } catch (err) {
+          spawnToast(err.message === 'NO_API_KEY' ? '请先配置 API Key' : (err.message || 'AI 生成失败'), btn);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }
+      });
+
+      async function handleAiSwapMeal(slot, curMeal, btnEl) {
+        playSfx('click');
+        if (!secrets.ai || !secrets.ai.apiKey) {
+          openAiModal('请先填写你的 API Key 后即可让 AI 换一顿');
+          return;
+        }
+        const prefEl = document.getElementById('dietPromptInput');
+        state.diet.preference = prefEl.value.trim().slice(0, 120);
+        const oldText = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = '生成中...';
+        try {
+          const plan = getTodayDietPlan(true);
+          const otherMeals = MEAL_SLOTS
+            .filter((s) => s.key !== slot.key && plan.meals[s.key])
+            .map((s) => `${s.label}:${plan.meals[s.key].title}`)
+            .join('，');
+          const sys = '你是专业中国减脂营养师「MUSE」，擅长外卖与食堂点餐搭配。严格只输出单个餐次的纯 JSON 对象。';
+          const usr = `${buildDietContextString()}\n今日其余餐次已有：${otherMeals}。\n请替换【${slot.label}】（不要重复「${curMeal.title}」），热量控制在 ${Math.max(120, curMeal.kcal || 450)} kcal 左右。\n严格返回 JSON：\n{"title":"餐名","scene":"外卖|食堂|便利店","orderGuide":"具体怎么点/备注","avoid":"避坑提醒","kcal":450,"protein":32,"carbs":45,"fat":13}`;
+          const raw = await callDietAi(sys, usr);
+          const parsed = extractJsonObject(raw);
+          plan.meals[slot.key] = normalizeAiMeal(parsed, slot.key);
+          plan.source = 'ai';
+          playSfx('complete');
+          triggerMuseExpr('happy', 1500);
+          saveState();
+          renderHUD();
+          renderDiet();
+          spawnToast(`AI 已替换${slot.label}`, btnEl);
+        } catch (err) {
+          spawnToast(err.message || 'AI 换餐失败', btnEl);
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = oldText;
+        }
+      }
+
+      async function askMuseDietCoach(question) {
+        if (!question) return;
+        if (!secrets.ai || !secrets.ai.apiKey) {
+          openAiModal('请先配置你的 API Key 后即可向 MUSE 饮食顾问提问');
+          return;
+        }
+        const box = document.getElementById('dietAdviceBox');
+        const askBtn = document.getElementById('btnDietAsk');
+        askBtn.disabled = true;
+        askBtn.textContent = '思考中';
+        box.textContent = `Q：${question}\n\nMUSE 正在结合你的减脂进度与外卖/食堂点餐原则分析...`;
+        try {
+          const sys = '你是减脂个人助理「MUSE」，语气利落、实用、带一点聪明助手感。重点针对中国外卖、食堂、便利店点餐提供可执行建议，回答控制在 220 字以内，分点清晰。';
+          const usr = `${buildDietContextString()}\n\n用户提问：${question}`;
+          const answer = await callDietAi(sys, usr);
+          state.diet.aiAdvice = { date: todayStr(), question, answer };
+          playSfx('complete');
+          triggerMuseExpr('happy', 1500);
+          saveState();
+          renderDiet();
+        } catch (err) {
+          box.textContent = `提问失败：${err.message || '未知错误'}`;
+          spawnToast(err.message || '提问失败', askBtn);
+        } finally {
+          askBtn.disabled = false;
+          askBtn.textContent = '提问';
+        }
+      }
+
+      document.getElementById('dietAskForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playSfx('click');
+        const input = document.getElementById('dietAskInput');
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = '';
+        await askMuseDietCoach(q);
+      });
+
+      document.querySelectorAll('[data-ai-quick]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          playSfx('click');
+          await askMuseDietCoach(btn.dataset.aiQuick);
+        });
+      });
+
+      // =======================================================================
+      // Free Real-Time Multi-Device Sync (Private GitHub Gist, Zero Server)
+      // =======================================================================
+      const GIST_FILENAME = 'muse-terminal-state.json';
+      const SYNC_POLL_MS = 20000;
+      const SYNC_DEBOUNCE_MS = 1200;
+
+      let syncStatusState = 'off'; // off | busy | ok | err
+      let syncStatusMsg = '未开启（仅本地离线存储）';
+      let lastSyncTimeLabel = '';
+      let lastSyncEtag = '';
+      let syncPushTimer = null;
+      let syncInFlight = false;
+      let lastFocusPullAt = 0;
+
+      function nowTimeShort() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+      }
+
+      function updateSyncUi(status, message) {
+        if (status) syncStatusState = status;
+        if (message !== undefined) syncStatusMsg = message;
+        if (!secrets.sync.enabled || !secrets.sync.token) {
+          syncStatusState = 'off';
+          if (message === undefined) syncStatusMsg = '未开启（仅本地离线存储）';
+        }
+
+        const dot = document.getElementById('syncDot');
+        const railDot = document.getElementById('railSyncDot');
+        const btn = document.getElementById('btnSyncSettings');
+        const railText = document.getElementById('railSyncText');
+        const modalStatus = document.getElementById('syncModalStatus');
+
+        const cls = `is-${syncStatusState}`;
+        if (dot) dot.className = `sync-dot ${cls}`;
+        if (railDot) railDot.className = `status-diamond ${cls}`;
+        if (btn) {
+          btn.classList.toggle('active', syncStatusState === 'ok' || syncStatusState === 'busy');
+          btn.title = `免费云同步：${syncStatusMsg}`;
+        }
+        if (railText) {
+          if (syncStatusState === 'ok') {
+            railText.textContent = `GIST · 已云同步 ${lastSyncTimeLabel || ''} · 1/2/3`.trim();
+          } else if (syncStatusState === 'busy') {
+            railText.textContent = 'GIST · 正在同步云端...';
+          } else if (syncStatusState === 'err') {
+            railText.textContent = 'GIST · 同步异常（点此查看）';
+          } else {
+            railText.textContent = 'LOCAL · 本地存储 · 快捷键 1/2/3';
+          }
+        }
+        if (modalStatus) {
+          const gistLine = secrets.sync.gistId ? ` · Gist: ${secrets.sync.gistId.slice(0, 8)}…` : '';
+          modalStatus.textContent = `状态：${syncStatusMsg}${gistLine}`;
+        }
+      }
+
+      function gistHeaders(token, extra) {
+        return {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          ...(extra || {}),
+        };
+      }
+
+      function mapGistHttpError(status, data) {
+        if (status === 401 || status === 403) return 'GitHub Token 无效或缺少 gist 权限';
+        if (status === 404) return '未找到指定 Gist（请确认 Gist ID 或留空自动新建）';
+        return (data && data.message) ? `GitHub API (${status}): ${data.message}` : `GitHub 同步失败 (${status})`;
+      }
+
+      async function findExistingSyncGist(token) {
+        const res = await fetch('https://api.github.com/gists?per_page=50', {
+          headers: gistHeaders(token),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(mapGistHttpError(res.status, data));
+        if (!Array.isArray(data)) return null;
+        return data.find((g) => g && g.files && g.files[GIST_FILENAME]) || null;
+      }
+
+      async function createSyncGist(token, payloadStr) {
+        const res = await fetch('https://api.github.com/gists', {
+          method: 'POST',
+          headers: gistHeaders(token, { 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            description: 'MUSE // 个人助理终端 云端同步存档（私有）',
+            public: false,
+            files: {
+              [GIST_FILENAME]: { content: payloadStr },
+            },
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(mapGistHttpError(res.status, data));
+        const etag = res.headers.get('ETag');
+        if (etag) lastSyncEtag = etag;
+        return data;
+      }
+
+      async function readGistPayload(gistData) {
+        const file = gistData && gistData.files && gistData.files[GIST_FILENAME];
+        if (!file) return null;
+        let text = file.content;
+        if (file.truncated && file.raw_url) {
+          const rawRes = await fetch(file.raw_url);
+          if (rawRes.ok) text = await rawRes.text();
+        }
+        if (!text) return null;
+        const parsed = JSON.parse(text);
+        return isPlainObj(parsed) ? parsed : null;
+      }
+
+      function applyRemoteState(remoteObj) {
+        const remoteUpdated = Number(remoteObj.updatedAt) || Date.now();
+        state = normalizeState(remoteObj);
+        state.updatedAt = remoteUpdated;
+        saveState({ fromRemote: true });
+        applyTheme();
+        renderHUD();
+        renderTasks();
+        renderHealth();
+        renderDiet();
+      }
+
+      async function pullFromGist({ force = false, silent = true } = {}) {
+        const { enabled, token, gistId } = secrets.sync;
+        if (!enabled || !token || !gistId) return 'disabled';
+        if (syncInFlight) return 'busy';
+        syncInFlight = true;
+        updateSyncUi('busy', '正在拉取云端最新数据...');
+        try {
+          const headers = (!force && lastSyncEtag)
+            ? gistHeaders(token, { 'If-None-Match': lastSyncEtag })
+            : gistHeaders(token);
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers });
+          if (res.status === 304) {
+            lastSyncTimeLabel = nowTimeShort();
+            updateSyncUi('ok', `已同步（云端无变化 ${lastSyncTimeLabel}）`);
+            return 'not-modified';
+          }
+          const data = await res.json().catch(() => null);
+          if (!res.ok) throw new Error(mapGistHttpError(res.status, data));
+          const etag = res.headers.get('ETag');
+          if (etag) lastSyncEtag = etag;
+
+          const remote = await readGistPayload(data);
+          if (!remote) {
+            lastSyncTimeLabel = nowTimeShort();
+            updateSyncUi('ok', `已连接（云端尚空 ${lastSyncTimeLabel}）`);
+            return 'empty';
+          }
+          const remoteUpdated = Number(remote.updatedAt) || 0;
+          const localUpdated = Number(state.updatedAt) || 0;
+          if (force || remoteUpdated > localUpdated) {
+            applyRemoteState(remote);
+            lastSyncTimeLabel = nowTimeShort();
+            updateSyncUi('ok', `已拉取云端最新 (${lastSyncTimeLabel})`);
+            if (!silent) spawnToast('已从私有 Gist 同步最新数据');
+            return 'updated';
+          }
+          lastSyncTimeLabel = nowTimeShort();
+          updateSyncUi('ok', `已同步 (${lastSyncTimeLabel})`);
+          return 'up-to-date';
+        } catch (err) {
+          updateSyncUi('err', err.message || '拉取失败');
+          if (!silent) spawnToast(err.message || '云同步拉取失败');
+          return 'error';
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      async function pushToGist({ silent = true, forceDiscover = false } = {}) {
+        const { enabled, token } = secrets.sync;
+        if (!enabled || !token) return 'disabled';
+        if (syncInFlight && !forceDiscover) return 'busy';
+        syncInFlight = true;
+        updateSyncUi('busy', '正在推送至私有 Gist...');
+        try {
+          const payloadStr = JSON.stringify(state);
+          if (!secrets.sync.gistId) {
+            const existing = await findExistingSyncGist(token);
+            if (existing && existing.id) {
+              secrets.sync.gistId = existing.id;
+              saveSecrets();
+              const idEl = document.getElementById('syncGistIdInput');
+              if (idEl) idEl.value = existing.id;
+              const remote = await readGistPayload(existing);
+              if (remote && (Number(remote.updatedAt) || 0) > (Number(state.updatedAt) || 0)) {
+                applyRemoteState(remote);
+                lastSyncTimeLabel = nowTimeShort();
+                updateSyncUi('ok', `已关联并拉取云端 (${lastSyncTimeLabel})`);
+                if (!silent) spawnToast('已关联现有私有 Gist 并拉取最新存档');
+                return 'pulled-existing';
+              }
+            } else {
+              const created = await createSyncGist(token, payloadStr);
+              secrets.sync.gistId = created.id;
+              saveSecrets();
+              const idEl = document.getElementById('syncGistIdInput');
+              if (idEl) idEl.value = created.id;
+              lastSyncTimeLabel = nowTimeShort();
+              updateSyncUi('ok', `已创建私有 Gist 并同步 (${lastSyncTimeLabel})`);
+              if (!silent) spawnToast('已创建私有 Secret Gist 并完成首次同步');
+              return 'created';
+            }
+          }
+
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(secrets.sync.gistId)}`, {
+            method: 'PATCH',
+            headers: gistHeaders(token, { 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              files: {
+                [GIST_FILENAME]: { content: payloadStr },
+              },
+            }),
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok) throw new Error(mapGistHttpError(res.status, data));
+          const etag = res.headers.get('ETag');
+          if (etag) lastSyncEtag = etag;
+          lastSyncTimeLabel = nowTimeShort();
+          updateSyncUi('ok', `已推送至云端 (${lastSyncTimeLabel})`);
+          if (!silent) spawnToast('已推送当前数据至私有 Gist');
+          return 'pushed';
+        } catch (err) {
+          updateSyncUi('err', err.message || '推送失败');
+          if (!silent) spawnToast(err.message || '云同步推送失败');
+          return 'error';
+        } finally {
+          syncInFlight = false;
+        }
+      }
+
+      function scheduleGistPush() {
+        if (!secrets.sync.enabled || !secrets.sync.token) return;
+        clearTimeout(syncPushTimer);
+        syncPushTimer = setTimeout(() => {
+          pushToGist({ silent: true });
+        }, SYNC_DEBOUNCE_MS);
+      }
+
+      // Sync Modal & AI Modal Controllers
+      const syncModal = document.getElementById('syncModal');
+      const aiModal = document.getElementById('aiModal');
+
+      function openSyncModal() {
+        document.getElementById('syncTokenInput').value = secrets.sync.token || '';
+        document.getElementById('syncGistIdInput').value = secrets.sync.gistId || '';
+        document.getElementById('syncAutoPollInput').checked = secrets.sync.autoPoll !== false;
+        updateSyncUi();
+        syncModal.classList.add('open');
+      }
+
+      function updateAiUi(customMsg) {
+        const ai = secrets.ai || {};
+        const hasKey = !!String(ai.apiKey || '').trim();
+        const btn = document.getElementById('btnAiSettings');
+        const statusEl = document.getElementById('aiModalStatus');
+        if (btn) {
+          btn.classList.toggle('active', hasKey);
+          btn.title = hasKey ? `AI 引擎：${ai.model || '已就绪'}` : 'AI 引擎：未配置';
+        }
+        if (statusEl) {
+          statusEl.textContent = customMsg
+            || (hasKey
+              ? `状态：已配置 ${ai.provider} / ${ai.model}（仅保存在本机）`
+              : '状态：未配置（当前使用本地科学食谱库）');
+        }
+      }
+
+      function openAiModal(hint) {
+        const ai = secrets.ai || createDefaultSecrets().ai;
+        document.getElementById('aiProviderSelect').value = AI_PRESETS[ai.provider] ? ai.provider : 'custom';
+        document.getElementById('aiBaseUrlInput').value = ai.baseUrl || '';
+        document.getElementById('aiModelInput').value = ai.model || '';
+        document.getElementById('aiApiKeyInput').value = ai.apiKey || '';
+        updateAiUi(hint ? `提示：${hint}` : '');
+        aiModal.classList.add('open');
+      }
+
+      document.getElementById('btnSyncSettings').addEventListener('click', () => { playSfx('click'); openSyncModal(); });
+      document.getElementById('btnRailSync').addEventListener('click', () => { playSfx('click'); openSyncModal(); });
+      document.getElementById('btnDietSyncQuick').addEventListener('click', () => {
+        playSfx('click');
+        if (secrets.sync.enabled && secrets.sync.token && secrets.sync.gistId) {
+          pullFromGist({ force: false, silent: false });
+        } else {
+          openSyncModal();
+        }
+      });
+      document.getElementById('btnOpenSyncFromBackup').addEventListener('click', () => { playSfx('click'); openSyncModal(); });
+      document.getElementById('btnCloseSyncModal').addEventListener('click', () => syncModal.classList.remove('open'));
+      syncModal.addEventListener('click', (e) => { if (e.target === syncModal) syncModal.classList.remove('open'); });
+
+      document.getElementById('syncForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playSfx('click');
+        const token = document.getElementById('syncTokenInput').value.trim();
+        const gistId = document.getElementById('syncGistIdInput').value.trim();
+        const autoPoll = document.getElementById('syncAutoPollInput').checked;
+        if (!token) {
+          spawnToast('请填写具有 gist 权限的 GitHub Token');
+          return;
+        }
+        if (gistId !== secrets.sync.gistId || token !== secrets.sync.token) {
+          lastSyncEtag = '';
+        }
+        secrets.sync = { enabled: true, token, gistId, autoPoll };
+        saveSecrets();
+
+        if (gistId) {
+          const res = await pullFromGist({ force: false, silent: true });
+          if (res === 'up-to-date' || res === 'empty') {
+            await pushToGist({ silent: false, forceDiscover: true });
+          } else if (res === 'updated') {
+            spawnToast('已连接私有 Gist 并同步云端最新存档');
+          }
+        } else {
+          await pushToGist({ silent: false, forceDiscover: true });
+        }
+      });
+
+      document.getElementById('btnSyncPull').addEventListener('click', async () => {
+        playSfx('click');
+        const token = document.getElementById('syncTokenInput').value.trim();
+        const gistId = document.getElementById('syncGistIdInput').value.trim();
+        if (!token || !gistId) {
+          spawnToast('请先填写 Token 和 Gist ID，或点击「连接并同步」自动发现');
+          return;
+        }
+        secrets.sync = { enabled: true, token, gistId, autoPoll: document.getElementById('syncAutoPollInput').checked };
+        saveSecrets();
+        await pullFromGist({ force: true, silent: false });
+      });
+
+      document.getElementById('btnSyncPush').addEventListener('click', async () => {
+        playSfx('click');
+        const token = document.getElementById('syncTokenInput').value.trim();
+        const gistId = document.getElementById('syncGistIdInput').value.trim();
+        if (!token) {
+          spawnToast('请先填写 GitHub Token');
+          return;
+        }
+        secrets.sync = { enabled: true, token, gistId, autoPoll: document.getElementById('syncAutoPollInput').checked };
+        saveSecrets();
+        state.updatedAt = Date.now();
+        saveState({ fromRemote: true });
+        await pushToGist({ silent: false, forceDiscover: true });
+      });
+
+      document.getElementById('btnSyncDisconnect').addEventListener('click', () => {
+        playSfx('click');
+        clearTimeout(syncPushTimer);
+        lastSyncEtag = '';
+        secrets.sync = { enabled: false, token: '', gistId: '', autoPoll: true };
+        saveSecrets();
+        document.getElementById('syncTokenInput').value = '';
+        document.getElementById('syncGistIdInput').value = '';
+        updateSyncUi('off', '已断开云同步（当前仅本地离线存储）');
+        spawnToast('已断开云端同步');
+      });
+
+      function encodeConfigCode(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return 'MUSECFG1:' + btoa(bin);
+      }
+
+      function decodeConfigCode(raw) {
+        const s = String(raw || '').trim();
+        if (!s.startsWith('MUSECFG1:')) throw new Error('口令格式不正确（需以 MUSECFG1: 开头）');
+        const bin = atob(s.slice(9));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      document.getElementById('btnCopyConfigCode').addEventListener('click', async () => {
+        playSfx('click');
+        const draftSync = {
+          enabled: !!document.getElementById('syncTokenInput').value.trim() || secrets.sync.enabled,
+          token: document.getElementById('syncTokenInput').value.trim() || secrets.sync.token,
+          gistId: document.getElementById('syncGistIdInput').value.trim() || secrets.sync.gistId,
+          autoPoll: document.getElementById('syncAutoPollInput').checked,
+        };
+        const code = encodeConfigCode({ v: 1, sync: draftSync, ai: secrets.ai });
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+            spawnToast('已复制跨端配置码到剪贴板');
+          } else {
+            prompt('请手动全选复制此跨端配置码：', code);
+          }
+        } catch {
+          prompt('请手动全选复制此跨端配置码：', code);
+        }
+      });
+
+      document.getElementById('btnPasteConfigCode').addEventListener('click', async () => {
+        playSfx('click');
+        const raw = prompt('请粘贴另一台设备导出的 MUSECFG1:... 配置码：');
+        if (!raw) return;
+        try {
+          const parsed = decodeConfigCode(raw);
+          secrets = normalizeSecrets({ sync: parsed.sync, ai: parsed.ai });
+          saveSecrets();
+          lastSyncEtag = '';
+          openSyncModal();
+          updateAiUi();
+          if (secrets.sync.enabled && secrets.sync.token && secrets.sync.gistId) {
+            await pullFromGist({ force: false, silent: false });
+          } else {
+            spawnToast('配置码导入成功');
+          }
+        } catch (err) {
+          spawnToast(err.message || '配置码无效');
+        }
+      });
+
+      // AI Settings Modal Events
+      document.getElementById('btnAiSettings').addEventListener('click', () => { playSfx('click'); openAiModal(); });
+      document.getElementById('btnOpenAiFromCoach').addEventListener('click', () => { playSfx('click'); openAiModal(); });
+      document.getElementById('btnCloseAiModal').addEventListener('click', () => aiModal.classList.remove('open'));
+      aiModal.addEventListener('click', (e) => { if (e.target === aiModal) aiModal.classList.remove('open'); });
+
+      document.getElementById('aiProviderSelect').addEventListener('change', (e) => {
+        const preset = AI_PRESETS[e.target.value];
+        if (preset && preset.provider !== 'custom') {
+          document.getElementById('aiBaseUrlInput').value = preset.baseUrl;
+          document.getElementById('aiModelInput').value = preset.model;
+        }
+      });
+
+      function readAiFormValues() {
+        return {
+          provider: document.getElementById('aiProviderSelect').value || 'deepseek',
+          baseUrl: document.getElementById('aiBaseUrlInput').value.trim(),
+          model: document.getElementById('aiModelInput').value.trim(),
+          apiKey: document.getElementById('aiApiKeyInput').value.trim(),
+        };
+      }
+
+      document.getElementById('aiForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        playSfx('complete');
+        secrets.ai = readAiFormValues();
+        saveSecrets();
+        updateAiUi();
+        aiModal.classList.remove('open');
+        spawnToast(secrets.ai.apiKey ? 'AI 引擎配置已保存（仅存本机）' : '已保存配置（未填写 API Key）');
+      });
+
+      document.getElementById('btnTestAi').addEventListener('click', async () => {
+        playSfx('click');
+        secrets.ai = readAiFormValues();
+        saveSecrets();
+        const btn = document.getElementById('btnTestAi');
+        btn.disabled = true;
+        btn.textContent = '测试中...';
+        updateAiUi('状态：正在连接测试 AI 接口...');
+        try {
+          const reply = await callDietAi('你是测试助手', '请仅回复：MUSE AI 在线');
+          updateAiUi(`测试成功：${reply.slice(0, 60)}`);
+          spawnToast('AI 连接测试成功');
+        } catch (err) {
+          const msg = err.message === 'NO_API_KEY' ? '请先填写 API Key' : (err.message || '连接失败');
+          updateAiUi(`测试失败：${msg}`);
+          spawnToast(msg);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '测试连接';
+        }
+      });
+
+      document.getElementById('btnClearAi').addEventListener('click', () => {
+        playSfx('click');
+        secrets.ai.apiKey = '';
+        saveSecrets();
+        document.getElementById('aiApiKeyInput').value = '';
+        updateAiUi('状态：已清除本地 API Key');
+        spawnToast('已清除本地 API Key');
+      });
+
+      // Foreground Real-Time Poll & Focus Sync
+      setInterval(() => {
+        if (secrets.sync.enabled && secrets.sync.autoPoll !== false && secrets.sync.token && secrets.sync.gistId && !document.hidden) {
+          pullFromGist({ force: false, silent: true });
+        }
+      }, SYNC_POLL_MS);
+
+      const handleResumePull = () => {
+        if (document.hidden) return;
+        const now = Date.now();
+        if (now - lastFocusPullAt < 5000) return;
+        lastFocusPullAt = now;
+        if (secrets.sync.enabled && secrets.sync.token && secrets.sync.gistId) {
+          pullFromGist({ force: false, silent: true });
+        }
+      };
+      document.addEventListener('visibilitychange', handleResumePull);
+      window.addEventListener('focus', handleResumePull);
 
       // =======================================================================
       // Navigation, Modals, Theme, Backup & Clock
@@ -3097,8 +4495,8 @@
         'MUSE 终端在线，今天也一起加油！',
         '待办队列已校准，请按优先级推进',
         '体重曲线与减脂进度正在持续追踪',
-        '本月现金流与预算监控一切正常',
-        'MUSE 核心运行稳定 · 离线存储已同步',
+        '今日减脂食谱与热量缺口已就绪',
+        'MUSE 核心运行稳定 · 离线与云同步待命',
       ];
       const MUSE_CLICK_EXPRS = ['happy', 'wink', 'star'];
       let fairyLineIdx = 0;
@@ -3115,7 +4513,7 @@
       }
 
       function switchTab(tab) {
-        if (!['tasks', 'health', 'ledger'].includes(tab)) return;
+        if (!['tasks', 'health', 'diet'].includes(tab)) return;
         currentTab = tab;
         document.querySelectorAll('.nav-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.tab === tab);
@@ -3126,10 +4524,10 @@
         }
         document.getElementById('tabTasks').classList.toggle('hidden', tab !== 'tasks');
         document.getElementById('tabHealth').classList.toggle('hidden', tab !== 'health');
-        document.getElementById('tabLedger').classList.toggle('hidden', tab !== 'ledger');
+        document.getElementById('tabDiet').classList.toggle('hidden', tab !== 'diet');
         if (tab === 'tasks') renderTasks();
         if (tab === 'health') renderHealth();
-        if (tab === 'ledger') { renderLedgerCats(); renderLedger(); }
+        if (tab === 'diet') renderDiet();
       }
 
       document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -3139,8 +4537,12 @@
         });
       });
 
-      const TAB_HOTKEYS = { '1': 'tasks', '2': 'health', '3': 'ledger' };
+      const TAB_HOTKEYS = { '1': 'tasks', '2': 'health', '3': 'diet' };
       document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          return;
+        }
         if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
         const tab = TAB_HOTKEYS[e.key];
         if (!tab) return;
@@ -3256,8 +4658,7 @@
             renderHUD();
             renderTasks();
             renderHealth();
-            renderLedgerCats();
-            renderLedger();
+            renderDiet();
             spawnToast('存档导入成功');
           } catch {
             spawnToast('备份文件格式无效');
@@ -3274,8 +4675,7 @@
         renderHUD();
         renderTasks();
         renderHealth();
-        renderLedgerCats();
-        renderLedger();
+        renderDiet();
         spawnToast('已重置演示存档');
       });
 
@@ -3296,15 +4696,22 @@
       // Init
       checkDailyReset();
       document.getElementById('wDateInput').value = todayStr();
-      document.getElementById('ledgerDateInput').value = todayStr();
       applyTheme();
       renderHUD();
       renderTasks();
       renderHealth();
-      renderLedgerCats();
-      renderLedger();
+      renderDiet();
+      updateSyncUi();
+      updateAiUi();
       updateClock();
       setInterval(updateClock, 15000);
+      if (secrets.sync.enabled && secrets.sync.token) {
+        if (secrets.sync.gistId) {
+          pullFromGist({ force: false, silent: true });
+        } else {
+          pushToGist({ silent: true, forceDiscover: true });
+        }
+      }
     })();
   </script>
 </body>
