@@ -20,7 +20,7 @@
 
 ## 工程结构
 
-- `index.html` — 完整前端应用（Fairy H.D.D. 暗夜蓝 / 昼间白双主题、内联样式、SVG 图表、WebAudio 音效与离线状态机）
+- `index.html` — 完整前端应用（Fairy H.D.D. 暗夜蓝 / 昼间白双主题、桌面/平板响应式工作区与左侧固定导航栏、`1/2/3` 快捷键、移动端底部悬浮 Dock、内联样式、SVG 图表、WebAudio 音效与离线状态机）
 - `manifest.json` — PWA 清单（名称 `MUSE // 个人助理终端`、`standalone` 全屏显示、图标映射）
-- `sw.js` — Service Worker 离线缓存（`life-os-v13`，HTML/Manifest 采用 Network-First + 自动刷新，图标采用 Cache-First）
+- `sw.js` — Service Worker 离线缓存（`life-os-v14`，HTML/Manifest 采用 Network-First + 自动刷新，图标采用 Cache-First）
 - `icon.svg` / `icon-512.png` / `apple-touch-icon.png` — MUSE 二游潮流电子表情屏应用图标资源
