@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MUSE" />
+  <meta name="apple-mobile-web-app-title" content="Fairy" />
   <meta name="theme-color" content="#070A10" id="metaThemeColor" />
-  <title>MUSE // 个人助理终端</title>
+  <title>Fairy // 个人助理终端</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="icon" href="./icon-512.png" sizes="512x512" type="image/png" />
@@ -164,6 +164,17 @@
       color: var(--ink-soft);
     }
 
+    .brand-mini-logo {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      border: 1px solid rgba(53, 208, 255, 0.44);
+      box-shadow: 0 0 8px rgba(53, 208, 255, 0.28);
+    }
+
     .status-diamond {
       width: 7px;
       height: 7px;
@@ -264,73 +275,64 @@
     }
 
     .fairy-eye-btn {
+      position: relative;
+      overflow: hidden;
       width: 60px;
       height: 60px;
       padding: 0;
-      border: none;
-      background: none;
+      border: 1.5px solid rgba(72, 188, 255, 0.46);
+      background: #051F52;
       cursor: pointer;
       flex-shrink: 0;
-      border-radius: 18px;
-      filter: drop-shadow(0 4px 12px rgba(53, 208, 255, 0.24));
-      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(32, 140, 255, 0.34), inset 0 0 10px rgba(72, 200, 255, 0.22);
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
     html[data-theme="light"] .fairy-eye-btn {
-      filter: drop-shadow(0 6px 14px rgba(10, 118, 224, 0.18));
+      border-color: rgba(0, 114, 230, 0.34);
+      box-shadow: 0 6px 14px rgba(10, 118, 224, 0.22);
     }
 
     .fairy-eye-btn:active {
       transform: scale(0.92);
     }
 
-    .muse-head {
-      transform-origin: 40px 46px;
+    .fairy-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.24s ease;
     }
 
-    .fairy-eye-btn.reacting .muse-head {
-      animation: museBounce 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-
-    @keyframes museBounce {
-      0% { transform: scale(1); }
-      32% { transform: scale(1.07, 0.94) translateY(1.5px); }
-      65% { transform: scale(0.97, 1.04) translateY(-1.5px); }
-      100% { transform: scale(1); }
-    }
-
-    .muse-idle-eyes {
-      transform-origin: 40px 45.6px;
-      animation: museAutoBlink 5.4s ease-in-out infinite;
-    }
-
-    @keyframes museAutoBlink {
-      0%, 91%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
-      98% { transform: scaleY(1); }
-    }
-
-    .muse-expr {
+    .fairy-pulse-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 2px solid rgba(112, 224, 255, 0.85);
+      pointer-events: none;
       opacity: 0;
-      transition: opacity 0.14s ease;
+      transform: scale(0.7);
     }
 
-    .fairy-eye-btn[data-expr="idle"] .expr-idle,
-    .fairy-eye-btn[data-expr="happy"] .expr-happy,
-    .fairy-eye-btn[data-expr="wink"] .expr-wink,
-    .fairy-eye-btn[data-expr="star"] .expr-star {
-      opacity: 1;
+    .fairy-eye-btn.reacting .fairy-logo-img {
+      animation: fairyLogoReact 0.46s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    .fairy-eye-btn[data-expr="happy"] .muse-sparkle {
-      animation: museSparkPop 0.45s ease-out;
-      transform-origin: 59px 28.5px;
+    .fairy-eye-btn.reacting .fairy-pulse-ring {
+      animation: fairyRingExpand 0.56s ease-out;
     }
 
-    @keyframes museSparkPop {
-      0% { transform: scale(0.2) rotate(-35deg); opacity: 0; }
-      60% { transform: scale(1.18) rotate(8deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    @keyframes fairyLogoReact {
+      0% { transform: scale(1); filter: brightness(1); }
+      35% { transform: scale(1.08); filter: brightness(1.18); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    @keyframes fairyRingExpand {
+      0% { opacity: 0.92; transform: scale(0.65); }
+      100% { opacity: 0; transform: scale(1.38); }
     }
 
     .hud-identity {
@@ -407,7 +409,7 @@
       50% { height: 10px; opacity: 1; }
     }
 
-    .muse-brief {
+    .fairy-brief {
       margin-top: 12px;
       background: var(--well);
       border: 1px solid var(--hairline);
@@ -1421,6 +1423,8 @@
 
       .fairy-eye-btn:hover {
         transform: scale(1.05);
+        border-color: rgba(88, 206, 255, 0.72);
+        box-shadow: 0 6px 20px rgba(45, 162, 255, 0.45);
       }
 
       .list-row:hover {
@@ -1524,7 +1528,7 @@
       }
     }
 
-    /* Desktop web: sticky MUSE side rail + main workspace */
+    /* Desktop web: sticky Fairy side rail + main workspace */
     @media (min-width: 1100px) {
       html {
         scrollbar-width: thin;
@@ -1770,8 +1774,8 @@
     <!-- Top Status Strip -->
     <div class="top-strip">
       <div class="brand-tag mono">
-        <span class="status-diamond"></span>
-        <span>H.D.D. · MUSE</span>
+        <img src="./icon-512.png" alt="" class="brand-mini-logo" width="20" height="20" aria-hidden="true" />
+        <span>H.D.D. · Fairy</span>
       </div>
       <div class="chip-row">
         <span id="liveClock" class="mono" style="color: var(--muted);">00:00</span>
@@ -1804,127 +1808,18 @@
     </div>
 
     <aside class="side-rail">
-    <!-- Fairy / MUSE Optical HUD Card -->
+    <!-- Fairy Optical HUD Card -->
     <section class="panel chamfer hud-card">
       <div class="hud-fairy-row">
-        <button id="btnFairyEye" class="fairy-eye-btn" data-expr="idle" type="button" title="点击切换 MUSE 表情与状态播报" aria-label="MUSE 电子表情屏">
-          <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-            <defs>
-              <linearGradient id="museBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0E1B33" />
-                <stop offset="100%" stop-color="#070C17" />
-              </linearGradient>
-              <radialGradient id="museAura" cx="50%" cy="38%" r="58%">
-                <stop offset="0%" stop-color="#1DA8FF" stop-opacity="0.26" />
-                <stop offset="100%" stop-color="#070C17" stop-opacity="0" />
-              </radialGradient>
-              <linearGradient id="museShell" x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stop-color="#253C66" />
-                <stop offset="52%" stop-color="#162644" />
-                <stop offset="100%" stop-color="#0D172B" />
-              </linearGradient>
-              <linearGradient id="museRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#9DF2FF" />
-                <stop offset="45%" stop-color="#35D0FF" />
-                <stop offset="100%" stop-color="#1B4278" />
-              </linearGradient>
-              <linearGradient id="museScreen" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#08152B" />
-                <stop offset="100%" stop-color="#040812" />
-              </linearGradient>
-              <linearGradient id="ledCyan" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#D4FCFF" />
-                <stop offset="45%" stop-color="#4CE0FF" />
-                <stop offset="100%" stop-color="#1896FF" />
-              </linearGradient>
-              <filter id="ledGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="1.15" result="b" />
-                <feMerge>
-                  <feMergeNode in="b" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Squircle Tech Badge Backdrop -->
-            <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#museBg)" stroke="#5AD7FF" stroke-opacity="0.34" stroke-width="1.35" />
-            <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#museAura)" />
-            <circle cx="13.5" cy="11.5" r="1.5" fill="#35D0FF" opacity="0.65" />
-            <rect x="60.5" y="10.2" width="7.2" height="2.6" rx="1.3" fill="#C8FF2E" opacity="0.92" />
-
-            <!-- Cyber-Visor Mascot Head & Expressions -->
-            <g class="muse-head">
-              <g transform="rotate(-18 27 25)">
-                <rect x="21.5" y="9" width="11" height="22" rx="5.5" fill="url(#museShell)" stroke="#6BE0FF" stroke-opacity="0.48" stroke-width="1.15" />
-                <rect x="25.2" y="13.5" width="3.6" height="11" rx="1.8" fill="#35D0FF" opacity="0.95" />
-              </g>
-              <g transform="rotate(18 53 25)">
-                <rect x="47.5" y="9" width="11" height="22" rx="5.5" fill="url(#museShell)" stroke="#6BE0FF" stroke-opacity="0.48" stroke-width="1.15" />
-                <rect x="51.2" y="13.5" width="3.6" height="11" rx="1.8" fill="#35D0FF" opacity="0.95" />
-              </g>
-
-              <rect x="9.5" y="40" width="4.5" height="13" rx="2.2" fill="#1B3054" stroke="#35D0FF" stroke-opacity="0.58" stroke-width="1" />
-              <rect x="66" y="40" width="4.5" height="13" rx="2.2" fill="#1B3054" stroke="#35D0FF" stroke-opacity="0.58" stroke-width="1" />
-
-              <rect x="13" y="25" width="54" height="43" rx="20" fill="url(#museShell)" stroke="url(#museRim)" stroke-width="1.5" />
-              <rect x="18" y="30" width="44" height="33" rx="14" fill="url(#museScreen)" stroke="#2AC7FF" stroke-opacity="0.34" stroke-width="1.1" />
-              <path d="M 24.5 34.4 Q 34.5 32.2 44.5 33.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.9" stroke-linecap="round" />
-
-              <!-- Expression 1: Idle Cute LED Eyes -->
-              <g class="muse-expr expr-idle">
-                <g class="muse-idle-eyes" filter="url(#ledGlow)">
-                  <rect x="27.5" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
-                  <rect x="29.3" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
-                  <rect x="45.9" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
-                  <rect x="47.7" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
-                </g>
-                <path d="M 37.2 53.6 Q 40 56.2 42.8 53.6" fill="none" stroke="#6CE8FF" stroke-width="1.85" stroke-linecap="round" opacity="0.88" />
-                <rect x="22.8" y="51.6" width="4" height="1.7" rx="0.85" fill="#FF7EA8" opacity="0.45" />
-                <rect x="53.2" y="51.6" width="4" height="1.7" rx="0.85" fill="#FF7EA8" opacity="0.45" />
-              </g>
-
-              <!-- Expression 2: Happy (^ ^) Smile Eyes -->
-              <g class="muse-expr expr-happy">
-                <g filter="url(#ledGlow)">
-                  <path d="M 26 48.2 Q 30.8 41.2 35.6 48.2" fill="none" stroke="url(#ledCyan)" stroke-width="3.2" stroke-linecap="round" />
-                  <path d="M 44.4 48.2 Q 49.2 41.2 54 48.2" fill="none" stroke="url(#ledCyan)" stroke-width="3.2" stroke-linecap="round" />
-                </g>
-                <path d="M 36.6 52.8 Q 40 56.8 43.4 52.8" fill="none" stroke="#A6F6FF" stroke-width="2.1" stroke-linecap="round" />
-                <rect x="22.4" y="51.2" width="4.8" height="2" rx="1" fill="#FF75A0" opacity="0.82" />
-                <rect x="52.8" y="51.2" width="4.8" height="2" rx="1" fill="#FF75A0" opacity="0.82" />
-                <path class="muse-sparkle" d="M 59 24 L 60.2 27.3 L 63.5 28.5 L 60.2 29.7 L 59 33 L 57.8 29.7 L 54.5 28.5 L 57.8 27.3 Z" fill="#C8FF2E" />
-              </g>
-
-              <!-- Expression 3: Playful (> •) Wink -->
-              <g class="muse-expr expr-wink">
-                <g filter="url(#ledGlow)">
-                  <path d="M 26.8 42.2 L 34.2 46 L 26.8 49.8" fill="none" stroke="url(#ledCyan)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="45.9" y="40" width="6.6" height="11.2" rx="3.3" fill="url(#ledCyan)" />
-                  <rect x="47.7" y="42" width="2.2" height="3.2" rx="1.1" fill="#FFFFFF" opacity="0.9" />
-                </g>
-                <path d="M 37 53.4 Q 40 56.4 43.2 53" fill="none" stroke="#8CEEFF" stroke-width="2" stroke-linecap="round" />
-                <rect x="22.6" y="51.5" width="4.4" height="1.8" rx="0.9" fill="#FF75A0" opacity="0.68" />
-                <rect x="53" y="51.5" width="4.4" height="1.8" rx="0.9" fill="#FF75A0" opacity="0.68" />
-              </g>
-
-              <!-- Expression 4: Sparkle (✦ ✦) Star Eyes -->
-              <g class="muse-expr expr-star">
-                <g filter="url(#ledGlow)">
-                  <path d="M 30.8 39.2 L 32.5 43.9 L 37.2 45.6 L 32.5 47.3 L 30.8 52 L 29.1 47.3 L 24.4 45.6 L 29.1 43.9 Z" fill="#B8FAFF" />
-                  <path d="M 49.2 39.2 L 50.9 43.9 L 55.6 45.6 L 50.9 47.3 L 49.2 52 L 47.5 47.3 L 42.8 45.6 L 47.5 43.9 Z" fill="#B8FAFF" />
-                </g>
-                <path d="M 36.8 53 Q 40 56.8 43.2 53" fill="none" stroke="#C8FF2E" stroke-width="2.1" stroke-linecap="round" />
-                <rect x="22.4" y="51.5" width="4.6" height="1.9" rx="0.95" fill="#FF75A0" opacity="0.72" />
-                <rect x="53" y="51.5" width="4.6" height="1.9" rx="0.95" fill="#FF75A0" opacity="0.72" />
-              </g>
-            </g>
-          </svg>
+        <button id="btnFairyEye" class="fairy-eye-btn" data-expr="idle" type="button" title="点击触发 Fairy 状态播报" aria-label="Fairy 光学核心标识">
+          <img src="./icon-512.png" alt="Fairy" class="fairy-logo-img" width="60" height="60" />
+          <span class="fairy-pulse-ring" aria-hidden="true"></span>
         </button>
 
         <div class="hud-identity">
           <div class="hud-top">
             <button id="btnEditName" class="op-name-btn" type="button" title="点击修改助理称呼">
-              <span id="opNameText">MUSE // 个人助理</span>
+              <span id="opNameText">Fairy // 个人助理</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 20h9"></path>
                 <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -1941,9 +1836,9 @@
         </div>
       </div>
 
-      <div class="muse-brief">
+      <div class="fairy-brief">
         <span class="brief-dot" aria-hidden="true"></span>
-        <span id="museBriefing">正在同步今日待办、减脂进度与饮食计划...</span>
+        <span id="fairyBriefing">正在同步今日待办、减脂进度与饮食计划...</span>
       </div>
 
       <div class="hud-metrics mono">
@@ -2210,7 +2105,7 @@
 
       <section class="panel chamfer section-card diet-coach">
         <div class="sec-head" style="align-items:center;">
-          <h2 class="sec-h">MUSE AI 饮食顾问<span class="sec-sub">外卖/食堂急救</span></h2>
+          <h2 class="sec-h">Fairy AI 饮食顾问<span class="sec-sub">外卖/食堂急救</span></h2>
           <button id="btnOpenAiFromCoach" class="chip-btn" type="button">AI 配置</button>
         </div>
         <div class="chip-row" style="flex-wrap:wrap; margin-bottom:10px;">
@@ -2220,11 +2115,11 @@
           <button class="chip-btn" data-ai-quick="最近体重卡在平台期几天不动了，饮食和外卖选择上怎么微调突破？" type="button">平台期突破</button>
         </div>
         <form id="dietAskForm" class="ai-ask-row">
-          <input id="dietAskInput" class="input" type="text" maxlength="140" placeholder="问 MUSE：如「楼下只有黄焖鸡和牛肉面选哪个？」" required />
+          <input id="dietAskInput" class="input" type="text" maxlength="140" placeholder="问 Fairy：如「楼下只有黄焖鸡和牛肉面选哪个？」" required />
           <button id="btnDietAsk" class="btn-primary" type="submit">提问</button>
         </form>
         <div id="dietAdviceBox" class="ai-box" style="margin-top:10px;">
-          外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 MUSE 结合今日体重实时点评点餐。
+          外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 Fairy 结合今日体重实时点评点餐。
         </div>
       </section>
 
@@ -2315,7 +2210,7 @@
       <div class="modal-note">
         完全免费、无需自建服务器：数据将存储在你个人名下的 <strong>私有 Secret Gist</strong> 中。Token 仅保存在当前设备浏览器，绝不会写入公开代码库。
         <div style="margin-top:6px;">
-          <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=MUSE-Terminal-Sync" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">去 GitHub 一键生成 gist Token ↗</a>
+          <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Fairy-Terminal-Sync" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">去 GitHub 一键生成 gist Token ↗</a>
         </div>
       </div>
       <form id="syncForm">
@@ -2415,6 +2310,7 @@
       }
 
       const STORAGE_KEY = 'life_os_rpg_v1';
+      // Preserved legacy storage key so existing saved API keys & GitHub tokens survive upgrade
       const SECRETS_KEY = 'muse_secrets_v1';
 
       const TASK_CATS = {
@@ -2499,7 +2395,7 @@
         const today = todayStr();
         return {
           updatedAt: Date.now(),
-          operatorName: 'MUSE // 个人助理',
+          operatorName: 'Fairy // 个人助理',
           theme: 'dark',
           sfx: false,
           streak: 1,
@@ -2584,8 +2480,8 @@
 
         merged.updatedAt = Number(src.updatedAt) > 0 ? Number(src.updatedAt) : 0;
 
-        if (!src.operatorName || src.operatorName === 'OPERATOR // 01') {
-          merged.operatorName = 'MUSE // 个人助理';
+        if (!src.operatorName || src.operatorName === 'OPERATOR // 01' || src.operatorName === 'MUSE // 个人助理') {
+          merged.operatorName = 'Fairy // 个人助理';
         } else {
           merged.operatorName = String(src.operatorName).slice(0, 24);
         }
@@ -2845,16 +2741,16 @@
       }
 
       let fairyBlinkTimer = null;
-      let museReactTimer = null;
-      function triggerMuseExpr(expr = 'happy', durationMs = 1500) {
+      let fairyReactTimer = null;
+      function triggerFairyExpr(expr = 'happy', durationMs = 1500) {
         const el = document.getElementById('btnFairyEye');
         if (!el || !el.dataset || !el.classList) return;
         el.dataset.expr = expr;
         el.classList.remove('reacting');
         void el.offsetWidth;
         el.classList.add('reacting');
-        clearTimeout(museReactTimer);
-        museReactTimer = setTimeout(() => {
+        clearTimeout(fairyReactTimer);
+        fairyReactTimer = setTimeout(() => {
           if (el && el.classList) el.classList.remove('reacting');
         }, 450);
         clearTimeout(fairyBlinkTimer);
@@ -2863,7 +2759,7 @@
         }, durationMs);
       }
       function triggerFairyBlink(expr) {
-        triggerMuseExpr(expr || 'happy', 1350);
+        triggerFairyExpr(expr || 'happy', 1350);
       }
 
       function formatMoney(num) {
@@ -2942,7 +2838,7 @@
       }
 
       // =======================================================================
-      // MUSE Assistant HUD & Briefing
+      // Fairy Assistant HUD & Briefing
       // =======================================================================
       function renderHUD() {
         document.getElementById('opNameText').textContent = state.operatorName;
@@ -2985,7 +2881,7 @@
               ? `已达减脂目标 (${fat.curWeight.toFixed(1)}kg)`
               : `减脂进度 ${fat.pct}%`);
         const dietMsg = `今日饮食 ${dietSum.eatenKcal}/${dietSum.targetKcal}kcal`;
-        document.getElementById('museBriefing').textContent =
+        document.getElementById('fairyBriefing').textContent =
           `${todoMsg} · ${healthMsg} · ${dietMsg}`;
       }
 
@@ -3760,7 +3656,7 @@
                 `).join('')}</div>`
               : '';
             const commentHtml = entry.comment
-              ? `<div class="food-comment">MUSE：${escapeHtml(entry.comment)}</div>`
+              ? `<div class="food-comment">Fairy：${escapeHtml(entry.comment)}</div>`
               : '';
 
             const cCard = document.createElement('div');
@@ -3822,7 +3718,7 @@
 
         const bannerEl = document.getElementById('dietAiBanner');
         if (plan.note) {
-          bannerEl.textContent = `✦ MUSE 营养提示：${plan.note}`;
+          bannerEl.textContent = `✦ Fairy 营养提示：${plan.note}`;
           bannerEl.classList.remove('hidden');
         } else {
           bannerEl.textContent = '';
@@ -3869,7 +3765,7 @@
             if (meal.eaten) {
               playSfx('complete');
               const nowSum = getDietSummaryForToday();
-              triggerMuseExpr(nowSum.eatenMainCount >= 3 ? 'star' : 'happy', 1500);
+              triggerFairyExpr(nowSum.eatenMainCount >= 3 ? 'star' : 'happy', 1500);
               spawnToast(`已打卡${slot.label} · ${Math.round(Number(meal.kcal) || 0)}kcal`, card);
             } else {
               playSfx('click');
@@ -3908,10 +3804,10 @@
         const adv = state.diet && state.diet.aiAdvice;
         if (adv && adv.answer) {
           adviceEl.textContent = adv.question
-            ? `Q：${adv.question}\n\nMUSE：${adv.answer}`
+            ? `Q：${adv.question}\n\nFairy：${adv.answer}`
             : adv.answer;
         } else {
-          adviceEl.textContent = '外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 MUSE 结合今日体重实时点评点餐。';
+          adviceEl.textContent = '外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 Fairy 结合今日体重实时点评点餐。';
         }
       }
 
@@ -3953,7 +3849,7 @@
         btn.textContent = 'AI 核算中...';
         try {
           const slotLabel = CUSTOM_SLOT_LABELS[activeCustomSlot] || '午餐';
-          const sys = '你是专业中国本土减脂营养师与热量分析师「MUSE」，熟悉中国家常菜、外卖与食堂常见份量，会合理估算烹调油、酱汁等隐性热量。必须严格只输出纯 JSON 对象，不要有任何解释或 markdown 标记外的文字。';
+          const sys = '你是专业中国本土减脂营养师与热量分析师「Fairy」，熟悉中国家常菜、外卖与食堂常见份量，会合理估算烹调油、酱汁等隐性热量。必须严格只输出纯 JSON 对象，不要有任何解释或 markdown 标记外的文字。';
           const usr = `${buildDietContextString()}\n\n用户在【${slotLabel}】填写的食谱内容：\n${text}\n\n请逐项拆分并估算热量与三大营养素。\n严格返回 JSON 格式：\n{"totalKcal":620,"protein":36,"carbs":58,"fat":24,"items":[{"name":"食物名","portion":"估算份量如半碗/150g","kcal":240,"protein":28,"carbs":2,"fat":12}],"comment":"结合今日热量目标给出一句话点评或微调建议"}`;
           const raw = await callDietAi(sys, usr);
           const parsed = extractJsonObject(raw);
@@ -3984,7 +3880,7 @@
           });
           inputEl.value = '';
           playSfx('complete');
-          triggerMuseExpr('happy', 1500);
+          triggerFairyExpr('happy', 1500);
           saveState();
           renderHUD();
           renderDiet();
@@ -4108,7 +4004,7 @@
         const today = todayStr();
         const cur = (state.diet.water && state.diet.water.date === today) ? (Number(state.diet.water.cups) || 0) : 0;
         state.diet.water = { date: today, cups: Math.min(20, cur + 1) };
-        if (state.diet.water.cups === 8) triggerMuseExpr('happy', 1500);
+        if (state.diet.water.cups === 8) triggerFairyExpr('happy', 1500);
         saveState();
         renderDiet();
         spawnToast(`已喝水 ${state.diet.water.cups}/8 杯`, document.getElementById('btnWaterPlus'));
@@ -4278,7 +4174,7 @@
         btn.disabled = true;
         btn.textContent = 'AI 生成中...';
         try {
-          const sys = '你是专业中国本土减脂营养师「MUSE」，擅长结合中国常见的外卖、食堂、便利店真实餐品给出精准控卡不踩雷的一日减脂食谱。你必须严格只输出纯 JSON，禁止任何额外文字或 markdown 代码块外解释。';
+          const sys = '你是专业中国本土减脂营养师「Fairy」，擅长结合中国常见的外卖、食堂、便利店真实餐品给出精准控卡不踩雷的一日减脂食谱。你必须严格只输出纯 JSON，禁止任何额外文字或 markdown 代码块外解释。';
           const usr = `${buildDietContextString()}\n\n请定制今日四餐方案，各餐热量之和接近 ${calcDietTargets().targetKcal} kcal，且非常贴近真实外卖/食堂下单操作。\n严格返回 JSON 格式：\n{"note":"今日一句话减脂饮食要点","meals":{"breakfast":{"title":"餐名","scene":"外卖|食堂|便利店","orderGuide":"具体怎么点/备注怎么写","avoid":"避坑提醒","kcal":380,"protein":24,"carbs":44,"fat":10},"lunch":{...},"dinner":{...},"snack":{...}}}`;
           const raw = await callDietAi(sys, usr);
           const parsed = extractJsonObject(raw);
@@ -4295,7 +4191,7 @@
             },
           };
           playSfx('complete');
-          triggerMuseExpr('star', 1700);
+          triggerFairyExpr('star', 1700);
           saveState();
           renderHUD();
           renderDiet();
@@ -4325,14 +4221,14 @@
             .filter((s) => s.key !== slot.key && plan.meals[s.key])
             .map((s) => `${s.label}:${plan.meals[s.key].title}`)
             .join('，');
-          const sys = '你是专业中国减脂营养师「MUSE」，擅长外卖与食堂点餐搭配。严格只输出单个餐次的纯 JSON 对象。';
+          const sys = '你是专业中国减脂营养师「Fairy」，擅长外卖与食堂点餐搭配。严格只输出单个餐次的纯 JSON 对象。';
           const usr = `${buildDietContextString()}\n今日其余餐次已有：${otherMeals}。\n请替换【${slot.label}】（不要重复「${curMeal.title}」），热量控制在 ${Math.max(120, curMeal.kcal || 450)} kcal 左右。\n严格返回 JSON：\n{"title":"餐名","scene":"外卖|食堂|便利店","orderGuide":"具体怎么点/备注","avoid":"避坑提醒","kcal":450,"protein":32,"carbs":45,"fat":13}`;
           const raw = await callDietAi(sys, usr);
           const parsed = extractJsonObject(raw);
           plan.meals[slot.key] = normalizeAiMeal(parsed, slot.key);
           plan.source = 'ai';
           playSfx('complete');
-          triggerMuseExpr('happy', 1500);
+          triggerFairyExpr('happy', 1500);
           saveState();
           renderHUD();
           renderDiet();
@@ -4345,24 +4241,24 @@
         }
       }
 
-      async function askMuseDietCoach(question) {
+      async function askFairyDietCoach(question) {
         if (!question) return;
         if (!secrets.ai || !secrets.ai.apiKey) {
-          openAiModal('请先配置你的 API Key 后即可向 MUSE 饮食顾问提问');
+          openAiModal('请先配置你的 API Key 后即可向 Fairy 饮食顾问提问');
           return;
         }
         const box = document.getElementById('dietAdviceBox');
         const askBtn = document.getElementById('btnDietAsk');
         askBtn.disabled = true;
         askBtn.textContent = '思考中';
-        box.textContent = `Q：${question}\n\nMUSE 正在结合你的减脂进度与外卖/食堂点餐原则分析...`;
+        box.textContent = `Q：${question}\n\nFairy 正在结合你的减脂进度与外卖/食堂点餐原则分析...`;
         try {
-          const sys = '你是减脂个人助理「MUSE」，语气利落、实用、带一点聪明助手感。重点针对中国外卖、食堂、便利店点餐提供可执行建议，回答控制在 220 字以内，分点清晰。';
+          const sys = '你是减脂个人助理「Fairy」，语气利落、实用、带一点聪明助手感。重点针对中国外卖、食堂、便利店点餐提供可执行建议，回答控制在 220 字以内，分点清晰。';
           const usr = `${buildDietContextString()}\n\n用户提问：${question}`;
           const answer = await callDietAi(sys, usr);
           state.diet.aiAdvice = { date: todayStr(), question, answer };
           playSfx('complete');
-          triggerMuseExpr('happy', 1500);
+          triggerFairyExpr('happy', 1500);
           saveState();
           renderDiet();
         } catch (err) {
@@ -4381,13 +4277,13 @@
         const q = input.value.trim();
         if (!q) return;
         input.value = '';
-        await askMuseDietCoach(q);
+        await askFairyDietCoach(q);
       });
 
       document.querySelectorAll('[data-ai-quick]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           playSfx('click');
-          await askMuseDietCoach(btn.dataset.aiQuick);
+          await askFairyDietCoach(btn.dataset.aiQuick);
         });
       });
 
@@ -4478,7 +4374,7 @@
           method: 'POST',
           headers: gistHeaders(token, { 'Content-Type': 'application/json' }),
           body: JSON.stringify({
-            description: 'MUSE // 个人助理终端 云端同步存档（私有）',
+            description: 'Fairy // 个人助理终端 云端同步存档（私有）',
             public: false,
             files: {
               [GIST_FILENAME]: { content: payloadStr },
@@ -4760,13 +4656,20 @@
         const bytes = new TextEncoder().encode(JSON.stringify(obj));
         let bin = '';
         bytes.forEach((b) => { bin += String.fromCharCode(b); });
-        return 'MUSECFG1:' + btoa(bin);
+        return 'FAIRYCFG1:' + btoa(bin);
       }
 
       function decodeConfigCode(raw) {
         const s = String(raw || '').trim();
-        if (!s.startsWith('MUSECFG1:')) throw new Error('口令格式不正确（需以 MUSECFG1: 开头）');
-        const bin = atob(s.slice(9));
+        let payload = '';
+        if (s.startsWith('FAIRYCFG1:')) {
+          payload = s.slice(10);
+        } else if (s.startsWith('MUSECFG1:')) {
+          payload = s.slice(9);
+        } else {
+          throw new Error('口令格式不正确（需以 FAIRYCFG1: 开头）');
+        }
+        const bin = atob(payload);
         const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
         return JSON.parse(new TextDecoder().decode(bytes));
       }
@@ -4794,7 +4697,7 @@
 
       document.getElementById('btnPasteConfigCode').addEventListener('click', async () => {
         playSfx('click');
-        const raw = prompt('请粘贴另一台设备导出的 MUSECFG1:... 配置码：');
+        const raw = prompt('请粘贴另一台设备导出的 FAIRYCFG1:... 配置码：');
         if (!raw) return;
         try {
           const parsed = decodeConfigCode(raw);
@@ -4855,7 +4758,7 @@
         btn.textContent = '测试中...';
         updateAiUi('状态：正在连接测试 AI 接口...');
         try {
-          const reply = await callDietAi('你是测试助手', '请仅回复：MUSE AI 在线');
+          const reply = await callDietAi('你是测试助手', '请仅回复：Fairy AI 在线');
           updateAiUi(`测试成功：${reply.slice(0, 60)}`);
           spawnToast('AI 连接测试成功');
         } catch (err) {
@@ -4900,23 +4803,23 @@
       // Navigation, Modals, Theme, Backup & Clock
       // =======================================================================
       const FAIRY_LINES = [
-        'MUSE 终端在线，今天也一起加油！',
+        'Fairy 终端在线，今天也一起加油！',
         '待办队列已校准，请按优先级推进',
         '体重曲线与减脂进度正在持续追踪',
         '今日减脂食谱与热量缺口已就绪',
-        'MUSE 核心运行稳定 · 离线与云同步待命',
+        'Fairy 核心运行稳定 · 离线与云同步待命',
       ];
-      const MUSE_CLICK_EXPRS = ['happy', 'wink', 'star'];
+      const FAIRY_CLICK_EXPRS = ['happy', 'wink', 'star'];
       let fairyLineIdx = 0;
       const fairyEyeBtn = document.getElementById('btnFairyEye');
       if (fairyEyeBtn) {
         fairyEyeBtn.addEventListener('click', () => {
           playSfx('click');
-          const expr = MUSE_CLICK_EXPRS[fairyLineIdx % MUSE_CLICK_EXPRS.length];
-          triggerMuseExpr(expr, 1700);
+          const expr = FAIRY_CLICK_EXPRS[fairyLineIdx % FAIRY_CLICK_EXPRS.length];
+          triggerFairyExpr(expr, 1700);
           const line = FAIRY_LINES[fairyLineIdx % FAIRY_LINES.length];
           fairyLineIdx += 1;
-          spawnToast(`MUSE ▸ ${line}`, fairyEyeBtn);
+          spawnToast(`Fairy ▸ ${line}`, fairyEyeBtn);
         });
       }
 
@@ -5043,7 +4946,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `muse-backup-${todayStr()}.json`;
+        a.download = `fairy-backup-${todayStr()}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();

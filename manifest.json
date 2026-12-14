@@ -1,6 +1,6 @@
 {
-  "name": "MUSE // 个人助理终端",
-  "short_name": "MUSE",
+  "name": "Fairy // 个人助理终端",
+  "short_name": "Fairy",
   "description": "离线优先个人助理：待办、健康减脂与每日减脂食谱（支持免费云同步与 AI）",
   "start_url": "./index.html",
   "display": "standalone",
