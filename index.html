@@ -1118,6 +1118,81 @@
       word-break: break-word;
     }
 
+    .diet-textarea {
+      resize: vertical;
+      min-height: 80px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .custom-food-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .custom-food-card {
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--signal);
+      border-radius: 14px;
+      padding: 12px 13px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .custom-food-card:not(.uncounted) .meal-check {
+      background: var(--emerald);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    .custom-food-card.uncounted {
+      opacity: 0.56;
+      border-left-color: var(--muted);
+    }
+
+    .custom-food-card.uncounted .custom-food-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .custom-food-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 6px 0 4px;
+      word-break: break-word;
+    }
+
+    .food-breakdown {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .food-item-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .food-comment {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--ink-soft);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
     /* Refined Floating Glass Bottom Dock */
     .bottom-nav {
       position: fixed;
@@ -1352,7 +1427,8 @@
         background: var(--card-elevated);
       }
 
-      .meal-card:hover {
+      .meal-card:hover,
+      .custom-food-card:hover {
         border-color: var(--border-strong);
       }
 
@@ -1409,12 +1485,14 @@
       }
 
       #tabDiet {
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
         grid-template-areas:
           "overview overview"
+          "meals mylog"
           "meals coach"
+          "meals ."
           "backup backup";
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto auto 1fr auto;
       }
 
       #tabHealth > .section-card,
@@ -1427,6 +1505,7 @@
       .health-trend { grid-area: trend; }
       .health-record { grid-area: record; }
       .diet-overview { grid-area: overview; }
+      .diet-mylog { grid-area: mylog; }
       .diet-meals { grid-area: meals; }
       .diet-coach { grid-area: coach; }
       .diet-backup {
@@ -1650,13 +1729,15 @@
       }
 
       #tabDiet {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
         grid-template-areas:
           "head head"
           "overview overview"
+          "meals mylog"
           "meals coach"
+          "meals ."
           "backup backup";
-        grid-template-rows: auto auto auto auto;
+        grid-template-rows: auto auto auto auto 1fr auto;
         gap: 16px;
       }
 
@@ -2038,7 +2119,7 @@
           <div class="page-kicker mono">DIET PLANNER</div>
           <h1 class="page-title">每日食谱</h1>
         </div>
-        <div class="page-desc">外卖与食堂减脂搭配 · 本地科学引擎 + AI 实时定制</div>
+        <div class="page-desc">每日推荐搭配 · 自定义食谱 AI 热量核算 · 外卖与食堂减脂</div>
       </header>
 
       <section class="panel chamfer section-card diet-overview">
@@ -2060,15 +2141,15 @@
         </div>
         <div class="stat-strip">
           <div class="stat-cell">
-            <div class="stat-lbl">目标蛋白</div>
+            <div class="stat-lbl">蛋白</div>
             <div id="dietProteinTarget" class="stat-val mono" style="color:var(--emerald);">-- g</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-lbl">目标碳水</div>
+            <div class="stat-lbl">碳水</div>
             <div id="dietCarbTarget" class="stat-val mono" style="color:var(--accent);">-- g</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-lbl">目标脂肪</div>
+            <div class="stat-lbl">脂肪</div>
             <div id="dietFatTarget" class="stat-val mono" style="color:var(--amber);">-- g</div>
           </div>
         </div>
@@ -2086,6 +2167,30 @@
             <button id="btnWaterPlus" class="chip-btn mono" type="button" aria-label="增加一杯水">+1 杯</button>
           </div>
         </div>
+      </section>
+
+      <section class="panel chamfer section-card diet-mylog">
+        <div class="sec-head" style="align-items:center;">
+          <h2 class="sec-h">我的食谱 · 热量核算<span id="customFoodTotalMeta" class="sec-sub mono">今日 0 笔</span></h2>
+          <button id="btnManualFood" class="chip-btn" type="button" title="不调 AI 直接手填热量">手动记卡</button>
+        </div>
+        <form id="customFoodForm">
+          <div class="filter-pills" style="margin-bottom:8px;" role="group" aria-label="选择餐次">
+            <button class="chip-btn" data-custom-slot="breakfast" type="button">早餐</button>
+            <button class="chip-btn active" data-custom-slot="lunch" type="button">午餐</button>
+            <button class="chip-btn" data-custom-slot="dinner" type="button">晚餐</button>
+            <button class="chip-btn" data-custom-slot="snack" type="button">加餐</button>
+            <button class="chip-btn" data-custom-slot="all" type="button">全天</button>
+          </div>
+          <div class="field-group" style="margin-bottom:9px;">
+            <textarea id="customFoodInput" class="input diet-textarea" rows="3" maxlength="300" placeholder="填写吃了什么，AI 自动核算热量与营养素&#10;例：半碗米饭 + 去皮卤鸡腿 + 蒜蓉生菜 + 拿铁" required></textarea>
+          </div>
+          <div class="chip-row" style="justify-content:space-between; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--muted);">核算后自动计入今日热量进度</span>
+            <button id="btnAiCalcFood" class="btn-primary" type="submit">✦ AI 核算热量</button>
+          </div>
+        </form>
+        <div id="customFoodList" class="custom-food-list"></div>
       </section>
 
       <section class="panel chamfer section-card diet-meals">
@@ -2412,6 +2517,7 @@
             preference: '',
             water: { date: today, cups: 0 },
             plans: {},
+            customLogs: {},
             aiAdvice: { date: '', question: '', answer: '' },
           },
           quests: [
@@ -2437,6 +2543,37 @@
           fat: Math.max(0, Math.min(150, Math.round(Number(raw.fat) || 0))),
           eaten: !!raw.eaten,
           ai: !!raw.ai,
+        };
+      }
+
+      function normalizeCustomFoodEntry(raw) {
+        if (!isPlainObj(raw)) return null;
+        const text = String(raw.text || '').trim().slice(0, 300);
+        if (!text) return null;
+        const validSlots = ['breakfast', 'lunch', 'dinner', 'snack', 'all'];
+        const items = Array.isArray(raw.items)
+          ? raw.items.slice(0, 12).filter((it) => isPlainObj(it)).map((it) => ({
+              name: String(it.name || '食物').trim().slice(0, 40),
+              portion: String(it.portion || '').trim().slice(0, 30),
+              kcal: Math.max(0, Math.min(3000, Math.round(Number(it.kcal) || 0))),
+              protein: Math.max(0, Math.min(250, Math.round(Number(it.protein) || 0))),
+              carbs: Math.max(0, Math.min(400, Math.round(Number(it.carbs) || 0))),
+              fat: Math.max(0, Math.min(200, Math.round(Number(it.fat) || 0))),
+            }))
+          : [];
+        return {
+          id: String(raw.id || ('cf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).slice(0, 48),
+          slot: validSlots.includes(raw.slot) ? raw.slot : 'lunch',
+          text,
+          totalKcal: Math.max(0, Math.min(6000, Math.round(Number(raw.totalKcal) || 0))),
+          protein: Math.max(0, Math.min(400, Math.round(Number(raw.protein) || 0))),
+          carbs: Math.max(0, Math.min(800, Math.round(Number(raw.carbs) || 0))),
+          fat: Math.max(0, Math.min(300, Math.round(Number(raw.fat) || 0))),
+          items,
+          comment: String(raw.comment || '').trim().slice(0, 160),
+          counted: raw.counted !== false,
+          source: raw.source === 'manual' ? 'manual' : 'ai',
+          createdAt: Number(raw.createdAt) > 0 ? Number(raw.createdAt) : Date.now(),
         };
       }
 
@@ -2514,6 +2651,20 @@
               };
             });
           }
+          const cleanCustomLogs = {};
+          if (isPlainObj(pd.customLogs)) {
+            const cKeys = Object.keys(pd.customLogs)
+              .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(pd.customLogs[k]))
+              .sort()
+              .slice(-14);
+            cKeys.forEach((k) => {
+              const list = pd.customLogs[k]
+                .map((item) => normalizeCustomFoodEntry(item))
+                .filter(Boolean)
+                .slice(0, 20);
+              if (list.length > 0) cleanCustomLogs[k] = list;
+            });
+          }
           merged.diet = {
             scene: validScene,
             customKcal,
@@ -2523,6 +2674,7 @@
               cups: Math.max(0, Math.min(20, Math.round(Number(pw.cups) || 0))),
             },
             plans: cleanPlans,
+            customLogs: cleanCustomLogs,
             aiAdvice: {
               date: typeof pAdv.date === 'string' ? pAdv.date : '',
               question: typeof pAdv.question === 'string' ? pAdv.question.slice(0, 160) : '',
@@ -3473,19 +3625,60 @@
         return plan;
       }
 
+      const CUSTOM_SLOT_LABELS = {
+        breakfast: '早餐',
+        lunch: '午餐',
+        dinner: '晚餐',
+        snack: '加餐',
+        all: '全天',
+      };
+
+      const initialHour = new Date().getHours();
+      let activeCustomSlot = initialHour < 10 ? 'breakfast' : (initialHour < 15 ? 'lunch' : (initialHour < 21 ? 'dinner' : 'snack'));
+
       function getDietSummaryForToday() {
         const today = todayStr();
         const plan = getTodayDietPlan(true);
         const targets = calcDietTargets();
         let eatenKcal = 0;
-        let eatenMainCount = 0;
+        let eatenProtein = 0;
+        let eatenCarbs = 0;
+        let eatenFat = 0;
+        const coveredMainSlots = new Set();
+
         ['breakfast', 'lunch', 'dinner', 'snack'].forEach((slotKey) => {
           const meal = plan.meals[slotKey];
           if (meal && meal.eaten) {
             eatenKcal += Number(meal.kcal) || 0;
-            if (slotKey !== 'snack') eatenMainCount += 1;
+            eatenProtein += Number(meal.protein) || 0;
+            eatenCarbs += Number(meal.carbs) || 0;
+            eatenFat += Number(meal.fat) || 0;
+            if (slotKey !== 'snack') coveredMainSlots.add(slotKey);
           }
         });
+
+        const customEntries = (state.diet && isPlainObj(state.diet.customLogs) && Array.isArray(state.diet.customLogs[today]))
+          ? state.diet.customLogs[today]
+          : [];
+        let customCountedKcal = 0;
+        customEntries.forEach((entry) => {
+          if (entry && entry.counted !== false) {
+            const k = Number(entry.totalKcal) || 0;
+            eatenKcal += k;
+            customCountedKcal += k;
+            eatenProtein += Number(entry.protein) || 0;
+            eatenCarbs += Number(entry.carbs) || 0;
+            eatenFat += Number(entry.fat) || 0;
+            if (entry.slot === 'all') {
+              coveredMainSlots.add('breakfast');
+              coveredMainSlots.add('lunch');
+              coveredMainSlots.add('dinner');
+            } else if (entry.slot === 'breakfast' || entry.slot === 'lunch' || entry.slot === 'dinner') {
+              coveredMainSlots.add(entry.slot);
+            }
+          }
+        });
+
         const kcalPct = targets.targetKcal > 0
           ? Math.min(100, Math.round((eatenKcal / targets.targetKcal) * 100))
           : 0;
@@ -3495,18 +3688,26 @@
         return {
           ...targets,
           eatenKcal: Math.round(eatenKcal),
+          eatenProtein: Math.round(eatenProtein),
+          eatenCarbs: Math.round(eatenCarbs),
+          eatenFat: Math.round(eatenFat),
           kcalPct,
-          eatenMainCount,
+          eatenMainCount: coveredMainSlots.size,
           mainTotal: 3,
           waterCups,
           plan,
+          customEntries,
+          customCountedKcal: Math.round(customCountedKcal),
         };
       }
 
       function renderDiet() {
         const today = todayStr();
         const summary = getDietSummaryForToday();
-        const { plan, targetKcal, eatenKcal, kcalPct, proteinG, carbG, fatG, waterCups } = summary;
+        const {
+          plan, targetKcal, eatenKcal, eatenProtein, eatenCarbs, eatenFat,
+          kcalPct, proteinG, carbG, fatG, waterCups, customEntries, customCountedKcal,
+        } = summary;
 
         document.getElementById('dietDateLabel').textContent =
           summary.isCustom ? `${today} · 自定义热量` : `${today} · 按体重自动推算`;
@@ -3523,10 +3724,87 @@
           }
         });
 
-        document.getElementById('dietProteinTarget').textContent = `${proteinG} g`;
-        document.getElementById('dietCarbTarget').textContent = `${carbG} g`;
-        document.getElementById('dietFatTarget').textContent = `${fatG} g`;
+        document.getElementById('dietProteinTarget').textContent = `${eatenProtein}/${proteinG}g`;
+        document.getElementById('dietCarbTarget').textContent = `${eatenCarbs}/${carbG}g`;
+        document.getElementById('dietFatTarget').textContent = `${eatenFat}/${fatG}g`;
         document.getElementById('waterText').textContent = `${waterCups}/8 杯`;
+
+        document.querySelectorAll('[data-custom-slot]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.customSlot === activeCustomSlot);
+        });
+
+        const customMetaEl = document.getElementById('customFoodTotalMeta');
+        customMetaEl.textContent = customEntries.length === 0
+          ? '今日 0 笔'
+          : `今日 ${customEntries.length} 笔 · 计入 ${customCountedKcal} kcal`;
+
+        const customListEl = document.getElementById('customFoodList');
+        if (customEntries.length === 0) {
+          customListEl.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:10px 4px;">
+            暂无自定义食谱记录 · 在上方填写后点「✦ AI 核算热量」
+          </div>`;
+        } else {
+          customListEl.innerHTML = '';
+          customEntries.forEach((entry) => {
+            const counted = entry.counted !== false;
+            const slotLabel = CUSTOM_SLOT_LABELS[entry.slot] || '午餐';
+            const srcBadge = entry.source === 'manual'
+              ? '<span class="pill-badge pill-once">手动录入</span>'
+              : '<span class="pill-badge" style="background:var(--signal-soft); color:var(--signal);">✦ AI 核算</span>';
+            const itemsHtml = (Array.isArray(entry.items) && entry.items.length > 0)
+              ? `<div class="food-breakdown">${entry.items.map((it) => `
+                  <div class="food-item-row">
+                    <span>${escapeHtml(it.name || '食物')}${it.portion ? ` <span style="color:var(--muted);">(${escapeHtml(it.portion)})</span>` : ''}</span>
+                    <span class="mono" style="color:var(--muted); white-space:nowrap;">${Math.round(Number(it.kcal) || 0)} kcal · P${Math.round(Number(it.protein) || 0)}/C${Math.round(Number(it.carbs) || 0)}/F${Math.round(Number(it.fat) || 0)}</span>
+                  </div>
+                `).join('')}</div>`
+              : '';
+            const commentHtml = entry.comment
+              ? `<div class="food-comment">MUSE：${escapeHtml(entry.comment)}</div>`
+              : '';
+
+            const cCard = document.createElement('div');
+            cCard.className = `custom-food-card${counted ? '' : ' uncounted'}`;
+            cCard.innerHTML = `
+              <div class="meal-head">
+                <div class="meal-tags">
+                  <button class="meal-check" type="button" title="${counted ? '暂停计入今日热量' : '重新计入今日热量'}" aria-label="切换计入今日热量">${counted ? CHECK_SVG : ''}</button>
+                  <span class="pill-badge pill-daily">${slotLabel}</span>
+                  ${srcBadge}
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <span class="mono" style="font-weight:800; font-size:14px; color:var(--ink);">${Math.round(Number(entry.totalKcal) || 0)} kcal</span>
+                  <button class="q-del" type="button" title="删除该条食谱" aria-label="删除该条食谱">${DEL_SVG}</button>
+                </div>
+              </div>
+              <div class="custom-food-text">${escapeHtml(entry.text || '')}</div>
+              <div class="mono" style="font-size:12px; color:var(--muted);">蛋白 ${Math.round(Number(entry.protein) || 0)}g · 碳水 ${Math.round(Number(entry.carbs) || 0)}g · 脂肪 ${Math.round(Number(entry.fat) || 0)}g</div>
+              ${itemsHtml}
+              ${commentHtml}
+            `;
+
+            cCard.querySelector('.meal-check').addEventListener('click', () => {
+              entry.counted = !counted;
+              playSfx('click');
+              saveState();
+              renderHUD();
+              renderDiet();
+              spawnToast(entry.counted ? `已计入 ${entry.totalKcal} kcal` : '已暂停计入今日热量', cCard);
+            });
+
+            cCard.querySelector('.q-del').addEventListener('click', () => {
+              playSfx('click');
+              if (state.diet && isPlainObj(state.diet.customLogs) && Array.isArray(state.diet.customLogs[today])) {
+                state.diet.customLogs[today] = state.diet.customLogs[today].filter((x) => x.id !== entry.id);
+              }
+              saveState();
+              renderHUD();
+              renderDiet();
+            });
+
+            customListEl.appendChild(cCard);
+          });
+        }
 
         const activeScene = (state.diet && state.diet.scene) || 'all';
         document.querySelectorAll('[data-diet-scene]').forEach((btn) => {
@@ -3590,8 +3868,8 @@
             meal.eaten = !meal.eaten;
             if (meal.eaten) {
               playSfx('complete');
-              const nowMainDone = ['breakfast', 'lunch', 'dinner'].filter((k) => plan.meals[k] && plan.meals[k].eaten).length;
-              triggerMuseExpr(nowMainDone >= 3 ? 'star' : 'happy', 1500);
+              const nowSum = getDietSummaryForToday();
+              triggerMuseExpr(nowSum.eatenMainCount >= 3 ? 'star' : 'happy', 1500);
               spawnToast(`已打卡${slot.label} · ${Math.round(Number(meal.kcal) || 0)}kcal`, card);
             } else {
               playSfx('click');
@@ -3636,6 +3914,131 @@
           adviceEl.textContent = '外卖/食堂黄金法则：先夹 1 拳绿叶菜垫胃，肉类选去皮禽肉/鱼虾/瘦牛肉，主食减半或换粗粮；酱汁尽量分装或涮掉表层浮油，轻松省下 250+ kcal。配置你的 API Key 后，即可随时让 MUSE 结合今日体重实时点评点餐。';
         }
       }
+
+      document.querySelectorAll('[data-custom-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          activeCustomSlot = btn.dataset.customSlot || 'lunch';
+          document.querySelectorAll('[data-custom-slot]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.customSlot === activeCustomSlot);
+          });
+        });
+      });
+
+      function pushCustomFoodEntry(rawEntry) {
+        const today = todayStr();
+        if (!isPlainObj(state.diet)) state.diet = createDefaultState().diet;
+        if (!isPlainObj(state.diet.customLogs)) state.diet.customLogs = {};
+        if (!Array.isArray(state.diet.customLogs[today])) state.diet.customLogs[today] = [];
+        const entry = normalizeCustomFoodEntry(rawEntry);
+        if (!entry) return null;
+        state.diet.customLogs[today].unshift(entry);
+        state.diet.customLogs[today] = state.diet.customLogs[today].slice(0, 20);
+        return entry;
+      }
+
+      document.getElementById('customFoodForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        playSfx('click');
+        const inputEl = document.getElementById('customFoodInput');
+        const text = inputEl.value.trim();
+        if (!text) return;
+        if (!secrets.ai || !secrets.ai.apiKey) {
+          openAiModal('请先配置你的 API Key 后即可使用 AI 核算食谱热量');
+          return;
+        }
+        const btn = document.getElementById('btnAiCalcFood');
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'AI 核算中...';
+        try {
+          const slotLabel = CUSTOM_SLOT_LABELS[activeCustomSlot] || '午餐';
+          const sys = '你是专业中国本土减脂营养师与热量分析师「MUSE」，熟悉中国家常菜、外卖与食堂常见份量，会合理估算烹调油、酱汁等隐性热量。必须严格只输出纯 JSON 对象，不要有任何解释或 markdown 标记外的文字。';
+          const usr = `${buildDietContextString()}\n\n用户在【${slotLabel}】填写的食谱内容：\n${text}\n\n请逐项拆分并估算热量与三大营养素。\n严格返回 JSON 格式：\n{"totalKcal":620,"protein":36,"carbs":58,"fat":24,"items":[{"name":"食物名","portion":"估算份量如半碗/150g","kcal":240,"protein":28,"carbs":2,"fat":12}],"comment":"结合今日热量目标给出一句话点评或微调建议"}`;
+          const raw = await callDietAi(sys, usr);
+          const parsed = extractJsonObject(raw);
+          const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
+          let totalKcal = Math.round(Number(parsed.totalKcal) || 0);
+          let protein = Math.round(Number(parsed.protein) || 0);
+          let carbs = Math.round(Number(parsed.carbs) || 0);
+          let fat = Math.round(Number(parsed.fat) || 0);
+          if (totalKcal <= 0 && rawItems.length > 0) {
+            totalKcal = rawItems.reduce((acc, it) => acc + Math.max(0, Math.round(Number(it && it.kcal) || 0)), 0);
+            protein = rawItems.reduce((acc, it) => acc + Math.max(0, Math.round(Number(it && it.protein) || 0)), 0);
+            carbs = rawItems.reduce((acc, it) => acc + Math.max(0, Math.round(Number(it && it.carbs) || 0)), 0);
+            fat = rawItems.reduce((acc, it) => acc + Math.max(0, Math.round(Number(it && it.fat) || 0)), 0);
+          }
+          const entry = pushCustomFoodEntry({
+            id: 'cf_' + Date.now(),
+            slot: activeCustomSlot,
+            text,
+            totalKcal,
+            protein,
+            carbs,
+            fat,
+            items: rawItems,
+            comment: String(parsed.comment || '').trim(),
+            counted: true,
+            source: 'ai',
+            createdAt: Date.now(),
+          });
+          inputEl.value = '';
+          playSfx('complete');
+          triggerMuseExpr('happy', 1500);
+          saveState();
+          renderHUD();
+          renderDiet();
+          spawnToast(`AI 核算完成 · ${entry ? entry.totalKcal : totalKcal} kcal`, btn);
+        } catch (err) {
+          spawnToast(err.message === 'NO_API_KEY' ? '请先配置 API Key' : (err.message || 'AI 核算失败'), btn);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }
+      });
+
+      document.getElementById('btnManualFood').addEventListener('click', () => {
+        playSfx('click');
+        const inputEl = document.getElementById('customFoodInput');
+        let text = inputEl.value.trim();
+        let fromInput = !!text;
+        if (!text) {
+          const entered = prompt('请输入今日自定义食谱内容（如：鸡胸肉沙拉 + 黑美式）：');
+          if (!entered || !entered.trim()) return;
+          text = entered.trim().slice(0, 300);
+          fromInput = false;
+        }
+        const kcalRaw = prompt('请输入估算总热量 (kcal，范围 10–5000)：', '');
+        if (kcalRaw === null) return;
+        const kcal = Math.round(parseFloat(kcalRaw));
+        if (!Number.isFinite(kcal) || kcal < 10 || kcal > 5000) {
+          spawnToast('热量需在 10–5000 kcal 之间');
+          return;
+        }
+        const macroRaw = prompt('可选：填写 蛋白/碳水/脂肪 克数（斜杠分隔如 30/45/12，留空填 0）：', '');
+        if (macroRaw === null) return;
+        const parts = macroRaw.trim() ? macroRaw.trim().split(/[/,，\s]+/).map((n) => Math.max(0, Math.round(parseFloat(n) || 0))) : [];
+        const entry = pushCustomFoodEntry({
+          id: 'cf_' + Date.now(),
+          slot: activeCustomSlot,
+          text,
+          totalKcal: kcal,
+          protein: parts[0] || 0,
+          carbs: parts[1] || 0,
+          fat: parts[2] || 0,
+          items: [],
+          comment: '',
+          counted: true,
+          source: 'manual',
+          createdAt: Date.now(),
+        });
+        if (fromInput) inputEl.value = '';
+        playSfx('complete');
+        saveState();
+        renderHUD();
+        renderDiet();
+        spawnToast(`已手动记卡 · ${entry ? entry.totalKcal : kcal} kcal`, document.getElementById('btnManualFood'));
+      });
 
       document.querySelectorAll('[data-diet-scene]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3846,14 +4249,19 @@
         const eatenList = MEAL_SLOTS
           .map((s) => ({ s, m: sum.plan.meals[s.key] }))
           .filter((x) => x.m && x.m.eaten)
-          .map((x) => `${x.s.label}:${x.m.title}(${x.m.kcal}kcal)`)
-          .join('；');
+          .map((x) => `${x.s.label}:${x.m.title}(${x.m.kcal}kcal)`);
+        (sum.customEntries || [])
+          .filter((entry) => entry.counted !== false)
+          .forEach((entry) => {
+            const label = CUSTOM_SLOT_LABELS[entry.slot] || '自定义';
+            eatenList.push(`${label}(自填):${entry.text}(${entry.totalKcal}kcal)`);
+          });
         return [
           `身高 ${sum.heightCm}cm，当前体重 ${sum.weightKg.toFixed(1)}kg，目标体重 ${sum.fat.targetWeight.toFixed(1)}kg（BMI ${sum.fat.bmi || '--'} ${sum.fat.bmiLabel}）。`,
           `今日饮食目标：总热量 ${sum.targetKcal} kcal，蛋白质 ${sum.proteinG}g，碳水 ${sum.carbG}g，脂肪 ${sum.fatG}g。`,
           `用餐场景偏好：${sceneDesc}。`,
           state.diet.preference ? `用户特别需求/忌口：${state.diet.preference}` : '',
-          eatenList ? `今日已打卡饮食：${eatenList}（共约 ${sum.eatenKcal} kcal）。` : '今日暂未打卡任何餐食。',
+          eatenList.length > 0 ? `今日已打卡饮食：${eatenList.join('；')}（共约 ${sum.eatenKcal} kcal）。` : '今日暂未打卡任何餐食。',
         ].filter(Boolean).join('\n');
       }
 
